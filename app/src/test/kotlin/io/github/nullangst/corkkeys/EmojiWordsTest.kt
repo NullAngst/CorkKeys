@@ -60,6 +60,7 @@ class EmojiWordsTest {
     @Test
     fun shippedFilesSearchInTheirOwnLanguage() {
         assertTrue(lang("en").search("pizza").contains("🍕"))
+        assertEquals("the name beats a keyword", "🍕", lang("en").search("piz").first())
         assertTrue(lang("de").search("hund").contains("🐕"))
         assertTrue(lang("de").search("gluck").isNotEmpty())
         assertTrue(lang("es").search("fuego").contains("🔥"))

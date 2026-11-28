@@ -20,6 +20,7 @@ class EmojiWords(private val entries: List<Entry>) {
         internal val phrases: List<String> = (listOf(name) + keywords).filter { it.isNotEmpty() }.map { fold(it) }.distinct()
         internal val words: List<String> = phrases.flatMap { split(it) }.distinct()
         internal val foldedName = fold(name)
+        internal val nameWords: List<String> = split(foldedName)
     }
 
     private val byEmoji = entries.associateBy { it.emoji }
@@ -48,7 +49,8 @@ class EmojiWords(private val entries: List<Entry>) {
                     score = 0
                     break
                 }
-                score += s
+                // Found in the name, not only a keyword: "piz" is pizza before a mushroom tagged pizza.
+                score += s + if (e.nameWords.any { it.startsWith(t) }) 2 else 0
             }
             if (score == 0) continue
             if (e.foldedName == whole) score += 6 else if (whole in e.phrases) score += 4
