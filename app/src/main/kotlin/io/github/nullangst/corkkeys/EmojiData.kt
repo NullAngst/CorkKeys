@@ -73,6 +73,20 @@ object EmojiData {
 }
 
 /**
+ * Emoji that may be offered as a suggestion: ones the phone can draw, minus the symbols group,
+ * whose names ("plus", "information") are everyday words that rarely mean the sign.
+ */
+object EmojiSuggestable {
+    @Volatile
+    private var cached: Set<String>? = null
+
+    fun get(ctx: Context): Set<String> = cached ?: EmojiData.load(ctx)
+        .filter { it.id != "symbols" }
+        .flatMap { g -> g.entries.map { it.emoji } }
+        .toSet().also { cached = it }
+}
+
+/**
  * Recently used emoji and the skin tone picked for each one. Kept in memory only, so they're
  * gone when the keyboard restarts: nothing about what you type is written down for them.
  */

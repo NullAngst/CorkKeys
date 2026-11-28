@@ -36,7 +36,7 @@ Before each release, and after an Android update on your own phone:
 2. Type in each language: accents, ß and ẞ, ñ, ¿ and ¡, symbols on long-press, both symbol pages, the number and phone pads (a calculator app and the dialer work for those).
 3. Rotate mid-word, in portrait and landscape, with gesture and three-button navigation. Keys should fill the width and stay clear of the navigation bar.
 4. Swipe a few sentences. Try the editing panel, one-handed on both sides, the floating keyboard, all the heights.
-4.5. Long-press the comma, slide to emoji, type a few, try a skin tone and a flag, and backspace them. Switch on clipboard history, copy a few things in another app, then paste one from the history button, pin one, and restart the phone to see the saved ones come back.
+4.5. Long-press the comma, slide to emoji, type a few, try a skin tone and a flag, and backspace them. Switch on clipboard history, copy a few things in another app, then paste one from the history button, pin one, and restart the phone to see the saved ones come back. Search for an emoji from the magnifier, type "pizza" in a text field and tap the emoji in the strip, and add a shortcut in settings and use it.
 5. Paste in a plain text field, Chrome, Firefox and a terminal app (Termux uses the fallback path).
 6. Reboot, and type the lock screen PIN with CorkKeys before unlocking.
 7. Turn on TalkBack and type a word by sliding and lifting.
@@ -84,13 +84,18 @@ Unicode puts out a new emoji version about once a year, usually in September. Ph
 2. Run `bash tools/convert_emoji.sh emoji-test.txt`. It rewrites `app/src/main/assets/emoji.txt`.
 3. Run the unit tests; `EmojiDataTest` checks every group is there.
 4. If Unicode added a group, give it a tab icon in `EmojiData.icons`, a title in `EmojiPanel.titleOf` and a string in all three `strings.xml` files.
+5. Refresh the search names and keywords, which come from Unicode's CLDR and get fixes every release, so do this one every couple of months even with no new emoji:
+   1. Download `common/annotations/<lang>.xml` and `common/annotationsDerived/<lang>.xml` for en, de and es from https://github.com/unicode-org/cldr (the main branch). Keep the `common/annotations` and `common/annotationsDerived` folder layout, or clone the repository with `git clone --depth 1`, since the script reads them from there.
+   2. Run `python3 tools/convert_emoji_words.py <path to cldr>/common`. It rewrites `app/src/main/assets/emoji_words/` and prints how many emoji each language names.
+   3. Run the unit tests; `EmojiWordsTest` checks searches and that common words like "you" still offer no emoji.
 
 ## 7. Adding a language
 
 1. A layout: copy `LayoutSpanish.kt` to `Layout<Name>.kt` and change the rows and accents. Add it to `Letters.data()` in `Key.kt`.
 2. Add the code to `Languages.ALL`, a name in `Languages.name()`, the currency in `LongPressSymbols.currency()` if it uses €, and a `<subtype>` in both `res/xml/method.xml` and `res/xml/spellchecker.xml`.
 3. A word list: add a `convert` line to `.github/scripts/fetch_wordlists.sh`, run the word lists workflow, and add `app/src/main/assets/words/<lang>_extra.txt`.
-4. A strings folder: copy `res/values/strings.xml` to `res/values-<lang>/strings.xml` and translate it. Lint fails if a string is missing.
+4. Emoji names: add the code to `LANGS` in `tools/convert_emoji_words.py` and rerun it (step 6.5).
+4.5. A strings folder: copy `res/values/strings.xml` to `res/values-<lang>/strings.xml` and translate it. Lint fails if a string is missing.
 5. Add the language to the tests' language lists, the typo and keep tables in `CorrectorTest`, and the README table.
 
 ## 8. Release

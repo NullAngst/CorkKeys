@@ -40,6 +40,7 @@ class EmojiPanel(ctx: Context, private val host: Host) : LinearLayout(ctx) {
         fun emojiPicked(text: String)
         fun emojiBackspace()
         fun emojiClose()
+        fun emojiSearch()
         fun buttonFeedback(v: View)
     }
 
@@ -54,8 +55,14 @@ class EmojiPanel(ctx: Context, private val host: Host) : LinearLayout(ctx) {
     private val tabViews = ArrayList<TextView>()
     private val abc = TextView(ctx)
     private val back = ImageView(ctx)
+    private val search = ImageView(ctx)
     private var pal: Palette = Themes.light
     private var recents = EmojiRecents()
+
+    /** The spoken name of an emoji in the keyboard's language, when there is one. */
+    var names: (String) -> String? = { null }
+
+    private fun labelOf(e: EmojiEntry): String = names(e.emoji) ?: e.name
 
     init {
         orientation = VERTICAL
@@ -90,9 +97,21 @@ class EmojiPanel(ctx: Context, private val host: Host) : LinearLayout(ctx) {
             setOnClickListener { host.emojiBackspace() }
         }
         repeatOnHold(back)
+        search.apply {
+            setImageResource(R.drawable.ic_search)
+            scaleType = ImageView.ScaleType.CENTER
+            contentDescription = context.getString(R.string.emoji_search)
+            isClickable = true
+            isFocusable = true
+            setOnClickListener {
+                host.buttonFeedback(it)
+                host.emojiSearch()
+            }
+        }
         val h = (BAR_DP * d).toInt()
         val side = (52 * d).toInt()
         bar.addView(abc, LayoutParams(side, h))
+        bar.addView(search, LayoutParams((40 * d).toInt(), h))
         bar.addView(tabs, LayoutParams(0, h, 1f))
         bar.addView(back, LayoutParams(side, h))
         addView(bar, LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, h))
@@ -136,6 +155,7 @@ class EmojiPanel(ctx: Context, private val host: Host) : LinearLayout(ctx) {
         setBackgroundColor(p.keyboardBg)
         abc.setTextColor(p.text)
         back.imageTintList = ColorStateList.valueOf(p.text)
+        search.imageTintList = ColorStateList.valueOf(p.text)
         grid.invalidate()
         highlightTab(grid.sectionAt(scroll.scrollY))
     }
@@ -421,7 +441,7 @@ class EmojiPanel(ctx: Context, private val host: Host) : LinearLayout(ctx) {
             private fun toneId(i: Int) = TONE_BASE + i
 
             private fun nameOf(text: String): String = sections.asSequence().flatMap { it.items.asSequence() }
-                .firstOrNull { it.text == text }?.entry?.let { e -> if (e.emoji == text) e.name else e.name + ", " + toneName(e, text) }
+                .firstOrNull { it.text == text }?.entry?.let { e -> if (e.emoji == text) labelOf(e) else labelOf(e) + ", " + toneName(e, text) }
                 ?: text
 
             private fun toneName(e: EmojiEntry, t: String): String {
@@ -456,7 +476,7 @@ class EmojiPanel(ctx: Context, private val host: Host) : LinearLayout(ctx) {
             private fun describe(id: Int, text: String): String {
                 if (id >= TONE_BASE) {
                     val e = toneItem?.entry ?: return text
-                    return if (text == e.emoji) e.name + ", " + context.getString(R.string.emoji_tone_none) else e.name + ", " + toneName(e, text)
+                    return if (text == e.emoji) labelOf(e) + ", " + context.getString(R.string.emoji_tone_none) else labelOf(e) + ", " + toneName(e, text)
                 }
                 return nameOf(text)
             }

@@ -196,4 +196,26 @@
     <string name="privacy_clip_keep_none">Keine, nur im Speicher</string>
     <string name="privacy_clip_keep_n">Die neuesten %1$d</string>
     <string name="privacy_clip_keep_note">Jede Kopie bleibt im Arbeitsspeicher. So viele der neuesten und alle angehefteten werden zusätzlich verschlüsselt auf dem Telefon gespeichert, damit sie einen Neustart überstehen. Ohne Anheften verschwinden sie trotzdem nach einer Stunde.</string>
+    <string name="emoji_search">Emoji suchen</string>
+    <string name="emoji_search_hint">Emoji suchen</string>
+    <string name="emoji_search_none">Keine Emoji gefunden</string>
+    <string name="emoji_search_back">Zurück zu den Emoji</string>
+    <string name="settings_emoji_suggest">Emoji-Vorschläge</string>
+    <string name="settings_emoji_suggest_sub">Wenn das getippte Wort der Name eines Emoji ist, etwa Pizza oder Hund, erscheint das Emoji in der Leiste. Tippe darauf, um es hinter das Wort zu setzen.</string>
+    <string name="settings_shortcuts_sub">Ein kurzes Wort tippen, den ganzen Text in der Leiste bekommen</string>
+    <string name="shortcuts_title">Textkürzel</string>
+    <string name="shortcuts_intro">Tippe ein Kürzel, und sein Text erscheint in der Mitte der Leiste. Tippe darauf, um den Text einzufügen. Nichts ändert sich von allein, und die Autokorrektur lässt deine Kürzel in Ruhe. Nur auf dem Telefon gespeichert, in einem Speicher, der erst nach dem ersten Entsperren nach einem Neustart lesbar ist.</string>
+    <string name="shortcuts_locked">Entsperre das Telefon einmal, um deine Kürzel zu sehen und zu ändern.</string>
+    <string name="shortcuts_add">Kürzel hinzufügen</string>
+    <string name="shortcuts_edit">Kürzel ändern</string>
+    <string name="shortcuts_none">Noch keine Kürzel.</string>
+    <string name="shortcuts_key">Kürzel</string>
+    <string name="shortcuts_key_hint">mfg</string>
+    <string name="shortcuts_text">Text</string>
+    <string name="shortcuts_text_hint">Mit freundlichen Grüßen</string>
+    <string name="shortcuts_save">Speichern</string>
+    <string name="shortcuts_bad_key">Ein Kürzel ist ein Wort aus bis zu 32 Buchstaben. Keine Leerzeichen, Ziffern oder Symbole.</string>
+    <string name="shortcuts_no_text">Gib den Text ein, für den das Kürzel steht.</string>
+    <string name="shortcuts_too_long">Der Text ist zu lang. Höchstens 2000 Zeichen.</string>
+    <string name="shortcuts_taken">Dieses Kürzel gibt es schon.</string>
 </resources>

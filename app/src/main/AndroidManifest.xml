@@ -67,6 +67,12 @@
             android:label="@string/privacy_title" />
 
         <activity
+            android:name=".ShortcutsActivity"
+            android:exported="false"
+            android:label="@string/shortcuts_title"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".WordListsActivity"
             android:exported="false"
             android:label="@string/words_title" />
