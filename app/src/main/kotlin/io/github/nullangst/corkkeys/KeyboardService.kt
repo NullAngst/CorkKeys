@@ -37,7 +37,7 @@ import android.widget.LinearLayout
  */
 class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, ToolsRow.Host,
     EditingPanel.Host, LanguageMenu.Host, KeyAccessibility.Host, FloatingKeyboard.Host,
-    ClipboardPanel.Host, EmojiPanel.Host {
+    ClipboardPanel.Host, EmojiPanel.Host, EmojiSearchBar.Host {
 
     lateinit var prefs: Prefs
         private set
@@ -80,6 +80,15 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
     private var lastWord = ""
     private var lastCandidates: List<Candidate> = emptyList()
     private var lastAuto: String? = null
+
+    /** The emoji offered in the strip for the word being typed, and its slot. */
+    private var emojiOffer: String? = null
+    private var emojiOfferSlot = -1
+
+    /** Emoji search: the letter keys type into [query] instead of the app. */
+    private var searchBar: EmojiSearchBar? = null
+    private var searching = false
+    private val query = StringBuilder()
 
     private var decoder: SwipeDecoder? = null
     private var decoderKey = ""
@@ -139,6 +148,8 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
             visibility = View.GONE
         }
         c.addView(fk, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        val sb = EmojiSearchBar(this, this).apply { visibility = View.GONE }
+        c.addView(sb, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         c.addView(s, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, stripH))
         c.addView(area, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         r.addView(c, FloatingKeyboard.dockedParams())
@@ -161,6 +172,8 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
         floater = fk
         clips = cp
         emojis = ep
+        searchBar = sb
+        ep.names = { e -> EmojiWords.loaded(prefs.language)?.name(e) }
         applyPalette()
         // Get the emoji list ready while nobody is waiting for it.
         if (prefs.emojiComma) Dictionaries.onWorker { EmojiData.load(this) }
@@ -256,6 +269,7 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
                 lp.height = h
                 st.layoutParams = lp
             }
+            searchBar?.setRowHeight(h)
         }
         applyMode()
         syncPanelHeight()
@@ -274,6 +288,7 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
         val floating = mode() == Mode.FLOATING
         if (floating) {
             strip?.setPadding(0, 0, 0, 0)
+            searchBar?.setPadding(0, 0, 0, 0)
             fk.visibility = View.VISIBLE
             val f = frame()
             val w = Geometry.floatingWidth(f).toInt()
@@ -290,6 +305,7 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
             fk.place(prefs.floatX, prefs.floatY)
         } else {
             strip?.setPadding(insetLeft, 0, insetRight, 0)
+            searchBar?.setPadding(insetLeft, 0, insetRight, 0)
             fk.visibility = View.GONE
             val lp = c.layoutParams as FrameLayout.LayoutParams
             if (lp.width != ViewGroup.LayoutParams.MATCH_PARENT || lp.gravity != Gravity.BOTTOM || lp.topMargin != 0) {
@@ -349,6 +365,7 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
             closeMenu()
             closeClips()
             closeEmoji()
+            closeSearch(false)
             strip?.setToolsOpen(false)
         }
         history.sync()
@@ -366,6 +383,7 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
         keys?.touch?.cancelAll()
         composer.finish()
         closeMenu()
+        closeSearch(false)
         if (!prefs.learn || prefs.incognito) LearnedWords.get(this).forgetPending()
     }
 
@@ -399,12 +417,18 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
         panel?.applyPalette(pal)
         clips?.applyPalette(pal)
         emojis?.applyPalette(pal)
+        searchBar?.applyPalette(pal)
         floater?.applyPalette(pal)
         container?.setBackgroundColor(pal.keyboardBg)
         keys?.invalidate()
     }
 
-    private fun baseLayout(): Layout = Field.layoutFor(field.kind, prefs.language, prefs.numberRow, prefs.emojiComma)
+    private fun baseLayout(): Layout =
+        if (searching) Letters.build(Letters.data(prefs.language), prefs.numberRow, emojiComma = false)
+        else Field.layoutFor(field.kind, prefs.language, prefs.numberRow, prefs.emojiComma)
+
+    /** The letter keys are up: a text field, or an emoji search in any field. */
+    private fun lettersField(): Boolean = searching || field.kind == FieldKind.TEXT || field.kind == FieldKind.EMAIL || field.kind == FieldKind.URL
 
     private fun letterRows(): Int = Letters.build(Letters.data(prefs.language), prefs.numberRow).rows.size
 
@@ -413,13 +437,10 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
         val lang = prefs.language
         val layout = when (page) {
             Page.BASE -> baseLayout()
-            Page.SYMBOLS -> LayoutSymbols.page1(lang, prefs.emojiComma)
-            Page.SYMBOLS_MORE -> LayoutSymbols.page2(lang, prefs.emojiComma)
+            Page.SYMBOLS -> LayoutSymbols.page1(lang, prefs.emojiComma && !searching)
+            Page.SYMBOLS_MORE -> LayoutSymbols.page2(lang, prefs.emojiComma && !searching)
         }
-        val rows = when (field.kind) {
-            FieldKind.TEXT, FieldKind.EMAIL, FieldKind.URL -> letterRows()
-            else -> 4
-        }
+        val rows = if (lettersField()) letterRows() else 4
         kv.enter = field.enter
         kv.spaceLabel = spaceLabel()
         kv.setLayout(layout, frame(), prefs.rowDp, mode(), rows)
@@ -444,8 +465,8 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
 
     private fun updateShift() {
         val kv = keys ?: return
-        val onLetters = page == Page.BASE && (field.kind == FieldKind.TEXT || field.kind == FieldKind.EMAIL || field.kind == FieldKind.URL)
-        if (onLetters && prefs.autoCaps && field.allowsAutoCaps) {
+        val onLetters = page == Page.BASE && lettersField()
+        if (onLetters && !searching && prefs.autoCaps && field.allowsAutoCaps) {
             val caps = currentInputConnection?.getCursorCapsMode(field.inputType) ?: 0
             shift.auto(caps != 0)
         } else {
@@ -512,46 +533,72 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
         val typed = composer.word.toString()
         val gen = ++suggestGen
         if (composer.swiped) return
+        emojiOffer = null
+        emojiOfferSlot = -1
         if (typed.isEmpty() || !composing()) {
             lastWord = ""
             s.show(emptyList(), -1)
             return
         }
         val c = corrector()
-        if (c == null) {
-            s.show(emptyList(), -1)
-            return
-        }
         val swear = prefs.swearWords
         val auto = autocorrectOn()
         val locked = shift.locked
+        val shortcut = Shortcuts.get(this).find(typed)
+        val emojiLangs = if (prefs.emojiSuggest) wordLanguages().ifEmpty { listOf(prefs.language) } else emptyList()
         Dictionaries.onWorker {
-            val cands = c.suggest(typed, swear)
-            val fix = if (auto) c.autocorrection(typed, cands) else null
+            val cands = c?.suggest(typed, swear).orEmpty()
+            val fix = if (auto && shortcut == null) c?.autocorrection(typed, cands) else null
+            val emoji = emojiFor(typed, emojiLangs)
             main.post {
                 if (gen != suggestGen) return@post
                 lastWord = typed
                 lastCandidates = cands
                 lastAuto = fix
-                showSuggestions(typed, cands, fix, locked)
+                showSuggestions(typed, cands, fix, locked, shortcut, emoji)
             }
         }
     }
 
-    private fun showSuggestions(typed: String, cands: List<Candidate>, fix: String?, locked: Boolean) {
+    /** The emoji whose name is [typed] in one of the languages in use. Runs on the word thread. */
+    private fun emojiFor(typed: String, langs: List<String>): String? {
+        if (langs.isEmpty() || typed.length < EmojiWords.MIN_SUGGEST) return null
+        val ok = EmojiSuggestable.get(this)
+        for (l in langs) EmojiWords.get(this, l)?.suggest(typed) { it in ok }?.let { return it }
+        return null
+    }
+
+    /**
+     * Fills the strip: what was typed, then the best guesses. A shortcut's text takes the middle
+     * slot. An emoji for the word takes the last slot, unless autocorrect is about to use it.
+     */
+    private fun showSuggestions(typed: String, cands: List<Candidate>, fix: String?, locked: Boolean, shortcut: String?, emoji: String?) {
         val words = ArrayList<String>(SuggestionStrip.SLOTS)
         words += typed
+        if (shortcut != null) words += Chars.applyCase(typed, shortcut, locked)
         for (cand in cands) {
             if (words.size == SuggestionStrip.SLOTS) break
             val w = Chars.applyCase(typed, cand.word, locked)
             if (words.none { it == w } && !cand.word.equals(typed, ignoreCase = false)) words += w
         }
         val highlight = if (fix == null) -1 else words.indexOf(Chars.applyCase(typed, fix, locked)).takeIf { it > 0 } ?: -1
+        if (emoji != null) {
+            val shown = recents.toned(emoji)
+            val last = SuggestionStrip.SLOTS - 1
+            val slot = if (words.size < SuggestionStrip.SLOTS) words.size else last
+            if (slot != highlight && !(shortcut != null && slot == 1)) {
+                if (slot < words.size) words[slot] = shown else words += shown
+                emojiOffer = shown
+                emojiOfferSlot = slot
+            }
+        }
         strip?.show(words, highlight)
     }
 
     /** What autocorrect would put in place of [typed], from the last suggestions when they match. */
     fun autocorrection(typed: String): String? {
+        // A shortcut is a word you made up on purpose: autocorrect leaves it alone.
+        if (Shortcuts.get(this).find(typed) != null) return null
         if (typed == lastWord) return lastAuto
         val c = corrector() ?: return null
         return c.autocorrection(typed, c.suggest(typed, prefs.swearWords))
@@ -592,6 +639,7 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
 
     override fun tap(k: PlacedKey) {
         val key = k.key
+        if (searching && searchKey(key)) return
         when (key.kind) {
             Kind.CHAR -> type(if (key.isLetter && shift.upper) key.shifted() else key.output, key.isLetter)
             Kind.SPACE -> {
@@ -647,6 +695,10 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
                 return
             }
         }
+        if (searching) {
+            searchType(text)
+            return
+        }
         type(text, text.length == 1 && text[0].isLetter())
         updateShift()
     }
@@ -669,15 +721,28 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
     }
 
     override fun backspaceRepeat() {
+        if (searching) {
+            searchBackspace()
+            return
+        }
         composer.backspace()
         updateShift()
     }
 
-    override fun cursor(steps: Int) = composer.cursor(steps)
+    override fun cursor(steps: Int) {
+        if (!searching) composer.cursor(steps)
+    }
 
-    override fun selectWords(words: Int) = composer.selectWords(words)
+    override fun selectWords(words: Int) {
+        if (!searching) composer.selectWords(words)
+    }
 
     override fun deleteSelectedWords() {
+        if (searching) {
+            query.setLength(0)
+            updateSearch()
+            return
+        }
         composer.deleteSelectedWords()
         updateShift()
     }
@@ -707,7 +772,7 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
         }
     }
 
-    override fun swipeAllowed(): Boolean = swipeOn() && decoder != null
+    override fun swipeAllowed(): Boolean = !searching && swipeOn() && decoder != null
 
     override fun swipeMoved(x: Float, y: Float) {
         trail?.add(x, y)
@@ -800,6 +865,15 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
     override fun pastePressed() = Paste.paste(this, currentInputConnection)
 
     override fun picked(slot: Int, word: String) {
+        val offer = emojiOffer
+        if (offer != null && slot == emojiOfferSlot && word == offer) {
+            // The word stays and the emoji goes after it: "pizza 🍕".
+            val typed = composer.word.toString()
+            recents.used(offer)
+            composer.pick(if (typed.isEmpty()) offer else "$typed $offer", slot)
+            updateShift()
+            return
+        }
         if (composer.swiped) {
             composer.swapSwiped(word)
             return
@@ -954,8 +1028,10 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
         syncPanelHeight()
         ep.visibility = View.VISIBLE
         keys?.visibility = View.INVISIBLE
+        val lang = prefs.language
         Dictionaries.onWorker {
             val groups = EmojiData.load(this)
+            EmojiWords.get(this, lang)
             main.post { if (ep.visibility == View.VISIBLE) ep.show(groups, recents) }
         }
     }
@@ -979,6 +1055,95 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
         closeEmoji()
         updateShift()
     }
+
+    // ---- Emoji search ----
+
+    /** Opens the search: the letter keys come back and type into it, the strip makes way. */
+    override fun emojiSearch() {
+        val sb = searchBar ?: return
+        closeEmoji()
+        searching = true
+        query.setLength(0)
+        page = Page.BASE
+        shift.reset()
+        strip?.visibility = View.GONE
+        sb.visibility = View.VISIBLE
+        showLayout()
+        updateShift()
+        updateSearch()
+    }
+
+    /** Leaves the search. With [toBoard], back to the emoji board; otherwise to the keys. */
+    private fun closeSearch(toBoard: Boolean) {
+        if (!searching) return
+        searching = false
+        query.setLength(0)
+        searchBar?.visibility = View.GONE
+        strip?.visibility = View.VISIBLE
+        page = Page.BASE
+        showLayout()
+        updateShift()
+        if (toBoard) openEmoji()
+    }
+
+    /** A key while searching. Returns false for keys that work as usual (shift, symbols). */
+    private fun searchKey(key: Key): Boolean {
+        when (key.kind) {
+            Kind.CHAR -> searchType(if (key.isLetter && shift.upper) key.shifted() else key.output)
+            Kind.SPACE -> if (query.isNotEmpty() && query.last() != ' ') searchType(" ")
+            Kind.BACKSPACE -> searchBackspace()
+            Kind.ENTER -> closeSearch(true)
+            else -> return false
+        }
+        if (key.isLetter) shift.typed()
+        updateShift()
+        return true
+    }
+
+    private fun searchType(text: String) {
+        if (query.length >= MAX_QUERY) return
+        query.append(text)
+        updateSearch()
+    }
+
+    private fun searchBackspace() {
+        if (query.isEmpty()) return
+        val n = if (query.length >= 2 && Character.isSurrogatePair(query[query.length - 2], query[query.length - 1])) 2 else 1
+        query.setLength(query.length - n)
+        updateSearch()
+    }
+
+    /** Searches the keyboard's language first, then English, and shows what it found. */
+    private fun updateSearch() {
+        val sb = searchBar ?: return
+        val q = query.toString()
+        val lang = prefs.language
+        Dictionaries.onWorker {
+            val found = if (q.isBlank()) {
+                null
+            } else {
+                val ok = EmojiData.load(this).flatMap { g -> g.entries.map { it.emoji } }.toHashSet()
+                val out = LinkedHashSet<String>()
+                for (l in listOf(lang, "en").distinct()) {
+                    EmojiWords.get(this, l)?.search(q)?.forEach { if (it in ok) out += it }
+                }
+                out.toList()
+            }
+            EmojiWords.get(this, lang)
+            main.post {
+                if (!searching || q != query.toString()) return@post
+                val list = (found ?: recents.list).map { recents.toned(it) }
+                sb.show(q, list) { e -> EmojiWords.loaded(lang)?.name(e) ?: EmojiWords.loaded("en")?.name(e) ?: e }
+            }
+        }
+    }
+
+    override fun searchPicked(emoji: String) {
+        recents.used(emoji)
+        composer.text(emoji)
+    }
+
+    override fun searchClose() = closeSearch(true)
 
     private fun openMenu() {
         val m = menu ?: return
@@ -1030,6 +1195,8 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
     }
 
     companion object {
+        const val MAX_QUERY = 40
+
         /** Learned words count as real words, about as common as an everyday word. */
         const val LEARNED_FREQUENCY = 120
     }

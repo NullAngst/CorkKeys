@@ -1,5 +1,15 @@
 # Changes
 
+2026.11.28 - Emoji search, emoji suggestions, text shortcuts
+
+* Emoji search from a magnifier on the emoji board. The letter keys type into it; it matches names and keywords in the keyboard's language and English, ignoring case and accents. With nothing typed it shows recent emoji
+* Emoji suggestions, on by default: when the typed word is an emoji's whole name ("pizza", "Hund", "fuego") the emoji takes the last slot of the strip and goes in after the word. The symbols group and emoji the phone can't draw are never offered
+* Text shortcuts: a new settings screen to add, change and delete them. A shortcut's text shows in the middle of the strip, autocorrect never changes a shortcut, and they're kept in credential-encrypted storage
+* TalkBack reads emoji names in the keyboard's language
+* tools/convert_emoji_words.py builds the names and keywords from Unicode CLDR, plus a maintenance step for it
+
+Reasons for changes: requested after the clipboard history and emoji release. Emoji suggestions only match whole names because keyword matching offered an emoji on about one in three of the most common words in each language.
+
 2026.11.28 - Clipboard history and emoji
 
 * Clipboard history, off by default and switched on on the Privacy page, with its own button next to Paste: every copy kept in memory for an hour, pinned clips kept until deleted, Clear for the unpinned ones

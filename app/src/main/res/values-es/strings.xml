@@ -196,4 +196,26 @@
     <string name="privacy_clip_keep_none">Ninguno, solo en memoria</string>
     <string name="privacy_clip_keep_n">Los %1$d más recientes</string>
     <string name="privacy_clip_keep_note">Cada copia se queda en memoria. Esta cantidad de los más recientes, más todos los fijados, también se guarda cifrada en el teléfono para que sobreviva a un reinicio. Aun así desaparecen tras una hora si no están fijados.</string>
+    <string name="emoji_search">Buscar emojis</string>
+    <string name="emoji_search_hint">Buscar emojis</string>
+    <string name="emoji_search_none">No se encontraron emojis</string>
+    <string name="emoji_search_back">Volver a los emojis</string>
+    <string name="settings_emoji_suggest">Sugerencias de emojis</string>
+    <string name="settings_emoji_suggest_sub">Cuando la palabra que escribes es el nombre de un emoji, como pizza o perro, el emoji aparece en la barra. Tócalo para añadirlo después de la palabra.</string>
+    <string name="settings_shortcuts_sub">Escribe una palabra corta y obtén el texto completo en la barra</string>
+    <string name="shortcuts_title">Atajos de texto</string>
+    <string name="shortcuts_intro">Escribe un atajo y su texto aparece en el centro de la barra. Tócalo para insertar el texto. Nada cambia por sí solo, y la autocorrección no toca tus atajos. Se guardan solo en el teléfono, en un almacenamiento que no se puede leer hasta desbloquearlo una vez después de reiniciar.</string>
+    <string name="shortcuts_locked">Desbloquea el teléfono una vez para ver y cambiar tus atajos.</string>
+    <string name="shortcuts_add">Añadir un atajo</string>
+    <string name="shortcuts_edit">Cambiar atajo</string>
+    <string name="shortcuts_none">Todavía no hay atajos.</string>
+    <string name="shortcuts_key">Atajo</string>
+    <string name="shortcuts_key_hint">xq</string>
+    <string name="shortcuts_text">Texto</string>
+    <string name="shortcuts_text_hint">porque</string>
+    <string name="shortcuts_save">Guardar</string>
+    <string name="shortcuts_bad_key">Un atajo es una palabra de hasta 32 letras. Sin espacios, números ni símbolos.</string>
+    <string name="shortcuts_no_text">Escribe el texto que representa el atajo.</string>
+    <string name="shortcuts_too_long">El texto es demasiado largo. 2000 caracteres como máximo.</string>
+    <string name="shortcuts_taken">Ese atajo ya existe.</string>
 </resources>

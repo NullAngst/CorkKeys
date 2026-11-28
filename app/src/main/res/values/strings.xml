@@ -209,4 +209,26 @@
     <string name="privacy_clip_keep_none">None, memory only</string>
     <string name="privacy_clip_keep_n">The newest %1$d</string>
     <string name="privacy_clip_keep_note">Every copy is kept in memory. This many of the newest, plus every pinned clip, are also saved encrypted on the phone so they survive a restart. They still go after an hour unless pinned.</string>
+    <string name="emoji_search">Search emoji</string>
+    <string name="emoji_search_hint">Search emoji</string>
+    <string name="emoji_search_none">No emoji found</string>
+    <string name="emoji_search_back">Back to the emoji</string>
+    <string name="settings_emoji_suggest">Emoji suggestions</string>
+    <string name="settings_emoji_suggest_sub">When the word you type is an emoji\'s name, like pizza or dog, the emoji shows up in the strip. Tap it to add it after the word.</string>
+    <string name="settings_shortcuts_sub">Type a short word, get the full text in the strip</string>
+    <string name="shortcuts_title">Text shortcuts</string>
+    <string name="shortcuts_intro">Type a shortcut and its text shows up in the middle of the strip. Tap it to put the text in. Nothing changes on its own, and autocorrect leaves your shortcuts alone. Kept on the phone only, in storage that can\'t be read until it has been unlocked once after a restart.</string>
+    <string name="shortcuts_locked">Unlock the phone once to see and change your shortcuts.</string>
+    <string name="shortcuts_add">Add a shortcut</string>
+    <string name="shortcuts_edit">Change shortcut</string>
+    <string name="shortcuts_none">No shortcuts yet.</string>
+    <string name="shortcuts_key">Shortcut</string>
+    <string name="shortcuts_key_hint">brb</string>
+    <string name="shortcuts_text">Text</string>
+    <string name="shortcuts_text_hint">be right back</string>
+    <string name="shortcuts_save">Save</string>
+    <string name="shortcuts_bad_key">A shortcut is one word of letters, up to 32 of them. No spaces, digits or symbols.</string>
+    <string name="shortcuts_no_text">Type the text the shortcut stands for.</string>
+    <string name="shortcuts_too_long">That text is too long. 2000 characters at most.</string>
+    <string name="shortcuts_taken">That shortcut is already in use.</string>
 </resources>

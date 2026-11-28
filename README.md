@@ -21,6 +21,9 @@ A new install is a plain keyboard. Suggestions, autocorrect, swipe and learned w
 - A Paste button at the right end of the strip. With clipboard history off, nothing touches the clipboard until you press it.
 - Clipboard history, off by default, with its own button next to Paste. Every copy is kept in memory for an hour; pin a clip and it stays. You pick how many of the newest clips are also saved, encrypted, across restarts (none, 1, 3, 5, 10, 20 or 50; 5 by default). Copies an app marks sensitive, like passwords from a password manager, are never kept, nor is anything copied while incognito. Hidden in password fields and on the lock screen.
 - Emoji: long-press the comma (it shows a small `:)`) and slide to the emoji button, or open them from the tools row. Every group in one scroll with tabs, recently used first, skin tones on long-press. Emoji your phone's font can't draw are left out. Recents and picked tones stay in memory only. Backspace takes a whole emoji, flags and families included.
+- Emoji search from the magnifier on the emoji board: the letter keys type into the search, which matches names and keywords in your keyboard's language (from Unicode's CLDR) and in English, ignoring accents.
+- Emoji suggestions: when the word you type is an emoji's name, like pizza, dog or Hund, the emoji takes the last slot of the strip. Tap it and it goes in after the word. On by default; only whole names count, so everyday words like "you" or "this" never offer one.
+- Text shortcuts you set up in settings: type `brb` and "be right back" shows up in the middle of the strip. Nothing expands on its own, and autocorrect leaves your shortcuts alone.
 - Slide along the space bar to move the cursor. Slide left from backspace to delete whole words, slide back right to put them back before you lift. Hold backspace to repeat.
 - A tools row with the editing panel (arrows, select, select all, cut, copy, paste, start and end of line), emoji, one-handed mode, a floating keyboard you drag anywhere, a voice keyboard handoff and settings.
 - Android's spell checker service, from the same word lists, for red underlines in other apps.
@@ -29,7 +32,7 @@ A new install is a plain keyboard. Suggestions, autocorrect, swipe and learned w
 - TalkBack support with explore-by-touch typing.
 - Works on the lock screen right after a reboot.
 
-Left out on purpose: GIF and sticker search, emoji search, next-word prediction, cloud sync, online spell check, built-in voice typing, analytics, crash reporting, ads.
+Left out on purpose: GIF and sticker search, next-word prediction, cloud sync, online spell check, built-in voice typing, analytics, crash reporting, ads.
 
 ## Screenshots
 
@@ -57,7 +60,7 @@ Themes: Verdigris, Kawaii Light, Kawaii Dark, Dark with flat keys, Material You.
 
 ## Privacy, in short
 
-CorkKeys asks Android for no permissions at all. Without INTERNET, Android refuses every network connection it could try to make. Nothing you type is written anywhere unless you turn on learned words or clipboard history, and then only the words themselves or the clips are kept. CI fails the build if a permission, a logging call, or clipboard use outside `Paste.kt` and `ClipboardHistory.kt` ever shows up. The full notes are in [PRIVACY.md](PRIVACY.md).
+CorkKeys asks Android for no permissions at all. Without INTERNET, Android refuses every network connection it could try to make. Nothing you type is written anywhere unless you turn on learned words or clipboard history, and then only the words themselves or the clips are kept. Text shortcuts you add are saved on the phone too. CI fails the build if a permission, a logging call, or clipboard use outside `Paste.kt` and `ClipboardHistory.kt` ever shows up. The full notes are in [PRIVACY.md](PRIVACY.md).
 
 ## Install and set up
 

@@ -18,6 +18,7 @@ On a new install, nothing you type is written anywhere. The word you are typing 
 | Learned words | Only with "Learn new words" on (off by default) | Credential-encrypted storage | The words themselves. Never what came before or after them, when you typed them, or how often. |
 | Removed words | When you long-press a suggestion to remove it | Credential-encrypted storage | The words themselves, so they stay removed. |
 | Clipboard history | Only with "Clipboard history" on (off by default) | Memory, plus an encrypted file in credential-encrypted storage | Text you copied: pinned clips, and as many of the newest as "Saved across restarts" says (5 by default). |
+| Text shortcuts | When you add one in settings | Credential-encrypted storage | Each shortcut and the text it stands for, exactly as you typed them. |
 | Recent emoji and skin tones | When you use the emoji board | Memory only | Which emoji you used last and the tone you picked for each. Gone when the keyboard restarts. |
 
 A word is learned only after you type it in full twice, letter by letter. The count of how often a word has been typed is kept in memory only and is gone when the keyboard closes. Turning "Learn new words" off deletes the learned words.
@@ -55,7 +56,11 @@ CI fails if Android's clipboard service shows up anywhere outside `Paste.kt` and
 
 ## Emoji
 
-The emoji list ships inside the app. Recently used emoji and the skin tone picked for each are kept in memory only, never written to storage, so they reset when the keyboard restarts.
+The emoji list, and the names and keywords emoji search and emoji suggestions use, ship inside the app. Searching happens on the phone, and what you search for is never stored. Recently used emoji and the skin tone picked for each are kept in memory only, never written to storage, so they reset when the keyboard restarts.
+
+## Text shortcuts
+
+Shortcuts are only what you type into the Text shortcuts screen. They're saved in credential-encrypted storage, like learned words, so they can't be read until the phone's first unlock after a reboot, and they're not in Android's backup. Put nothing in one you wouldn't want on the phone in plain text: the file is protected by the phone's encryption, not encrypted again on its own like clipboard history.
 
 ## Spell checker
 

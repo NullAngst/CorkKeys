@@ -100,6 +100,7 @@ class Prefs(val kv: KeyValues, systemLanguage: String = "en") {
     // Keys and feel
     var numberRow by bool("number_row", false)
     var emojiComma by bool("emoji_comma", true)
+    var emojiSuggest by bool("emoji_suggest", true)
     var vibrate by bool("vibrate", true)
     var bubbles by bool("bubbles", true)
     var bordered by bool("bordered", true)
