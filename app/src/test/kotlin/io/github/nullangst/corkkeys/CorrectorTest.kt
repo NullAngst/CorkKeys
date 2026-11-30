@@ -39,6 +39,33 @@ class CorrectorTest {
         }
     }
 
+    @Test
+    fun aLetterHitInsteadOfSpaceSplitsTheWord() {
+        val en = TestWords.corrector("en")
+        assertEquals("week day", fix(en, "weekbday"))
+        assertEquals("the cat", fix(en, "thebcat"))
+        assertEquals("of the", fix(en, "ofnthe"))
+        assertEquals("Next Monday", fix(en, "Nextbmonday"))
+        assertEquals("good night", fix(en, "goodvnight"))
+        // Only the letters above the space bar, and only common words on both sides.
+        assertTrue(fix(en, "weekxday") != "week day")
+        assertNull("both halves must be words", en.spaceSplit("hambrger"))
+        assertNull("a two-letter half must be common", en.spaceSplit("ugnlater"))
+        assertEquals("German nouns keep their capital", "das Haus", fix(TestWords.corrector("de"), "dasbhaus"))
+        assertEquals("la casa", fix(TestWords.corrector("es"), "lavcasa"))
+    }
+
+    @Test
+    fun capitalIIsASwitch() {
+        val en = TestWords.corrector("en")
+        fun lower(t: String) = en.autocorrection(t, en.suggest(t, false), capitalI = false)
+        assertNull("i stays i", lower("i"))
+        assertEquals("i'm", lower("im"))
+        assertEquals("don't", lower("dont"))
+        assertEquals("the", lower("teh"))
+        assertEquals("I", fix(en, "i"))
+    }
+
     /** Real words are never replaced: correct words, German nouns, and swear words and slurs. */
     private val keep = mapOf(
         "en" to listOf("the", "hello", "their", "there", "cafe", "fuck", "fucking", "shit", "bitch", "cunt", "asshole", "bollocks", "crap", "nigger", "faggot", "retard"),

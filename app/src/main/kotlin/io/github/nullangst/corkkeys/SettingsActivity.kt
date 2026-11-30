@@ -116,6 +116,7 @@ class SettingsActivity : Activity() {
             add(Ui.note(this, pal, getString(R.string.settings_words_failed, Dictionaries.failed.joinToString(", ") { Languages.name(this, it) })))
         }
         switch(R.string.settings_autocorrect, prefs.autocorrect, R.string.settings_autocorrect_sub, prefs.suggestions) { prefs.autocorrect = it }
+        switch(R.string.settings_capital_i, prefs.capitalI, R.string.settings_capital_i_sub, prefs.suggestions && prefs.autocorrect) { prefs.capitalI = it }
         switch(R.string.settings_swear, prefs.swearWords, R.string.settings_swear_sub, prefs.suggestions) { prefs.swearWords = it }
         switch(R.string.settings_no_suggest_fields, prefs.inNoSuggestFields, R.string.settings_no_suggest_fields_sub, prefs.suggestions) {
             prefs.inNoSuggestFields = it

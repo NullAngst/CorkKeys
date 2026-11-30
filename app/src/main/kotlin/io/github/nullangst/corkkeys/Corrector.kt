@@ -129,13 +129,62 @@ class Corrector(
      * What autocorrect would put in place of [typed], or null to leave it. [candidates] is a
      * [suggest] result for the same word, so the walk isn't run twice.
      */
-    fun autocorrection(typed: String, candidates: List<Candidate>): String? {
+    fun autocorrection(typed: String, candidates: List<Candidate>, capitalI: Boolean = true): String? {
         if (typed.any { it.isDigit() } || inList(typed)) return null
-        val best = candidates.firstOrNull { it.correction } ?: return null
-        if (best.word == typed) return null
+        val split = spaceSplit(typed)
+        val best = candidates.firstOrNull { it.correction }
+        if (split != null && (best == null || split.second > best.score)) return split.first
+        if (best == null || best.word == typed) return null
         // One letter is only ever fixed in case: i becomes I.
         if (typed.length < 2 && !best.word.equals(typed, ignoreCase = true)) return null
-        return if (best.score >= AUTOCORRECT_MARGIN) best.word else null
+        if (best.score < AUTOCORRECT_MARGIN) return null
+        if (!capitalI && best.word in I_FORMS && typed[0].isLowerCase()) {
+            // "i" stays "i", and "im" becomes "i'm", not "I'm".
+            val lower = "i" + best.word.substring(1)
+            return if (lower == typed) null else lower
+        }
+        return best.word
+    }
+
+    /** The highest frequency of a word in any list, matched the way [inList] matches, with the list's spelling. */
+    private fun lookup(w: String, capitalToo: Boolean = false): Pair<String, Int>? {
+        var out: Pair<String, Int>? = null
+        val tries = if (capitalToo) (forms(w) + Chars.capitalize(w)).distinct() else forms(w)
+        for (f in tries) for (d in all) {
+            val id = d.find(f)
+            if (id < 0 || d.offensive(id) || isRemoved(f)) continue
+            val fr = d.frequency(id)
+            if (out == null || fr > out.second) out = d.word(id) to fr
+        }
+        return out
+    }
+
+    /**
+     * A word with a letter where the space should have been: "weekbday" is "week day". Only the
+     * letters just above the space bar count, and both halves have to be common words, so a
+     * name or an unknown word doesn't get cut in two. Returns the two words and their score,
+     * which is ranked against the best one-word correction.
+     */
+    fun spaceSplit(typed: String): Pair<String, Float>? {
+        if (typed.length < 2 * MIN_SPLIT_PART + 1 || typed.length > MAX_TYPED) return null
+        var best: Pair<String, Float>? = null
+        for (i in MIN_SPLIT_PART until typed.length - MIN_SPLIT_PART) {
+            if (Chars.base(typed[i]) !in SPACE_ROW) continue
+            val left = typed.substring(0, i)
+            val right = typed.substring(i + 1)
+            if (!left.all { it.isLetter() } || !right.all { it.isLetter() }) continue
+            val l = lookup(left) ?: continue
+            // A lower-case half is looked up as typed, so "dow" never becomes "Dow". The right half
+            // may take a capital when it's long enough to be more than a short name: "Monday".
+            val r = lookup(right, capitalToo = right.length >= 4) ?: continue
+            if ((left.length < 3 && l.second < SHORT_PART_FREQ) || (right.length < 3 && r.second < SHORT_PART_FREQ)) continue
+            val score = minOf(l.second, r.second) - EDIT_WEIGHT * NEAR
+            if (score < AUTOCORRECT_MARGIN) continue
+            // The left half keeps the case it was typed in; the right one takes the list's ("Monday").
+            val words = (if (left[0].isUpperCase()) left else l.first) + " " + r.first
+            if (best == null || score > best.second) best = words to score
+        }
+        return best
     }
 
     /** One walk of one trie against the typed word, a Damerau-Levenshtein row per node. */
@@ -283,5 +332,19 @@ class Corrector(
         const val EXTRA_LETTER_COST = 0.04f
         const val COMPLETIONS = 6
         const val MAX_TYPED = 40
+
+        /** The letters right above the space bar on every layout: what a thumb hits for a space. */
+        val SPACE_ROW = setOf('c', 'v', 'b', 'n', 'm')
+        const val MIN_SPLIT_PART = 2
+
+        /**
+         * A two-letter half has to be among the very commonest words ("of", "to", "in"). Run
+         * over every rarer English word, looser limits cut "nonstop" into "no stop" and
+         * "salesman" into "sales an".
+         */
+        const val SHORT_PART_FREQ = 205
+
+        /** The English I and its contractions, for the "Capitalize i" switch. */
+        val I_FORMS = setOf("I", "I'm", "I'll", "I've", "I'd", "I’m", "I’ll", "I’ve", "I’d")
     }
 }
