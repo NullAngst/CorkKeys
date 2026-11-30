@@ -1,0 +1,653 @@
+--------- beginning of system
+11-30 05:30:59.929   559   685 D InputMethodManagerService: Initializing Handwriting Spy
+11-30 05:31:14.228   559   685 D InputMethodManagerService: Initializing Handwriting Spy
+11-30 05:32:11.592   559  1009 W InputMethodManagerService: Session failed to close due to remote exception
+11-30 05:32:11.592   559  1009 W InputMethodManagerService: android.os.DeadObjectException
+11-30 05:32:11.592   559  1009 W InputMethodManagerService: 	at android.os.BinderProxy.transactNative(Native Method)
+11-30 05:32:11.592   559  1009 W InputMethodManagerService: 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+11-30 05:32:11.592   559  1009 W InputMethodManagerService: 	at com.android.internal.inputmethod.IInputMethodSession$Stub$Proxy.finishSession(IInputMethodSession.java:356)
+11-30 05:32:11.592   559  1009 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.finishSessionLocked(InputMethodManagerService.java:2600)
+11-30 05:32:11.592   559  1009 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionLocked(InputMethodManagerService.java:2572)
+11-30 05:32:11.592   559  1009 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.onClientRemoved(InputMethodManagerService.java:1879)
+11-30 05:32:11.592   559  1009 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.lambda$new$1(InputMethodManagerService.java:1314)
+11-30 05:32:11.592   559  1009 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.$r8$lambda$RiP22qBKRNfsNzlNiU0kgFlcUmI(InputMethodManagerService.java:0)
+11-30 05:32:11.592   559  1009 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService$$ExternalSyntheticLambda2.onClientRemoved(R8$$SyntheticClass:0)
+11-30 05:32:11.592   559  1009 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController.removeClientAsBinder(ClientController.java:113)
+11-30 05:32:11.592   559  1009 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController.lambda$addClient$0(ClientController.java:64)
+11-30 05:32:11.592   559  1009 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController.$r8$lambda$eF4cD2NQlJ6H-Idt0s1NiLWRSeA(ClientController.java:0)
+11-30 05:32:11.592   559  1009 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController$$ExternalSyntheticLambda0.binderDied(R8$$SyntheticClass:0)
+11-30 05:32:11.592   559  1009 W InputMethodManagerService: 	at android.os.IBinder$DeathRecipient.binderDied(IBinder.java:333)
+11-30 05:32:11.592   559  1009 W InputMethodManagerService: 	at android.os.BinderProxy.sendDeathNotice(BinderProxy.java:726)
+11-30 05:32:11.765   559   559 W InputMethodManagerService: Session failed to close due to remote exception
+11-30 05:32:11.765   559   559 W InputMethodManagerService: android.os.DeadObjectException
+11-30 05:32:11.765   559   559 W InputMethodManagerService: 	at android.os.BinderProxy.transactNative(Native Method)
+11-30 05:32:11.765   559   559 W InputMethodManagerService: 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+11-30 05:32:11.765   559   559 W InputMethodManagerService: 	at com.android.internal.inputmethod.IInputMethodSession$Stub$Proxy.finishSession(IInputMethodSession.java:356)
+11-30 05:32:11.765   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.finishSessionLocked(InputMethodManagerService.java:2600)
+11-30 05:32:11.765   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionLocked(InputMethodManagerService.java:2572)
+11-30 05:32:11.765   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.lambda$clearClientSessionsLocked$9(InputMethodManagerService.java:2633)
+11-30 05:32:11.765   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.$r8$lambda$8ZQ2nu2-aBxC49RVGN6PZWSEoPg(InputMethodManagerService.java:0)
+11-30 05:32:11.765   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService$$ExternalSyntheticLambda14.accept(R8$$SyntheticClass:0)
+11-30 05:32:11.765   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController.forAllClients(ClientController.java:132)
+11-30 05:32:11.765   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionsLocked(InputMethodManagerService.java:2636)
+11-30 05:32:11.765   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController.clearCurMethodAndSessions(InputMethodBindingController.java:486)
+11-30 05:32:11.765   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController.-$$Nest$mclearCurMethodAndSessions(InputMethodBindingController.java:0)
+11-30 05:32:11.765   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController$2.onServiceDisconnected(InputMethodBindingController.java:438)
+11-30 05:32:11.765   559   559 W InputMethodManagerService: 	at android.app.LoadedApk$ServiceDispatcher.doConnected(LoadedApk.java:2203)
+11-30 05:32:11.765   559   559 W InputMethodManagerService: 	at android.app.LoadedApk$ServiceDispatcher$RunConnection.run(LoadedApk.java:2243)
+11-30 05:32:11.765   559   559 W InputMethodManagerService: 	at android.os.Handler.handleCallback(Handler.java:959)
+11-30 05:32:11.765   559   559 W InputMethodManagerService: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+11-30 05:32:11.765   559   559 W InputMethodManagerService: 	at android.os.Looper.loopOnce(Looper.java:232)
+11-30 05:32:11.765   559   559 W InputMethodManagerService: 	at android.os.Looper.loop(Looper.java:317)
+11-30 05:32:11.765   559   559 W InputMethodManagerService: 	at com.android.server.SystemServer.run(SystemServer.java:973)
+11-30 05:32:11.765   559   559 W InputMethodManagerService: 	at com.android.server.SystemServer.main(SystemServer.java:657)
+11-30 05:32:11.765   559   559 W InputMethodManagerService: 	at java.lang.reflect.Method.invoke(Native Method)
+11-30 05:32:11.765   559   559 W InputMethodManagerService: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+11-30 05:32:11.765   559   559 W InputMethodManagerService: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:864)
+11-30 05:32:13.268   559   685 D InputMethodManagerService: Initializing Handwriting Spy
+11-30 05:32:47.864   559  1821 W InputMethodManagerService: Session failed to close due to remote exception
+11-30 05:32:47.864   559  1821 W InputMethodManagerService: android.os.DeadObjectException
+11-30 05:32:47.864   559  1821 W InputMethodManagerService: 	at android.os.BinderProxy.transactNative(Native Method)
+11-30 05:32:47.864   559  1821 W InputMethodManagerService: 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+11-30 05:32:47.864   559  1821 W InputMethodManagerService: 	at com.android.internal.inputmethod.IInputMethodSession$Stub$Proxy.finishSession(IInputMethodSession.java:356)
+11-30 05:32:47.864   559  1821 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.finishSessionLocked(InputMethodManagerService.java:2600)
+11-30 05:32:47.864   559  1821 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionLocked(InputMethodManagerService.java:2572)
+11-30 05:32:47.864   559  1821 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.onClientRemoved(InputMethodManagerService.java:1879)
+11-30 05:32:47.864   559  1821 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.lambda$new$1(InputMethodManagerService.java:1314)
+11-30 05:32:47.864   559  1821 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.$r8$lambda$RiP22qBKRNfsNzlNiU0kgFlcUmI(InputMethodManagerService.java:0)
+11-30 05:32:47.864   559  1821 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService$$ExternalSyntheticLambda2.onClientRemoved(R8$$SyntheticClass:0)
+11-30 05:32:47.864   559  1821 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController.removeClientAsBinder(ClientController.java:113)
+11-30 05:32:47.864   559  1821 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController.lambda$addClient$0(ClientController.java:64)
+11-30 05:32:47.864   559  1821 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController.$r8$lambda$eF4cD2NQlJ6H-Idt0s1NiLWRSeA(ClientController.java:0)
+11-30 05:32:47.864   559  1821 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController$$ExternalSyntheticLambda0.binderDied(R8$$SyntheticClass:0)
+11-30 05:32:47.864   559  1821 W InputMethodManagerService: 	at android.os.IBinder$DeathRecipient.binderDied(IBinder.java:333)
+11-30 05:32:47.864   559  1821 W InputMethodManagerService: 	at android.os.BinderProxy.sendDeathNotice(BinderProxy.java:726)
+11-30 05:32:47.920   559   559 W InputMethodManagerService: Session failed to close due to remote exception
+11-30 05:32:47.920   559   559 W InputMethodManagerService: android.os.DeadObjectException
+11-30 05:32:47.920   559   559 W InputMethodManagerService: 	at android.os.BinderProxy.transactNative(Native Method)
+11-30 05:32:47.920   559   559 W InputMethodManagerService: 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+11-30 05:32:47.920   559   559 W InputMethodManagerService: 	at com.android.internal.inputmethod.IInputMethodSession$Stub$Proxy.finishSession(IInputMethodSession.java:356)
+11-30 05:32:47.920   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.finishSessionLocked(InputMethodManagerService.java:2600)
+11-30 05:32:47.920   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionLocked(InputMethodManagerService.java:2572)
+11-30 05:32:47.920   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.lambda$clearClientSessionsLocked$9(InputMethodManagerService.java:2633)
+11-30 05:32:47.920   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.$r8$lambda$8ZQ2nu2-aBxC49RVGN6PZWSEoPg(InputMethodManagerService.java:0)
+11-30 05:32:47.920   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService$$ExternalSyntheticLambda14.accept(R8$$SyntheticClass:0)
+11-30 05:32:47.920   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController.forAllClients(ClientController.java:132)
+11-30 05:32:47.920   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionsLocked(InputMethodManagerService.java:2636)
+11-30 05:32:47.920   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController.clearCurMethodAndSessions(InputMethodBindingController.java:486)
+11-30 05:32:47.920   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController.-$$Nest$mclearCurMethodAndSessions(InputMethodBindingController.java:0)
+11-30 05:32:47.920   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController$2.onServiceDisconnected(InputMethodBindingController.java:438)
+11-30 05:32:47.920   559   559 W InputMethodManagerService: 	at android.app.LoadedApk$ServiceDispatcher.doConnected(LoadedApk.java:2203)
+11-30 05:32:47.920   559   559 W InputMethodManagerService: 	at android.app.LoadedApk$ServiceDispatcher$RunConnection.run(LoadedApk.java:2243)
+11-30 05:32:47.920   559   559 W InputMethodManagerService: 	at android.os.Handler.handleCallback(Handler.java:959)
+11-30 05:32:47.920   559   559 W InputMethodManagerService: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+11-30 05:32:47.920   559   559 W InputMethodManagerService: 	at android.os.Looper.loopOnce(Looper.java:232)
+11-30 05:32:47.920   559   559 W InputMethodManagerService: 	at android.os.Looper.loop(Looper.java:317)
+11-30 05:32:47.920   559   559 W InputMethodManagerService: 	at com.android.server.SystemServer.run(SystemServer.java:973)
+11-30 05:32:47.920   559   559 W InputMethodManagerService: 	at com.android.server.SystemServer.main(SystemServer.java:657)
+11-30 05:32:47.920   559   559 W InputMethodManagerService: 	at java.lang.reflect.Method.invoke(Native Method)
+11-30 05:32:47.920   559   559 W InputMethodManagerService: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+11-30 05:32:47.920   559   559 W InputMethodManagerService: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:864)
+11-30 05:32:48.939   559   685 D InputMethodManagerService: Initializing Handwriting Spy
+--------- beginning of main
+11-30 05:33:18.176   559   685 I ImeTracker: com.google.android.apps.nexuslauncher:7bbd05ef: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:33:18.180   559   685 I ImeTracker: com.google.android.apps.nexuslauncher:7bbd05ef: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:33:18.738   559   685 D InputMethodManagerService: Initializing Handwriting Spy
+11-30 05:33:23.195   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:c0a9f7da: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:33:23.195   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:c0a9f7da: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:33:28.335  5613  5613 I ImeTracker: io.github.nullangst.corkkeys.debug:6ac911ae: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser true
+11-30 05:33:29.314  5613  5613 I ImeTracker: io.github.nullangst.corkkeys.debug:6ac911ae: onShown
+11-30 05:33:41.941   559   685 I ImeTracker: com.google.android.apps.nexuslauncher:1b82a48a: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:33:41.941   559   685 I ImeTracker: com.google.android.apps.nexuslauncher:1b82a48a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:33:42.238   559   685 D InputMethodManagerService: Initializing Handwriting Spy
+11-30 05:33:47.362   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:315c9719: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:33:47.367   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:315c9719: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:33:52.398  5798  5798 I ImeTracker: io.github.nullangst.corkkeys.debug:a81e3950: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser true
+11-30 05:33:53.337  5798  5798 I ImeTracker: io.github.nullangst.corkkeys.debug:a81e3950: onShown
+11-30 05:34:06.361   559   685 I ImeTracker: com.google.android.apps.nexuslauncher:18fa1578: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:34:06.361   559   685 I ImeTracker: com.google.android.apps.nexuslauncher:18fa1578: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:34:06.541   559   685 D InputMethodManagerService: Initializing Handwriting Spy
+11-30 05:34:11.424   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:d5b6c86d: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:34:11.426   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:d5b6c86d: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:34:16.549  5990  5990 I ImeTracker: io.github.nullangst.corkkeys.debug:b9f75e7a: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser true
+11-30 05:34:17.708  5990  5990 I ImeTracker: io.github.nullangst.corkkeys.debug:b9f75e7a: onShown
+11-30 05:34:25.438  5990  5990 I ImeTracker: io.github.nullangst.corkkeys.debug:82dde458: onRequestHide at ORIGIN_IME reason HIDE_SOFT_INPUT_BY_BACK_KEY fromUser true
+11-30 05:34:25.482  5990  5990 I ImeTracker: io.github.nullangst.corkkeys.debug:13d16ba: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_ON_ANIMATION_STATE_CHANGED fromUser false
+11-30 05:34:25.483  5990  5990 I ImeTracker: io.github.nullangst.corkkeys.debug:82dde458: onHidden
+11-30 05:34:25.483   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:13d16ba: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:34:28.932   559   685 I ImeTracker: com.google.android.apps.nexuslauncher:38d7d1bb: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:34:28.932   559   685 I ImeTracker: com.google.android.apps.nexuslauncher:38d7d1bb: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:34:29.169   559   685 D InputMethodManagerService: Initializing Handwriting Spy
+11-30 05:34:33.618   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:552fe1c0: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:34:33.618   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:552fe1c0: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:34:38.744  6225  6225 I ImeTracker: io.github.nullangst.corkkeys.debug:c71b32a5: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser true
+11-30 05:34:39.882  6225  6225 I ImeTracker: io.github.nullangst.corkkeys.debug:c71b32a5: onShown
+11-30 05:35:15.300   559   559 W InputMethodManagerService: Session failed to close due to remote exception
+11-30 05:35:15.300   559   559 W InputMethodManagerService: android.os.DeadObjectException
+11-30 05:35:15.300   559   559 W InputMethodManagerService: 	at android.os.BinderProxy.transactNative(Native Method)
+11-30 05:35:15.300   559   559 W InputMethodManagerService: 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+11-30 05:35:15.300   559   559 W InputMethodManagerService: 	at com.android.internal.inputmethod.IInputMethodSession$Stub$Proxy.finishSession(IInputMethodSession.java:356)
+11-30 05:35:15.300   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.finishSessionLocked(InputMethodManagerService.java:2600)
+11-30 05:35:15.300   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionLocked(InputMethodManagerService.java:2572)
+11-30 05:35:15.300   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.lambda$clearClientSessionsLocked$9(InputMethodManagerService.java:2633)
+11-30 05:35:15.300   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.$r8$lambda$8ZQ2nu2-aBxC49RVGN6PZWSEoPg(InputMethodManagerService.java:0)
+11-30 05:35:15.300   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService$$ExternalSyntheticLambda14.accept(R8$$SyntheticClass:0)
+11-30 05:35:15.300   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController.forAllClients(ClientController.java:132)
+11-30 05:35:15.300   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionsLocked(InputMethodManagerService.java:2636)
+11-30 05:35:15.300   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController.clearCurMethodAndSessions(InputMethodBindingController.java:486)
+11-30 05:35:15.300   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController.-$$Nest$mclearCurMethodAndSessions(InputMethodBindingController.java:0)
+11-30 05:35:15.300   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController$2.onServiceDisconnected(InputMethodBindingController.java:438)
+11-30 05:35:15.300   559   559 W InputMethodManagerService: 	at android.app.LoadedApk$ServiceDispatcher.doConnected(LoadedApk.java:2203)
+11-30 05:35:15.300   559   559 W InputMethodManagerService: 	at android.app.LoadedApk$ServiceDispatcher$RunConnection.run(LoadedApk.java:2243)
+11-30 05:35:15.300   559   559 W InputMethodManagerService: 	at android.os.Handler.handleCallback(Handler.java:959)
+11-30 05:35:15.300   559   559 W InputMethodManagerService: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+11-30 05:35:15.300   559   559 W InputMethodManagerService: 	at android.os.Looper.loopOnce(Looper.java:232)
+11-30 05:35:15.300   559   559 W InputMethodManagerService: 	at android.os.Looper.loop(Looper.java:317)
+11-30 05:35:15.300   559   559 W InputMethodManagerService: 	at com.android.server.SystemServer.run(SystemServer.java:973)
+11-30 05:35:15.300   559   559 W InputMethodManagerService: 	at com.android.server.SystemServer.main(SystemServer.java:657)
+11-30 05:35:15.300   559   559 W InputMethodManagerService: 	at java.lang.reflect.Method.invoke(Native Method)
+11-30 05:35:15.300   559   559 W InputMethodManagerService: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+11-30 05:35:15.300   559   559 W InputMethodManagerService: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:864)
+11-30 05:35:15.333   559   559 W InputMethodManagerService: Session failed to close due to remote exception
+11-30 05:35:15.333   559   559 W InputMethodManagerService: android.os.DeadObjectException
+11-30 05:35:15.333   559   559 W InputMethodManagerService: 	at android.os.BinderProxy.transactNative(Native Method)
+11-30 05:35:15.333   559   559 W InputMethodManagerService: 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+11-30 05:35:15.333   559   559 W InputMethodManagerService: 	at com.android.internal.inputmethod.IInputMethodSession$Stub$Proxy.finishSession(IInputMethodSession.java:356)
+11-30 05:35:15.333   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.finishSessionLocked(InputMethodManagerService.java:2600)
+11-30 05:35:15.333   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionLocked(InputMethodManagerService.java:2572)
+11-30 05:35:15.333   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.lambda$clearClientSessionsLocked$9(InputMethodManagerService.java:2633)
+11-30 05:35:15.333   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.$r8$lambda$8ZQ2nu2-aBxC49RVGN6PZWSEoPg(InputMethodManagerService.java:0)
+11-30 05:35:15.333   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService$$ExternalSyntheticLambda14.accept(R8$$SyntheticClass:0)
+11-30 05:35:15.333   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController.forAllClients(ClientController.java:132)
+11-30 05:35:15.333   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionsLocked(InputMethodManagerService.java:2636)
+11-30 05:35:15.333   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController.clearCurMethodAndSessions(InputMethodBindingController.java:486)
+11-30 05:35:15.333   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController.-$$Nest$mclearCurMethodAndSessions(InputMethodBindingController.java:0)
+11-30 05:35:15.333   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController$2.onServiceDisconnected(InputMethodBindingController.java:438)
+11-30 05:35:15.333   559   559 W InputMethodManagerService: 	at android.app.LoadedApk$ServiceDispatcher.doConnected(LoadedApk.java:2203)
+11-30 05:35:15.333   559   559 W InputMethodManagerService: 	at android.app.LoadedApk$ServiceDispatcher$RunConnection.run(LoadedApk.java:2243)
+11-30 05:35:15.333   559   559 W InputMethodManagerService: 	at android.os.Handler.handleCallback(Handler.java:959)
+11-30 05:35:15.333   559   559 W InputMethodManagerService: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+11-30 05:35:15.333   559   559 W InputMethodManagerService: 	at android.os.Looper.loopOnce(Looper.java:232)
+11-30 05:35:15.333   559   559 W InputMethodManagerService: 	at android.os.Looper.loop(Looper.java:317)
+11-30 05:35:15.333   559   559 W InputMethodManagerService: 	at com.android.server.SystemServer.run(SystemServer.java:973)
+11-30 05:35:15.333   559   559 W InputMethodManagerService: 	at com.android.server.SystemServer.main(SystemServer.java:657)
+11-30 05:35:15.333   559   559 W InputMethodManagerService: 	at java.lang.reflect.Method.invoke(Native Method)
+11-30 05:35:15.333   559   559 W InputMethodManagerService: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+11-30 05:35:15.333   559   559 W InputMethodManagerService: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:864)
+11-30 05:35:15.654   559   685 I ImeTracker: com.google.android.apps.nexuslauncher:83e90374: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:35:15.654   559   685 I ImeTracker: com.google.android.apps.nexuslauncher:83e90374: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:35:16.749   559   685 D InputMethodManagerService: Initializing Handwriting Spy
+11-30 05:35:21.044   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:73da300a: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:35:21.044   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:73da300a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:35:26.186  6541  6541 I ImeTracker: io.github.nullangst.corkkeys.debug:2f652fd5: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser true
+11-30 05:35:27.419  6541  6541 I ImeTracker: io.github.nullangst.corkkeys.debug:2f652fd5: onShown
+11-30 05:35:42.960   559   685 I ImeTracker: com.google.android.apps.nexuslauncher:795b7085: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:35:42.960   559   685 I ImeTracker: com.google.android.apps.nexuslauncher:795b7085: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:35:43.344   559   685 D InputMethodManagerService: Initializing Handwriting Spy
+11-30 05:35:47.724   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:a2050716: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:35:47.724   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:a2050716: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:35:52.824  6802  6802 I ImeTracker: io.github.nullangst.corkkeys.debug:b972a267: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser true
+11-30 05:35:53.910  6802  6802 I ImeTracker: io.github.nullangst.corkkeys.debug:b972a267: onShown
+11-30 05:35:56.226   559   559 W InputMethodManagerService: Session failed to close due to remote exception
+11-30 05:35:56.226   559   559 W InputMethodManagerService: android.os.DeadObjectException
+11-30 05:35:56.226   559   559 W InputMethodManagerService: 	at android.os.BinderProxy.transactNative(Native Method)
+11-30 05:35:56.226   559   559 W InputMethodManagerService: 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+11-30 05:35:56.226   559   559 W InputMethodManagerService: 	at com.android.internal.inputmethod.IInputMethodSession$Stub$Proxy.finishSession(IInputMethodSession.java:356)
+11-30 05:35:56.226   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.finishSessionLocked(InputMethodManagerService.java:2600)
+11-30 05:35:56.226   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionLocked(InputMethodManagerService.java:2572)
+11-30 05:35:56.226   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.lambda$clearClientSessionsLocked$9(InputMethodManagerService.java:2633)
+11-30 05:35:56.226   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.$r8$lambda$8ZQ2nu2-aBxC49RVGN6PZWSEoPg(InputMethodManagerService.java:0)
+11-30 05:35:56.226   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService$$ExternalSyntheticLambda14.accept(R8$$SyntheticClass:0)
+11-30 05:35:56.226   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController.forAllClients(ClientController.java:132)
+11-30 05:35:56.226   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionsLocked(InputMethodManagerService.java:2636)
+11-30 05:35:56.226   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController.clearCurMethodAndSessions(InputMethodBindingController.java:486)
+11-30 05:35:56.226   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController.-$$Nest$mclearCurMethodAndSessions(InputMethodBindingController.java:0)
+11-30 05:35:56.226   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController$2.onServiceDisconnected(InputMethodBindingController.java:438)
+11-30 05:35:56.226   559   559 W InputMethodManagerService: 	at android.app.LoadedApk$ServiceDispatcher.doConnected(LoadedApk.java:2203)
+11-30 05:35:56.226   559   559 W InputMethodManagerService: 	at android.app.LoadedApk$ServiceDispatcher$RunConnection.run(LoadedApk.java:2243)
+11-30 05:35:56.226   559   559 W InputMethodManagerService: 	at android.os.Handler.handleCallback(Handler.java:959)
+11-30 05:35:56.226   559   559 W InputMethodManagerService: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+11-30 05:35:56.226   559   559 W InputMethodManagerService: 	at android.os.Looper.loopOnce(Looper.java:232)
+11-30 05:35:56.226   559   559 W InputMethodManagerService: 	at android.os.Looper.loop(Looper.java:317)
+11-30 05:35:56.226   559   559 W InputMethodManagerService: 	at com.android.server.SystemServer.run(SystemServer.java:973)
+11-30 05:35:56.226   559   559 W InputMethodManagerService: 	at com.android.server.SystemServer.main(SystemServer.java:657)
+11-30 05:35:56.226   559   559 W InputMethodManagerService: 	at java.lang.reflect.Method.invoke(Native Method)
+11-30 05:35:56.226   559   559 W InputMethodManagerService: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+11-30 05:35:56.226   559   559 W InputMethodManagerService: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:864)
+11-30 05:35:56.243   559   559 W InputMethodManagerService: Session failed to close due to remote exception
+11-30 05:35:56.243   559   559 W InputMethodManagerService: android.os.DeadObjectException
+11-30 05:35:56.243   559   559 W InputMethodManagerService: 	at android.os.BinderProxy.transactNative(Native Method)
+11-30 05:35:56.243   559   559 W InputMethodManagerService: 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+11-30 05:35:56.243   559   559 W InputMethodManagerService: 	at com.android.internal.inputmethod.IInputMethodSession$Stub$Proxy.finishSession(IInputMethodSession.java:356)
+11-30 05:35:56.243   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.finishSessionLocked(InputMethodManagerService.java:2600)
+11-30 05:35:56.243   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionLocked(InputMethodManagerService.java:2572)
+11-30 05:35:56.243   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.lambda$clearClientSessionsLocked$9(InputMethodManagerService.java:2633)
+11-30 05:35:56.243   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.$r8$lambda$8ZQ2nu2-aBxC49RVGN6PZWSEoPg(InputMethodManagerService.java:0)
+11-30 05:35:56.243   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService$$ExternalSyntheticLambda14.accept(R8$$SyntheticClass:0)
+11-30 05:35:56.243   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController.forAllClients(ClientController.java:132)
+11-30 05:35:56.243   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionsLocked(InputMethodManagerService.java:2636)
+11-30 05:35:56.243   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController.clearCurMethodAndSessions(InputMethodBindingController.java:486)
+11-30 05:35:56.243   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController.-$$Nest$mclearCurMethodAndSessions(InputMethodBindingController.java:0)
+11-30 05:35:56.243   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController$2.onServiceDisconnected(InputMethodBindingController.java:438)
+11-30 05:35:56.243   559   559 W InputMethodManagerService: 	at android.app.LoadedApk$ServiceDispatcher.doConnected(LoadedApk.java:2203)
+11-30 05:35:56.243   559   559 W InputMethodManagerService: 	at android.app.LoadedApk$ServiceDispatcher$RunConnection.run(LoadedApk.java:2243)
+11-30 05:35:56.243   559   559 W InputMethodManagerService: 	at android.os.Handler.handleCallback(Handler.java:959)
+11-30 05:35:56.243   559   559 W InputMethodManagerService: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+11-30 05:35:56.243   559   559 W InputMethodManagerService: 	at android.os.Looper.loopOnce(Looper.java:232)
+11-30 05:35:56.243   559   559 W InputMethodManagerService: 	at android.os.Looper.loop(Looper.java:317)
+11-30 05:35:56.243   559   559 W InputMethodManagerService: 	at com.android.server.SystemServer.run(SystemServer.java:973)
+11-30 05:35:56.243   559   559 W InputMethodManagerService: 	at com.android.server.SystemServer.main(SystemServer.java:657)
+11-30 05:35:56.243   559   559 W InputMethodManagerService: 	at java.lang.reflect.Method.invoke(Native Method)
+11-30 05:35:56.243   559   559 W InputMethodManagerService: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+11-30 05:35:56.243   559   559 W InputMethodManagerService: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:864)
+11-30 05:35:56.945   559   685 I ImeTracker: com.google.android.apps.nexuslauncher:b95cf472: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:35:56.945   559   685 I ImeTracker: com.google.android.apps.nexuslauncher:b95cf472: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:35:57.358   559   685 D InputMethodManagerService: Initializing Handwriting Spy
+11-30 05:36:00.714   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:6c1dc5fe: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:36:00.724   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:6c1dc5fe: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:36:05.781  6907  6907 I ImeTracker: io.github.nullangst.corkkeys.debug:891c8d02: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser true
+11-30 05:36:06.893  6907  6907 I ImeTracker: io.github.nullangst.corkkeys.debug:891c8d02: onShown
+11-30 05:36:16.705   559  1955 W InputMethodManagerService: Session failed to close due to remote exception
+11-30 05:36:16.705   559  1955 W InputMethodManagerService: android.os.DeadObjectException
+11-30 05:36:16.705   559  1955 W InputMethodManagerService: 	at android.os.BinderProxy.transactNative(Native Method)
+11-30 05:36:16.705   559  1955 W InputMethodManagerService: 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+11-30 05:36:16.705   559  1955 W InputMethodManagerService: 	at com.android.internal.inputmethod.IInputMethodSession$Stub$Proxy.finishSession(IInputMethodSession.java:356)
+11-30 05:36:16.705   559  1955 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.finishSessionLocked(InputMethodManagerService.java:2600)
+11-30 05:36:16.705   559  1955 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionLocked(InputMethodManagerService.java:2572)
+11-30 05:36:16.705   559  1955 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.onClientRemoved(InputMethodManagerService.java:1879)
+11-30 05:36:16.705   559  1955 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.lambda$new$1(InputMethodManagerService.java:1314)
+11-30 05:36:16.705   559  1955 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.$r8$lambda$RiP22qBKRNfsNzlNiU0kgFlcUmI(InputMethodManagerService.java:0)
+11-30 05:36:16.705   559  1955 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService$$ExternalSyntheticLambda2.onClientRemoved(R8$$SyntheticClass:0)
+11-30 05:36:16.705   559  1955 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController.removeClientAsBinder(ClientController.java:113)
+11-30 05:36:16.705   559  1955 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController.lambda$addClient$0(ClientController.java:64)
+11-30 05:36:16.705   559  1955 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController.$r8$lambda$eF4cD2NQlJ6H-Idt0s1NiLWRSeA(ClientController.java:0)
+11-30 05:36:16.705   559  1955 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController$$ExternalSyntheticLambda0.binderDied(R8$$SyntheticClass:0)
+11-30 05:36:16.705   559  1955 W InputMethodManagerService: 	at android.os.IBinder$DeathRecipient.binderDied(IBinder.java:333)
+11-30 05:36:16.705   559  1955 W InputMethodManagerService: 	at android.os.BinderProxy.sendDeathNotice(BinderProxy.java:726)
+11-30 05:36:16.707   559  1955 I ImeTracker: io.github.nullangst.corkkeys.debug:eeecf1e5: onRequestHide at ORIGIN_SERVER reason HIDE_REMOVE_CLIENT fromUser false
+11-30 05:36:16.784   559   559 W InputMethodManagerService: Session failed to close due to remote exception
+11-30 05:36:16.784   559   559 W InputMethodManagerService: android.os.DeadObjectException
+11-30 05:36:16.784   559   559 W InputMethodManagerService: 	at android.os.BinderProxy.transactNative(Native Method)
+11-30 05:36:16.784   559   559 W InputMethodManagerService: 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+11-30 05:36:16.784   559   559 W InputMethodManagerService: 	at com.android.internal.inputmethod.IInputMethodSession$Stub$Proxy.finishSession(IInputMethodSession.java:356)
+11-30 05:36:16.784   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.finishSessionLocked(InputMethodManagerService.java:2600)
+11-30 05:36:16.784   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionLocked(InputMethodManagerService.java:2572)
+11-30 05:36:16.784   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.lambda$clearClientSessionsLocked$9(InputMethodManagerService.java:2633)
+11-30 05:36:16.784   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.$r8$lambda$8ZQ2nu2-aBxC49RVGN6PZWSEoPg(InputMethodManagerService.java:0)
+11-30 05:36:16.784   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService$$ExternalSyntheticLambda14.accept(R8$$SyntheticClass:0)
+11-30 05:36:16.784   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController.forAllClients(ClientController.java:132)
+11-30 05:36:16.784   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionsLocked(InputMethodManagerService.java:2636)
+11-30 05:36:16.784   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController.clearCurMethodAndSessions(InputMethodBindingController.java:486)
+11-30 05:36:16.784   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController.-$$Nest$mclearCurMethodAndSessions(InputMethodBindingController.java:0)
+11-30 05:36:16.784   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController$2.onServiceDisconnected(InputMethodBindingController.java:438)
+11-30 05:36:16.784   559   559 W InputMethodManagerService: 	at android.app.LoadedApk$ServiceDispatcher.doConnected(LoadedApk.java:2203)
+11-30 05:36:16.784   559   559 W InputMethodManagerService: 	at android.app.LoadedApk$ServiceDispatcher$RunConnection.run(LoadedApk.java:2243)
+11-30 05:36:16.784   559   559 W InputMethodManagerService: 	at android.os.Handler.handleCallback(Handler.java:959)
+11-30 05:36:16.784   559   559 W InputMethodManagerService: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+11-30 05:36:16.784   559   559 W InputMethodManagerService: 	at android.os.Looper.loopOnce(Looper.java:232)
+11-30 05:36:16.784   559   559 W InputMethodManagerService: 	at android.os.Looper.loop(Looper.java:317)
+11-30 05:36:16.784   559   559 W InputMethodManagerService: 	at com.android.server.SystemServer.run(SystemServer.java:973)
+11-30 05:36:16.784   559   559 W InputMethodManagerService: 	at com.android.server.SystemServer.main(SystemServer.java:657)
+11-30 05:36:16.784   559   559 W InputMethodManagerService: 	at java.lang.reflect.Method.invoke(Native Method)
+11-30 05:36:16.784   559   559 W InputMethodManagerService: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+11-30 05:36:16.784   559   559 W InputMethodManagerService: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:864)
+11-30 05:36:16.956   559   685 I ImeTracker: com.google.android.apps.nexuslauncher:ef1c1fc8: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:36:16.972   559   685 I ImeTracker: com.google.android.apps.nexuslauncher:ef1c1fc8: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:36:17.487   559   685 D InputMethodManagerService: Initializing Handwriting Spy
+11-30 05:36:21.467   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:ff39f6ae: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:36:21.467   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:ff39f6ae: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:36:26.576  7110  7110 I ImeTracker: io.github.nullangst.corkkeys.debug:5fae3332: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser true
+11-30 05:36:26.708   559   559 I ImeTracker: io.github.nullangst.corkkeys.debug:eeecf1e5: setFinished at PHASE_SERVER_SHOULD_HIDE with STATUS_TIMEOUT
+11-30 05:36:27.675  7110  7110 I ImeTracker: io.github.nullangst.corkkeys.debug:5fae3332: onShown
+11-30 05:36:29.996   559  1968 W InputMethodManagerService: Session failed to close due to remote exception
+11-30 05:36:29.996   559  1968 W InputMethodManagerService: android.os.DeadObjectException
+11-30 05:36:29.996   559  1968 W InputMethodManagerService: 	at android.os.BinderProxy.transactNative(Native Method)
+11-30 05:36:29.996   559  1968 W InputMethodManagerService: 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+11-30 05:36:29.996   559  1968 W InputMethodManagerService: 	at com.android.internal.inputmethod.IInputMethodSession$Stub$Proxy.finishSession(IInputMethodSession.java:356)
+11-30 05:36:29.996   559  1968 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.finishSessionLocked(InputMethodManagerService.java:2600)
+11-30 05:36:29.996   559  1968 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionLocked(InputMethodManagerService.java:2572)
+11-30 05:36:29.996   559  1968 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.onClientRemoved(InputMethodManagerService.java:1879)
+11-30 05:36:29.996   559  1968 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.lambda$new$1(InputMethodManagerService.java:1314)
+11-30 05:36:29.996   559  1968 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.$r8$lambda$RiP22qBKRNfsNzlNiU0kgFlcUmI(InputMethodManagerService.java:0)
+11-30 05:36:29.996   559  1968 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService$$ExternalSyntheticLambda2.onClientRemoved(R8$$SyntheticClass:0)
+11-30 05:36:29.996   559  1968 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController.removeClientAsBinder(ClientController.java:113)
+11-30 05:36:29.996   559  1968 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController.lambda$addClient$0(ClientController.java:64)
+11-30 05:36:29.996   559  1968 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController.$r8$lambda$eF4cD2NQlJ6H-Idt0s1NiLWRSeA(ClientController.java:0)
+11-30 05:36:29.996   559  1968 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController$$ExternalSyntheticLambda0.binderDied(R8$$SyntheticClass:0)
+11-30 05:36:29.996   559  1968 W InputMethodManagerService: 	at android.os.IBinder$DeathRecipient.binderDied(IBinder.java:333)
+11-30 05:36:29.996   559  1968 W InputMethodManagerService: 	at android.os.BinderProxy.sendDeathNotice(BinderProxy.java:726)
+11-30 05:36:29.996   559  1968 I ImeTracker: io.github.nullangst.corkkeys.debug:f53dce95: onRequestHide at ORIGIN_SERVER reason HIDE_REMOVE_CLIENT fromUser false
+11-30 05:36:30.040   559   559 W InputMethodManagerService: Session failed to close due to remote exception
+11-30 05:36:30.040   559   559 W InputMethodManagerService: android.os.DeadObjectException
+11-30 05:36:30.040   559   559 W InputMethodManagerService: 	at android.os.BinderProxy.transactNative(Native Method)
+11-30 05:36:30.040   559   559 W InputMethodManagerService: 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+11-30 05:36:30.040   559   559 W InputMethodManagerService: 	at com.android.internal.inputmethod.IInputMethodSession$Stub$Proxy.finishSession(IInputMethodSession.java:356)
+11-30 05:36:30.040   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.finishSessionLocked(InputMethodManagerService.java:2600)
+11-30 05:36:30.040   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionLocked(InputMethodManagerService.java:2572)
+11-30 05:36:30.040   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.lambda$clearClientSessionsLocked$9(InputMethodManagerService.java:2633)
+11-30 05:36:30.040   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.$r8$lambda$8ZQ2nu2-aBxC49RVGN6PZWSEoPg(InputMethodManagerService.java:0)
+11-30 05:36:30.040   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService$$ExternalSyntheticLambda14.accept(R8$$SyntheticClass:0)
+11-30 05:36:30.040   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController.forAllClients(ClientController.java:132)
+11-30 05:36:30.040   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionsLocked(InputMethodManagerService.java:2636)
+11-30 05:36:30.040   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController.clearCurMethodAndSessions(InputMethodBindingController.java:486)
+11-30 05:36:30.040   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController.-$$Nest$mclearCurMethodAndSessions(InputMethodBindingController.java:0)
+11-30 05:36:30.040   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController$2.onServiceDisconnected(InputMethodBindingController.java:438)
+11-30 05:36:30.040   559   559 W InputMethodManagerService: 	at android.app.LoadedApk$ServiceDispatcher.doConnected(LoadedApk.java:2203)
+11-30 05:36:30.040   559   559 W InputMethodManagerService: 	at android.app.LoadedApk$ServiceDispatcher$RunConnection.run(LoadedApk.java:2243)
+11-30 05:36:30.040   559   559 W InputMethodManagerService: 	at android.os.Handler.handleCallback(Handler.java:959)
+11-30 05:36:30.040   559   559 W InputMethodManagerService: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+11-30 05:36:30.040   559   559 W InputMethodManagerService: 	at android.os.Looper.loopOnce(Looper.java:232)
+11-30 05:36:30.040   559   559 W InputMethodManagerService: 	at android.os.Looper.loop(Looper.java:317)
+11-30 05:36:30.040   559   559 W InputMethodManagerService: 	at com.android.server.SystemServer.run(SystemServer.java:973)
+11-30 05:36:30.040   559   559 W InputMethodManagerService: 	at com.android.server.SystemServer.main(SystemServer.java:657)
+11-30 05:36:30.040   559   559 W InputMethodManagerService: 	at java.lang.reflect.Method.invoke(Native Method)
+11-30 05:36:30.040   559   559 W InputMethodManagerService: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+11-30 05:36:30.040   559   559 W InputMethodManagerService: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:864)
+11-30 05:36:30.344   559   685 I ImeTracker: com.google.android.apps.nexuslauncher:59bbf9a7: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:36:30.353   559   685 I ImeTracker: com.google.android.apps.nexuslauncher:59bbf9a7: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:36:31.247   559   685 D InputMethodManagerService: Initializing Handwriting Spy
+11-30 05:36:34.819   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:1cf5636f: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:36:34.820   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:1cf5636f: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:36:39.844  7212  7212 I ImeTracker: io.github.nullangst.corkkeys.debug:af549903: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser true
+11-30 05:36:39.996   559   559 I ImeTracker: io.github.nullangst.corkkeys.debug:f53dce95: setFinished at PHASE_SERVER_SHOULD_HIDE with STATUS_TIMEOUT
+11-30 05:36:40.998  7212  7212 I ImeTracker: io.github.nullangst.corkkeys.debug:af549903: onShown
+11-30 05:36:50.520   559   559 W InputMethodManagerService: Session failed to close due to remote exception
+11-30 05:36:50.520   559   559 W InputMethodManagerService: android.os.DeadObjectException
+11-30 05:36:50.520   559   559 W InputMethodManagerService: 	at android.os.BinderProxy.transactNative(Native Method)
+11-30 05:36:50.520   559   559 W InputMethodManagerService: 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+11-30 05:36:50.520   559   559 W InputMethodManagerService: 	at com.android.internal.inputmethod.IInputMethodSession$Stub$Proxy.finishSession(IInputMethodSession.java:356)
+11-30 05:36:50.520   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.finishSessionLocked(InputMethodManagerService.java:2600)
+11-30 05:36:50.520   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionLocked(InputMethodManagerService.java:2572)
+11-30 05:36:50.520   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.lambda$clearClientSessionsLocked$9(InputMethodManagerService.java:2633)
+11-30 05:36:50.520   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.$r8$lambda$8ZQ2nu2-aBxC49RVGN6PZWSEoPg(InputMethodManagerService.java:0)
+11-30 05:36:50.520   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService$$ExternalSyntheticLambda14.accept(R8$$SyntheticClass:0)
+11-30 05:36:50.520   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController.forAllClients(ClientController.java:132)
+11-30 05:36:50.520   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionsLocked(InputMethodManagerService.java:2636)
+11-30 05:36:50.520   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController.clearCurMethodAndSessions(InputMethodBindingController.java:486)
+11-30 05:36:50.520   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController.-$$Nest$mclearCurMethodAndSessions(InputMethodBindingController.java:0)
+11-30 05:36:50.520   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController$2.onServiceDisconnected(InputMethodBindingController.java:438)
+11-30 05:36:50.520   559   559 W InputMethodManagerService: 	at android.app.LoadedApk$ServiceDispatcher.doConnected(LoadedApk.java:2203)
+11-30 05:36:50.520   559   559 W InputMethodManagerService: 	at android.app.LoadedApk$ServiceDispatcher$RunConnection.run(LoadedApk.java:2243)
+11-30 05:36:50.520   559   559 W InputMethodManagerService: 	at android.os.Handler.handleCallback(Handler.java:959)
+11-30 05:36:50.520   559   559 W InputMethodManagerService: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+11-30 05:36:50.520   559   559 W InputMethodManagerService: 	at android.os.Looper.loopOnce(Looper.java:232)
+11-30 05:36:50.520   559   559 W InputMethodManagerService: 	at android.os.Looper.loop(Looper.java:317)
+11-30 05:36:50.520   559   559 W InputMethodManagerService: 	at com.android.server.SystemServer.run(SystemServer.java:973)
+11-30 05:36:50.520   559   559 W InputMethodManagerService: 	at com.android.server.SystemServer.main(SystemServer.java:657)
+11-30 05:36:50.520   559   559 W InputMethodManagerService: 	at java.lang.reflect.Method.invoke(Native Method)
+11-30 05:36:50.520   559   559 W InputMethodManagerService: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+11-30 05:36:50.520   559   559 W InputMethodManagerService: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:864)
+11-30 05:36:50.536   559   559 W InputMethodManagerService: Session failed to close due to remote exception
+11-30 05:36:50.536   559   559 W InputMethodManagerService: android.os.DeadObjectException
+11-30 05:36:50.536   559   559 W InputMethodManagerService: 	at android.os.BinderProxy.transactNative(Native Method)
+11-30 05:36:50.536   559   559 W InputMethodManagerService: 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+11-30 05:36:50.536   559   559 W InputMethodManagerService: 	at com.android.internal.inputmethod.IInputMethodSession$Stub$Proxy.finishSession(IInputMethodSession.java:356)
+11-30 05:36:50.536   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.finishSessionLocked(InputMethodManagerService.java:2600)
+11-30 05:36:50.536   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionLocked(InputMethodManagerService.java:2572)
+11-30 05:36:50.536   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.lambda$clearClientSessionsLocked$9(InputMethodManagerService.java:2633)
+11-30 05:36:50.536   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.$r8$lambda$8ZQ2nu2-aBxC49RVGN6PZWSEoPg(InputMethodManagerService.java:0)
+11-30 05:36:50.536   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService$$ExternalSyntheticLambda14.accept(R8$$SyntheticClass:0)
+11-30 05:36:50.536   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController.forAllClients(ClientController.java:132)
+11-30 05:36:50.536   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionsLocked(InputMethodManagerService.java:2636)
+11-30 05:36:50.536   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController.clearCurMethodAndSessions(InputMethodBindingController.java:486)
+11-30 05:36:50.536   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController.-$$Nest$mclearCurMethodAndSessions(InputMethodBindingController.java:0)
+11-30 05:36:50.536   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController$2.onServiceDisconnected(InputMethodBindingController.java:438)
+11-30 05:36:50.536   559   559 W InputMethodManagerService: 	at android.app.LoadedApk$ServiceDispatcher.doConnected(LoadedApk.java:2203)
+11-30 05:36:50.536   559   559 W InputMethodManagerService: 	at android.app.LoadedApk$ServiceDispatcher$RunConnection.run(LoadedApk.java:2243)
+11-30 05:36:50.536   559   559 W InputMethodManagerService: 	at android.os.Handler.handleCallback(Handler.java:959)
+11-30 05:36:50.536   559   559 W InputMethodManagerService: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+11-30 05:36:50.536   559   559 W InputMethodManagerService: 	at android.os.Looper.loopOnce(Looper.java:232)
+11-30 05:36:50.536   559   559 W InputMethodManagerService: 	at android.os.Looper.loop(Looper.java:317)
+11-30 05:36:50.536   559   559 W InputMethodManagerService: 	at com.android.server.SystemServer.run(SystemServer.java:973)
+11-30 05:36:50.536   559   559 W InputMethodManagerService: 	at com.android.server.SystemServer.main(SystemServer.java:657)
+11-30 05:36:50.536   559   559 W InputMethodManagerService: 	at java.lang.reflect.Method.invoke(Native Method)
+11-30 05:36:50.536   559   559 W InputMethodManagerService: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+11-30 05:36:50.536   559   559 W InputMethodManagerService: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:864)
+11-30 05:36:51.048   559   685 I ImeTracker: com.google.android.apps.nexuslauncher:3280c880: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:36:51.052   559   685 I ImeTracker: com.google.android.apps.nexuslauncher:3280c880: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:36:51.133   559   685 D InputMethodManagerService: Initializing Handwriting Spy
+11-30 05:36:59.527   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:b54ec9bd: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:36:59.537   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:b54ec9bd: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:37:07.345  7385  7385 I ImeTracker: io.github.nullangst.corkkeys.debug:e670cbee: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser true
+11-30 05:37:08.415  7385  7385 I ImeTracker: io.github.nullangst.corkkeys.debug:e670cbee: onShown
+11-30 05:37:18.834  7385  7385 I ImeTracker: io.github.nullangst.corkkeys.debug:44c24a29: onRequestShow at ORIGIN_IME reason RESET_NEW_CONFIGURATION fromUser false
+11-30 05:37:19.606   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:79131ab9: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:37:19.672   559  1824 I ImeTracker: io.github.nullangst.corkkeys.debug:44c24a29: onFailed at PHASE_WM_ABORT_SHOW_IME_POST_LAYOUT
+11-30 05:37:19.694  7385  7385 I ImeTracker: io.github.nullangst.corkkeys.debug:79131ab9: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+11-30 05:37:21.932   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:925232e3: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:37:21.934   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:925232e3: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:37:29.134  7385  7385 I ImeTracker: io.github.nullangst.corkkeys.debug:132c19ee: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser true
+11-30 05:37:29.610  7385  7385 I ImeTracker: io.github.nullangst.corkkeys.debug:132c19ee: onShown
+11-30 05:37:34.750  7385  7385 I ImeTracker: io.github.nullangst.corkkeys.debug:7b4cdef1: onRequestShow at ORIGIN_IME reason RESET_NEW_CONFIGURATION fromUser false
+11-30 05:37:34.785   559  1030 I ImeTracker: io.github.nullangst.corkkeys.debug:7b4cdef1: onFailed at PHASE_WM_HAS_IME_INSETS_CONTROL_TARGET
+11-30 05:37:35.969   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:239f7c1f: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:37:36.097  7385  7385 I ImeTracker: io.github.nullangst.corkkeys.debug:239f7c1f: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+11-30 05:37:38.388   559   685 I ImeTracker: com.google.android.permissioncontroller:265bd745: onRequestHide at ORIGIN_SERVER reason HIDE_ALWAYS_HIDDEN_STATE fromUser false
+11-30 05:37:38.388   559   685 I ImeTracker: com.google.android.permissioncontroller:265bd745: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:37:38.828   559   685 I ImeTracker: com.google.android.contacts:f0aaa35b: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:37:38.828   559   685 I ImeTracker: com.google.android.contacts:f0aaa35b: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:37:40.148   559   685 I ImeTracker: com.google.android.contacts:f61d7149: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:37:40.149   559   685 I ImeTracker: com.google.android.contacts:f61d7149: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:37:44.276  7737  7737 I ImeTracker: com.google.android.contacts:89bfa801: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser true
+11-30 05:37:44.547  7737  7737 I ImeTracker: com.google.android.contacts:89bfa801: onShown
+11-30 05:37:53.159  7385  7385 I ImeTracker: io.github.nullangst.corkkeys.debug:97d94a81: onRequestHide at ORIGIN_IME reason HIDE_SOFT_INPUT_BY_BACK_KEY fromUser true
+11-30 05:37:53.230  7737  7737 I ImeTracker: com.google.android.contacts:54b8369b: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_ON_ANIMATION_STATE_CHANGED fromUser false
+11-30 05:37:53.231   559   685 I ImeTracker: com.google.android.contacts:54b8369b: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:37:53.231  7737  7737 I ImeTracker: io.github.nullangst.corkkeys.debug:97d94a81: onHidden
+11-30 05:37:53.593   559   685 D InputMethodManagerService: Initializing Handwriting Spy
+11-30 05:37:57.664   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:1c059b6b: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:37:57.664   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:1c059b6b: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:38:02.763  7946  7946 I ImeTracker: io.github.nullangst.corkkeys.debug:84009308: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser true
+11-30 05:38:03.724  7946  7946 I ImeTracker: io.github.nullangst.corkkeys.debug:84009308: onShown
+11-30 05:39:07.279   559   559 W InputMethodManagerService: Session failed to close due to remote exception
+11-30 05:39:07.279   559   559 W InputMethodManagerService: android.os.DeadObjectException
+11-30 05:39:07.279   559   559 W InputMethodManagerService: 	at android.os.BinderProxy.transactNative(Native Method)
+11-30 05:39:07.279   559   559 W InputMethodManagerService: 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+11-30 05:39:07.279   559   559 W InputMethodManagerService: 	at com.android.internal.inputmethod.IInputMethodSession$Stub$Proxy.finishSession(IInputMethodSession.java:356)
+11-30 05:39:07.279   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.finishSessionLocked(InputMethodManagerService.java:2600)
+11-30 05:39:07.279   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionLocked(InputMethodManagerService.java:2572)
+11-30 05:39:07.279   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.lambda$clearClientSessionsLocked$9(InputMethodManagerService.java:2633)
+11-30 05:39:07.279   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.$r8$lambda$8ZQ2nu2-aBxC49RVGN6PZWSEoPg(InputMethodManagerService.java:0)
+11-30 05:39:07.279   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService$$ExternalSyntheticLambda14.accept(R8$$SyntheticClass:0)
+11-30 05:39:07.279   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController.forAllClients(ClientController.java:132)
+11-30 05:39:07.279   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionsLocked(InputMethodManagerService.java:2636)
+11-30 05:39:07.279   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController.clearCurMethodAndSessions(InputMethodBindingController.java:486)
+11-30 05:39:07.279   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController.-$$Nest$mclearCurMethodAndSessions(InputMethodBindingController.java:0)
+11-30 05:39:07.279   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController$2.onServiceDisconnected(InputMethodBindingController.java:438)
+11-30 05:39:07.279   559   559 W InputMethodManagerService: 	at android.app.LoadedApk$ServiceDispatcher.doConnected(LoadedApk.java:2203)
+11-30 05:39:07.279   559   559 W InputMethodManagerService: 	at android.app.LoadedApk$ServiceDispatcher$RunConnection.run(LoadedApk.java:2243)
+11-30 05:39:07.279   559   559 W InputMethodManagerService: 	at android.os.Handler.handleCallback(Handler.java:959)
+11-30 05:39:07.279   559   559 W InputMethodManagerService: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+11-30 05:39:07.279   559   559 W InputMethodManagerService: 	at android.os.Looper.loopOnce(Looper.java:232)
+11-30 05:39:07.279   559   559 W InputMethodManagerService: 	at android.os.Looper.loop(Looper.java:317)
+11-30 05:39:07.279   559   559 W InputMethodManagerService: 	at com.android.server.SystemServer.run(SystemServer.java:973)
+11-30 05:39:07.279   559   559 W InputMethodManagerService: 	at com.android.server.SystemServer.main(SystemServer.java:657)
+11-30 05:39:07.279   559   559 W InputMethodManagerService: 	at java.lang.reflect.Method.invoke(Native Method)
+11-30 05:39:07.279   559   559 W InputMethodManagerService: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+11-30 05:39:07.279   559   559 W InputMethodManagerService: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:864)
+11-30 05:39:07.302   559   559 W InputMethodManagerService: Session failed to close due to remote exception
+11-30 05:39:07.302   559   559 W InputMethodManagerService: android.os.DeadObjectException
+11-30 05:39:07.302   559   559 W InputMethodManagerService: 	at android.os.BinderProxy.transactNative(Native Method)
+11-30 05:39:07.302   559   559 W InputMethodManagerService: 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+11-30 05:39:07.302   559   559 W InputMethodManagerService: 	at com.android.internal.inputmethod.IInputMethodSession$Stub$Proxy.finishSession(IInputMethodSession.java:356)
+11-30 05:39:07.302   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.finishSessionLocked(InputMethodManagerService.java:2600)
+11-30 05:39:07.302   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionLocked(InputMethodManagerService.java:2572)
+11-30 05:39:07.302   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.lambda$clearClientSessionsLocked$9(InputMethodManagerService.java:2633)
+11-30 05:39:07.302   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.$r8$lambda$8ZQ2nu2-aBxC49RVGN6PZWSEoPg(InputMethodManagerService.java:0)
+11-30 05:39:07.302   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService$$ExternalSyntheticLambda14.accept(R8$$SyntheticClass:0)
+11-30 05:39:07.302   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController.forAllClients(ClientController.java:132)
+11-30 05:39:07.302   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionsLocked(InputMethodManagerService.java:2636)
+11-30 05:39:07.302   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController.clearCurMethodAndSessions(InputMethodBindingController.java:486)
+11-30 05:39:07.302   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController.-$$Nest$mclearCurMethodAndSessions(InputMethodBindingController.java:0)
+11-30 05:39:07.302   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController$2.onServiceDisconnected(InputMethodBindingController.java:438)
+11-30 05:39:07.302   559   559 W InputMethodManagerService: 	at android.app.LoadedApk$ServiceDispatcher.doConnected(LoadedApk.java:2203)
+11-30 05:39:07.302   559   559 W InputMethodManagerService: 	at android.app.LoadedApk$ServiceDispatcher$RunConnection.run(LoadedApk.java:2243)
+11-30 05:39:07.302   559   559 W InputMethodManagerService: 	at android.os.Handler.handleCallback(Handler.java:959)
+11-30 05:39:07.302   559   559 W InputMethodManagerService: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+11-30 05:39:07.302   559   559 W InputMethodManagerService: 	at android.os.Looper.loopOnce(Looper.java:232)
+11-30 05:39:07.302   559   559 W InputMethodManagerService: 	at android.os.Looper.loop(Looper.java:317)
+11-30 05:39:07.302   559   559 W InputMethodManagerService: 	at com.android.server.SystemServer.run(SystemServer.java:973)
+11-30 05:39:07.302   559   559 W InputMethodManagerService: 	at com.android.server.SystemServer.main(SystemServer.java:657)
+11-30 05:39:07.302   559   559 W InputMethodManagerService: 	at java.lang.reflect.Method.invoke(Native Method)
+11-30 05:39:07.302   559   559 W InputMethodManagerService: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+11-30 05:39:07.302   559   559 W InputMethodManagerService: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:864)
+11-30 05:39:07.949   559   685 D InputMethodManagerService: Initializing Handwriting Spy
+11-30 05:39:16.853  7737  7737 I ImeTracker: com.google.android.contacts:e740a76e: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser true
+11-30 05:39:17.999  7737  7737 I ImeTracker: com.google.android.contacts:e740a76e: onShown
+11-30 05:40:27.408  8369  8369 I ImeTracker: io.github.nullangst.corkkeys.debug:f5b22468: onRequestHide at ORIGIN_IME reason HIDE_SOFT_INPUT_BY_BACK_KEY fromUser true
+11-30 05:40:27.440  7737  7737 I ImeTracker: com.google.android.contacts:32b56ddc: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_ON_ANIMATION_STATE_CHANGED fromUser false
+11-30 05:40:27.441   559   685 I ImeTracker: com.google.android.contacts:32b56ddc: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:40:27.441  7737  7737 I ImeTracker: io.github.nullangst.corkkeys.debug:f5b22468: onHidden
+11-30 05:40:27.739   559   685 D InputMethodManagerService: Initializing Handwriting Spy
+11-30 05:40:36.920  7737  7737 I ImeTracker: com.google.android.contacts:189558fe: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser true
+11-30 05:40:38.053  7737  7737 I ImeTracker: com.google.android.contacts:189558fe: onShown
+11-30 05:40:59.764  8931  8931 I ImeTracker: io.github.nullangst.corkkeys.debug:646c71bc: onRequestHide at ORIGIN_IME reason HIDE_SOFT_INPUT_BY_BACK_KEY fromUser true
+11-30 05:40:59.874  7737  7737 I ImeTracker: com.google.android.contacts:b20fa696: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_ON_ANIMATION_STATE_CHANGED fromUser false
+11-30 05:40:59.875  7737  7737 I ImeTracker: io.github.nullangst.corkkeys.debug:646c71bc: onHidden
+11-30 05:40:59.875   559   685 I ImeTracker: com.google.android.contacts:b20fa696: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:40:59.926  7737  7737 I ImeTracker: com.google.android.contacts:ca01f059: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+11-30 05:40:59.927   559   685 I ImeTracker: com.google.android.contacts:ca01f059: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:41:00.840   559   685 D InputMethodManagerService: Initializing Handwriting Spy
+11-30 05:41:05.156   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:5fdee723: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:41:05.157   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:5fdee723: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:41:10.330  9168  9168 I ImeTracker: io.github.nullangst.corkkeys.debug:538f6ad2: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser true
+11-30 05:41:11.467  9168  9168 I ImeTracker: io.github.nullangst.corkkeys.debug:538f6ad2: onShown
+11-30 05:41:34.378   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:65d1dc56: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:41:34.378   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:65d1dc56: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:41:39.442  9410  9410 I ImeTracker: io.github.nullangst.corkkeys.debug:48f01130: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser true
+11-30 05:41:40.580  9410  9410 I ImeTracker: io.github.nullangst.corkkeys.debug:48f01130: onShown
+11-30 05:41:59.597   559   559 W InputMethodManagerService: Session failed to close due to remote exception
+11-30 05:41:59.597   559   559 W InputMethodManagerService: android.os.DeadObjectException
+11-30 05:41:59.597   559   559 W InputMethodManagerService: 	at android.os.BinderProxy.transactNative(Native Method)
+11-30 05:41:59.597   559   559 W InputMethodManagerService: 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+11-30 05:41:59.597   559   559 W InputMethodManagerService: 	at com.android.internal.inputmethod.IInputMethodSession$Stub$Proxy.finishSession(IInputMethodSession.java:356)
+11-30 05:41:59.597   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.finishSessionLocked(InputMethodManagerService.java:2600)
+11-30 05:41:59.597   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionLocked(InputMethodManagerService.java:2572)
+11-30 05:41:59.597   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.lambda$clearClientSessionsLocked$9(InputMethodManagerService.java:2633)
+11-30 05:41:59.597   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.$r8$lambda$8ZQ2nu2-aBxC49RVGN6PZWSEoPg(InputMethodManagerService.java:0)
+11-30 05:41:59.597   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService$$ExternalSyntheticLambda14.accept(R8$$SyntheticClass:0)
+11-30 05:41:59.597   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController.forAllClients(ClientController.java:132)
+11-30 05:41:59.597   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionsLocked(InputMethodManagerService.java:2636)
+11-30 05:41:59.597   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController.clearCurMethodAndSessions(InputMethodBindingController.java:486)
+11-30 05:41:59.597   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController.-$$Nest$mclearCurMethodAndSessions(InputMethodBindingController.java:0)
+11-30 05:41:59.597   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController$2.onServiceDisconnected(InputMethodBindingController.java:438)
+11-30 05:41:59.597   559   559 W InputMethodManagerService: 	at android.app.LoadedApk$ServiceDispatcher.doConnected(LoadedApk.java:2203)
+11-30 05:41:59.597   559   559 W InputMethodManagerService: 	at android.app.LoadedApk$ServiceDispatcher$RunConnection.run(LoadedApk.java:2243)
+11-30 05:41:59.597   559   559 W InputMethodManagerService: 	at android.os.Handler.handleCallback(Handler.java:959)
+11-30 05:41:59.597   559   559 W InputMethodManagerService: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+11-30 05:41:59.597   559   559 W InputMethodManagerService: 	at android.os.Looper.loopOnce(Looper.java:232)
+11-30 05:41:59.597   559   559 W InputMethodManagerService: 	at android.os.Looper.loop(Looper.java:317)
+11-30 05:41:59.597   559   559 W InputMethodManagerService: 	at com.android.server.SystemServer.run(SystemServer.java:973)
+11-30 05:41:59.597   559   559 W InputMethodManagerService: 	at com.android.server.SystemServer.main(SystemServer.java:657)
+11-30 05:41:59.597   559   559 W InputMethodManagerService: 	at java.lang.reflect.Method.invoke(Native Method)
+11-30 05:41:59.597   559   559 W InputMethodManagerService: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+11-30 05:41:59.597   559   559 W InputMethodManagerService: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:864)
+11-30 05:42:04.238   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:fb7d68a7: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:42:04.238   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:fb7d68a7: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:42:09.315  9692  9692 I ImeTracker: io.github.nullangst.corkkeys.debug:15ec8220: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser true
+11-30 05:42:10.465  9692  9692 I ImeTracker: io.github.nullangst.corkkeys.debug:15ec8220: onShown
+11-30 05:42:48.305   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:671900e1: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:42:48.305   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:671900e1: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:42:53.414  9987  9987 I ImeTracker: io.github.nullangst.corkkeys.debug:b99e0745: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser true
+11-30 05:42:54.551  9987  9987 I ImeTracker: io.github.nullangst.corkkeys.debug:b99e0745: onShown
+11-30 05:43:01.461   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:dc6d2b1d: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:43:01.462   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:dc6d2b1d: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:43:06.530 10089 10089 I ImeTracker: io.github.nullangst.corkkeys.debug:b0272d8a: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser true
+11-30 05:43:07.543 10089 10089 I ImeTracker: io.github.nullangst.corkkeys.debug:b0272d8a: onShown
+11-30 05:43:09.904   559  1962 W InputMethodManagerService: Session failed to close due to remote exception
+11-30 05:43:09.904   559  1962 W InputMethodManagerService: android.os.DeadObjectException
+11-30 05:43:09.904   559  1962 W InputMethodManagerService: 	at android.os.BinderProxy.transactNative(Native Method)
+11-30 05:43:09.904   559  1962 W InputMethodManagerService: 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+11-30 05:43:09.904   559  1962 W InputMethodManagerService: 	at com.android.internal.inputmethod.IInputMethodSession$Stub$Proxy.finishSession(IInputMethodSession.java:356)
+11-30 05:43:09.904   559  1962 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.finishSessionLocked(InputMethodManagerService.java:2600)
+11-30 05:43:09.904   559  1962 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionLocked(InputMethodManagerService.java:2572)
+11-30 05:43:09.904   559  1962 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.onClientRemoved(InputMethodManagerService.java:1879)
+11-30 05:43:09.904   559  1962 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.lambda$new$1(InputMethodManagerService.java:1314)
+11-30 05:43:09.904   559  1962 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.$r8$lambda$RiP22qBKRNfsNzlNiU0kgFlcUmI(InputMethodManagerService.java:0)
+11-30 05:43:09.904   559  1962 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService$$ExternalSyntheticLambda2.onClientRemoved(R8$$SyntheticClass:0)
+11-30 05:43:09.904   559  1962 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController.removeClientAsBinder(ClientController.java:113)
+11-30 05:43:09.904   559  1962 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController.lambda$addClient$0(ClientController.java:64)
+11-30 05:43:09.904   559  1962 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController.$r8$lambda$eF4cD2NQlJ6H-Idt0s1NiLWRSeA(ClientController.java:0)
+11-30 05:43:09.904   559  1962 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController$$ExternalSyntheticLambda0.binderDied(R8$$SyntheticClass:0)
+11-30 05:43:09.904   559  1962 W InputMethodManagerService: 	at android.os.IBinder$DeathRecipient.binderDied(IBinder.java:333)
+11-30 05:43:09.904   559  1962 W InputMethodManagerService: 	at android.os.BinderProxy.sendDeathNotice(BinderProxy.java:726)
+11-30 05:43:09.908   559  1962 I ImeTracker: io.github.nullangst.corkkeys.debug:42d5a8d2: onRequestHide at ORIGIN_SERVER reason HIDE_REMOVE_CLIENT fromUser false
+11-30 05:43:14.496   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:fc34320: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:43:14.496   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:fc34320: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:43:19.594 10184 10184 I ImeTracker: io.github.nullangst.corkkeys.debug:8e1bb794: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser true
+11-30 05:43:19.909   559   559 I ImeTracker: io.github.nullangst.corkkeys.debug:42d5a8d2: setFinished at PHASE_SERVER_SHOULD_HIDE with STATUS_TIMEOUT
+11-30 05:43:20.607 10184 10184 I ImeTracker: io.github.nullangst.corkkeys.debug:8e1bb794: onShown
+11-30 05:43:27.558   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:6107f971: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:43:27.559   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:6107f971: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:43:32.636 10288 10288 I ImeTracker: io.github.nullangst.corkkeys.debug:22e52d8a: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser true
+11-30 05:43:33.639 10288 10288 I ImeTracker: io.github.nullangst.corkkeys.debug:22e52d8a: onShown
+11-30 05:43:40.442   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:f5d7dfbf: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:43:40.442   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:f5d7dfbf: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:43:45.572 10384 10384 I ImeTracker: io.github.nullangst.corkkeys.debug:cd5d42f9: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser true
+11-30 05:43:46.576 10384 10384 I ImeTracker: io.github.nullangst.corkkeys.debug:cd5d42f9: onShown
+11-30 05:43:53.752   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:fb868846: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:43:53.752   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:fb868846: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:43:58.865 10479 10479 I ImeTracker: io.github.nullangst.corkkeys.debug:c754b39f: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser true
+11-30 05:43:59.912 10479 10479 I ImeTracker: io.github.nullangst.corkkeys.debug:c754b39f: onShown
+11-30 05:44:02.326   559   559 W InputMethodManagerService: Session failed to close due to remote exception
+11-30 05:44:02.326   559   559 W InputMethodManagerService: android.os.DeadObjectException
+11-30 05:44:02.326   559   559 W InputMethodManagerService: 	at android.os.BinderProxy.transactNative(Native Method)
+11-30 05:44:02.326   559   559 W InputMethodManagerService: 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+11-30 05:44:02.326   559   559 W InputMethodManagerService: 	at com.android.internal.inputmethod.IInputMethodSession$Stub$Proxy.finishSession(IInputMethodSession.java:356)
+11-30 05:44:02.326   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.finishSessionLocked(InputMethodManagerService.java:2600)
+11-30 05:44:02.326   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionLocked(InputMethodManagerService.java:2572)
+11-30 05:44:02.326   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.lambda$clearClientSessionsLocked$9(InputMethodManagerService.java:2633)
+11-30 05:44:02.326   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.$r8$lambda$8ZQ2nu2-aBxC49RVGN6PZWSEoPg(InputMethodManagerService.java:0)
+11-30 05:44:02.326   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService$$ExternalSyntheticLambda14.accept(R8$$SyntheticClass:0)
+11-30 05:44:02.326   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController.forAllClients(ClientController.java:132)
+11-30 05:44:02.326   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionsLocked(InputMethodManagerService.java:2636)
+11-30 05:44:02.326   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController.clearCurMethodAndSessions(InputMethodBindingController.java:486)
+11-30 05:44:02.326   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController.-$$Nest$mclearCurMethodAndSessions(InputMethodBindingController.java:0)
+11-30 05:44:02.326   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController$2.onServiceDisconnected(InputMethodBindingController.java:438)
+11-30 05:44:02.326   559   559 W InputMethodManagerService: 	at android.app.LoadedApk$ServiceDispatcher.doConnected(LoadedApk.java:2203)
+11-30 05:44:02.326   559   559 W InputMethodManagerService: 	at android.app.LoadedApk$ServiceDispatcher$RunConnection.run(LoadedApk.java:2243)
+11-30 05:44:02.326   559   559 W InputMethodManagerService: 	at android.os.Handler.handleCallback(Handler.java:959)
+11-30 05:44:02.326   559   559 W InputMethodManagerService: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+11-30 05:44:02.326   559   559 W InputMethodManagerService: 	at android.os.Looper.loopOnce(Looper.java:232)
+11-30 05:44:02.326   559   559 W InputMethodManagerService: 	at android.os.Looper.loop(Looper.java:317)
+11-30 05:44:02.326   559   559 W InputMethodManagerService: 	at com.android.server.SystemServer.run(SystemServer.java:973)
+11-30 05:44:02.326   559   559 W InputMethodManagerService: 	at com.android.server.SystemServer.main(SystemServer.java:657)
+11-30 05:44:02.326   559   559 W InputMethodManagerService: 	at java.lang.reflect.Method.invoke(Native Method)
+11-30 05:44:02.326   559   559 W InputMethodManagerService: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+11-30 05:44:02.326   559   559 W InputMethodManagerService: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:864)
+11-30 05:44:06.756   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:46980016: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:44:06.756   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:46980016: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:44:11.795 10577 10577 I ImeTracker: io.github.nullangst.corkkeys.debug:e02e70c1: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser true
+11-30 05:44:12.846 10577 10577 I ImeTracker: io.github.nullangst.corkkeys.debug:e02e70c1: onShown
+11-30 05:44:15.223   559   559 W InputMethodManagerService: Session failed to close due to remote exception
+11-30 05:44:15.223   559   559 W InputMethodManagerService: android.os.DeadObjectException
+11-30 05:44:15.223   559   559 W InputMethodManagerService: 	at android.os.BinderProxy.transactNative(Native Method)
+11-30 05:44:15.223   559   559 W InputMethodManagerService: 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+11-30 05:44:15.223   559   559 W InputMethodManagerService: 	at com.android.internal.inputmethod.IInputMethodSession$Stub$Proxy.finishSession(IInputMethodSession.java:356)
+11-30 05:44:15.223   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.finishSessionLocked(InputMethodManagerService.java:2600)
+11-30 05:44:15.223   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionLocked(InputMethodManagerService.java:2572)
+11-30 05:44:15.223   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.lambda$clearClientSessionsLocked$9(InputMethodManagerService.java:2633)
+11-30 05:44:15.223   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.$r8$lambda$8ZQ2nu2-aBxC49RVGN6PZWSEoPg(InputMethodManagerService.java:0)
+11-30 05:44:15.223   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService$$ExternalSyntheticLambda14.accept(R8$$SyntheticClass:0)
+11-30 05:44:15.223   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.ClientController.forAllClients(ClientController.java:132)
+11-30 05:44:15.223   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodManagerService.clearClientSessionsLocked(InputMethodManagerService.java:2636)
+11-30 05:44:15.223   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController.clearCurMethodAndSessions(InputMethodBindingController.java:486)
+11-30 05:44:15.223   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController.-$$Nest$mclearCurMethodAndSessions(InputMethodBindingController.java:0)
+11-30 05:44:15.223   559   559 W InputMethodManagerService: 	at com.android.server.inputmethod.InputMethodBindingController$2.onServiceDisconnected(InputMethodBindingController.java:438)
+11-30 05:44:15.223   559   559 W InputMethodManagerService: 	at android.app.LoadedApk$ServiceDispatcher.doConnected(LoadedApk.java:2203)
+11-30 05:44:15.223   559   559 W InputMethodManagerService: 	at android.app.LoadedApk$ServiceDispatcher$RunConnection.run(LoadedApk.java:2243)
+11-30 05:44:15.223   559   559 W InputMethodManagerService: 	at android.os.Handler.handleCallback(Handler.java:959)
+11-30 05:44:15.223   559   559 W InputMethodManagerService: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+11-30 05:44:15.223   559   559 W InputMethodManagerService: 	at android.os.Looper.loopOnce(Looper.java:232)
+11-30 05:44:15.223   559   559 W InputMethodManagerService: 	at android.os.Looper.loop(Looper.java:317)
+11-30 05:44:15.223   559   559 W InputMethodManagerService: 	at com.android.server.SystemServer.run(SystemServer.java:973)
+11-30 05:44:15.223   559   559 W InputMethodManagerService: 	at com.android.server.SystemServer.main(SystemServer.java:657)
+11-30 05:44:15.223   559   559 W InputMethodManagerService: 	at java.lang.reflect.Method.invoke(Native Method)
+11-30 05:44:15.223   559   559 W InputMethodManagerService: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+11-30 05:44:15.223   559   559 W InputMethodManagerService: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:864)
+11-30 05:44:20.300   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:7340efa8: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:44:20.300   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:7340efa8: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:44:40.185   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:eed9984d: onRequestHide at ORIGIN_SERVER reason HIDE_SAME_WINDOW_FOCUSED_WITHOUT_EDITOR fromUser false
+11-30 05:44:40.189   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:eed9984d: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 05:44:43.065   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:4ecac1c0: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-30 05:44:43.065   559   685 I ImeTracker: io.github.nullangst.corkkeys.debug:4ecac1c0: onCancelled at PHASE_SERVER_SHOULD_HIDE
