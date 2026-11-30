@@ -132,8 +132,8 @@
     <string name="settings_autocorrect_sub">Swaps a word that isn\'t in the list on space or punctuation, when the best guess clearly beats it. Backspace straight after puts your word back.</string>
     <string name="settings_swear">Suggest swear words</string>
     <string name="settings_swear_sub">Swear words and slurs are never corrected into something else. This only decides whether they show up as suggestions.</string>
-    <string name="settings_no_suggest_fields">Suggestions in no-suggestion fields</string>
-    <string name="settings_no_suggest_fields_sub">Some apps ask the keyboard not to suggest. Never in password fields.</string>
+    <string name="settings_no_suggest_fields">Suggestions in every app</string>
+    <string name="settings_no_suggest_fields_sub">Some apps tell keyboards not to suggest or correct, often without meaning to. On, CorkKeys suggests and autocorrects there anyway, like Gboard. Never in password fields.</string>
     <string name="settings_words_sub">See and delete learned words and words you removed.</string>
     <string name="settings_spell_checker_note">CorkKeys can also be Android\'s spell checker for other apps. Pick it under Android\'s Settings, System, Languages, Spell checker.</string>
     <string name="about_words">Word lists</string>
@@ -231,4 +231,6 @@
     <string name="shortcuts_no_text">Type the text the shortcut stands for.</string>
     <string name="shortcuts_too_long">That text is too long. 2000 characters at most.</string>
     <string name="shortcuts_taken">That shortcut is already in use.</string>
+    <string name="settings_capital_i">Capitalize i</string>
+    <string name="settings_capital_i_sub">Autocorrect turns a lone i into I, and im into I\'m. Off, they stay lower case.</string>
 </resources>

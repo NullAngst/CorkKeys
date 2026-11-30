@@ -119,8 +119,8 @@
     <string name="settings_autocorrect_sub">Ersetzt ein Wort, das nicht in der Liste steht, bei Leerzeichen oder Satzzeichen, wenn der beste Tipp klar besser ist. Löschen direkt danach holt dein Wort zurück.</string>
     <string name="settings_swear">Schimpfwörter vorschlagen</string>
     <string name="settings_swear_sub">Schimpfwörter und Beleidigungen werden nie in etwas anderes korrigiert. Das hier entscheidet nur, ob sie als Vorschläge erscheinen.</string>
-    <string name="settings_no_suggest_fields">Vorschläge in Feldern ohne Vorschläge</string>
-    <string name="settings_no_suggest_fields_sub">Manche Apps bitten die Tastatur, nichts vorzuschlagen. Nie in Passwortfeldern.</string>
+    <string name="settings_no_suggest_fields">Vorschläge in jeder App</string>
+    <string name="settings_no_suggest_fields_sub">Manche Apps bitten Tastaturen, nichts vorzuschlagen oder zu korrigieren, oft unbeabsichtigt. An schlägt CorkKeys dort trotzdem vor und korrigiert, wie Gboard. Nie in Passwortfeldern.</string>
     <string name="settings_words_sub">Gelernte und entfernte Wörter ansehen und löschen.</string>
     <string name="settings_spell_checker_note">CorkKeys kann auch die Rechtschreibprüfung von Android für andere Apps sein. Wähle es in den Android-Einstellungen unter System, Sprachen, Rechtschreibprüfung.</string>
     <string name="about_words">Wortlisten</string>
@@ -218,4 +218,6 @@
     <string name="shortcuts_no_text">Gib den Text ein, für den das Kürzel steht.</string>
     <string name="shortcuts_too_long">Der Text ist zu lang. Höchstens 2000 Zeichen.</string>
     <string name="shortcuts_taken">Dieses Kürzel gibt es schon.</string>
+    <string name="settings_capital_i">i großschreiben</string>
+    <string name="settings_capital_i_sub">Die Autokorrektur macht im Englischen aus einem einzelnen i ein I und aus im ein I\'m. Aus bleiben sie klein.</string>
 </resources>

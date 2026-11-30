@@ -119,8 +119,8 @@
     <string name="settings_autocorrect_sub">Cambia una palabra que no está en la lista al pulsar espacio o puntuación, cuando la mejor opción gana con claridad. Borrar justo después devuelve tu palabra.</string>
     <string name="settings_swear">Sugerir palabrotas</string>
     <string name="settings_swear_sub">Las palabrotas y los insultos nunca se corrigen por otra cosa. Esto solo decide si aparecen como sugerencias.</string>
-    <string name="settings_no_suggest_fields">Sugerencias en campos sin sugerencias</string>
-    <string name="settings_no_suggest_fields_sub">Algunas apps piden al teclado que no sugiera. Nunca en campos de contraseña.</string>
+    <string name="settings_no_suggest_fields">Sugerencias en todas las apps</string>
+    <string name="settings_no_suggest_fields_sub">Algunas apps piden al teclado que no sugiera ni corrija, a menudo sin querer. Activado, CorkKeys sugiere y corrige ahí de todos modos, como Gboard. Nunca en campos de contraseña.</string>
     <string name="settings_words_sub">Ver y borrar palabras aprendidas y palabras quitadas.</string>
     <string name="settings_spell_checker_note">CorkKeys también puede ser el corrector ortográfico de Android para otras apps. Elígelo en Ajustes de Android, Sistema, Idiomas, Corrector ortográfico.</string>
     <string name="about_words">Listas de palabras</string>
@@ -218,4 +218,6 @@
     <string name="shortcuts_no_text">Escribe el texto que representa el atajo.</string>
     <string name="shortcuts_too_long">El texto es demasiado largo. 2000 caracteres como máximo.</string>
     <string name="shortcuts_taken">Ese atajo ya existe.</string>
+    <string name="settings_capital_i">Poner i en mayúscula</string>
+    <string name="settings_capital_i_sub">En inglés, la autocorrección convierte una i sola en I e im en I\'m. Desactivado, se quedan en minúscula.</string>
 </resources>

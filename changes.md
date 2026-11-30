@@ -1,5 +1,13 @@
 # Changes
 
+2026.11.29 - Autocorrect fixes
+
+* Autocorrect fixes a letter hit instead of the space bar: "weekbday" becomes "week day". Only c, v, b, n and m count, the keys right above the space bar, and both halves have to be common words. The fix shows highlighted in the strip before space applies it, and backspace undoes it like any other correction
+* New "Capitalize i" switch, off by default: autocorrect no longer turns a lone "i" into "I" or "im" into "I'm", it gives "i'm"
+* "Suggestions in no-suggestion fields" is now "Suggestions in every app" and on by default, so suggestions and autocorrect work in apps that mark their text fields as no-suggestion, which Gboard ignores. Password fields are still left alone
+
+Reasons for changes: bug reports. Autocorrect did nothing for "weekbday", since the nearest one-word fix ("weekday") costs a full edit and never cleared the bar. Lower-case "i" was getting capitalized. Autocorrect was missing in Instagram and Gemini.
+
 2026.11.28 - Emoji search, emoji suggestions, text shortcuts
 
 * Emoji search from a magnifier on the emoji board. The letter keys type into it; it matches names and keywords in the keyboard's language and English, ignoring case and accents. With nothing typed it shows recent emoji

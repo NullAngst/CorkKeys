@@ -545,10 +545,11 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
         val auto = autocorrectOn()
         val locked = shift.locked
         val shortcut = Shortcuts.get(this).find(typed)
+        val capitalI = prefs.capitalI
         val emojiLangs = if (prefs.emojiSuggest) wordLanguages().ifEmpty { listOf(prefs.language) } else emptyList()
         Dictionaries.onWorker {
             val cands = c?.suggest(typed, swear).orEmpty()
-            val fix = if (auto && shortcut == null) c?.autocorrection(typed, cands) else null
+            val fix = if (auto && shortcut == null) c?.autocorrection(typed, cands, capitalI) else null
             val emoji = emojiFor(typed, emojiLangs)
             main.post {
                 if (gen != suggestGen) return@post
@@ -581,7 +582,14 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
             val w = Chars.applyCase(typed, cand.word, locked)
             if (words.none { it == w } && !cand.word.equals(typed, ignoreCase = false)) words += w
         }
-        val highlight = if (fix == null) -1 else words.indexOf(Chars.applyCase(typed, fix, locked)).takeIf { it > 0 } ?: -1
+        // A fix the list doesn't offer as a word of its own ("week day" for "weekbday") goes in
+        // the middle, so what space is about to do is always on show.
+        val fixShown = fix?.let { Chars.applyCase(typed, it, locked) }
+        if (fixShown != null && fixShown !in words) {
+            words.add(minOf(1, words.size), fixShown)
+            while (words.size > SuggestionStrip.SLOTS) words.removeAt(words.size - 1)
+        }
+        val highlight = if (fixShown == null) -1 else words.indexOf(fixShown).takeIf { it > 0 } ?: -1
         if (emoji != null) {
             val shown = recents.toned(emoji)
             val last = SuggestionStrip.SLOTS - 1
@@ -601,7 +609,7 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
         if (Shortcuts.get(this).find(typed) != null) return null
         if (typed == lastWord) return lastAuto
         val c = corrector() ?: return null
-        return c.autocorrection(typed, c.suggest(typed, prefs.swearWords))
+        return c.autocorrection(typed, c.suggest(typed, prefs.swearWords), prefs.capitalI)
     }
 
     /** A word went in exactly as tapped out. Learned only with the switch on, outside incognito and private fields. */
