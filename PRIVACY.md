@@ -16,6 +16,7 @@ On a new install, nothing you type is written anywhere. The word you are typing 
 |---|---|---|---|
 | Settings | Always | Device-protected storage | Your switches and choices. No typed text. |
 | Learned words | Only with "Learn new words" on (off by default) | Credential-encrypted storage | The words themselves. Never what came before or after them, when you typed them, or how often. |
+| Common words | Only with "Learn my common words" on (off by default) | Memory, plus an encrypted file in credential-encrypted storage | Up to 2000 words with a count of how often you used each, fading by half every three weeks, and the day each was last used. Never the order of words or what came around them. |
 | Removed words | When you long-press a suggestion to remove it | Credential-encrypted storage | The words themselves, so they stay removed. |
 | Clipboard history | Only with "Clipboard history" on (off by default) | Memory, plus an encrypted file in credential-encrypted storage | Text you copied: pinned clips, and as many of the newest as "Saved across restarts" says (5 by default). |
 | Text shortcuts | When you add one in settings | Credential-encrypted storage | Each shortcut and the text it stands for, exactly as you typed them. |
@@ -61,6 +62,21 @@ The emoji list, and the names and keywords emoji search and emoji suggestions us
 ## Text shortcuts
 
 Shortcuts are only what you type into the Text shortcuts screen. They're saved in credential-encrypted storage, like learned words, so they can't be read until the phone's first unlock after a reboot, and they're not in Android's backup. Put nothing in one you wouldn't want on the phone in plain text: the file is protected by the phone's encryption, not encrypted again on its own like clipboard history.
+
+## Common words
+
+This is the one switch that keeps how often you use words, so it says more about you than learned words do: names, topics, how you talk. That's why it is a separate switch, off by default.
+
+- A word counts when you typed it out in full, swiped it and kept it, or picked it from the strip, and only if it is in the word lists or your learned words. Words autocorrect put in never count. Anything that isn't a word (numbers, codes) is never kept.
+- Counts fade by half every three weeks. A word that fades to almost nothing is dropped, and only the 2000 most used are kept.
+- Nothing is counted in password fields, incognito (yours or the app's), or while the phone is locked.
+- The counts are in memory while the keyboard runs and saved when it closes, encrypted the same way as clipboard history: AES-256-GCM with a Keystore key that only works while the phone is unlocked, in a file in credential-encrypted storage. "Your words" in settings lists the top 100 and forgets any one you tap.
+- "Clear common words" on the Privacy page deletes them all at once. Switching it off deletes them too.
+- What they do: a word's count adds up to 40 points to its score, about half of one typo, so it can tip a close call but can't beat a much closer match. They aren't used in incognito.
+
+## Voice keyboard
+
+To list your other keyboards for the voice handoff, the manifest declares that CorkKeys looks for apps that are keyboards (a `<queries>` entry for `android.view.InputMethod`). Since Android 11 an app can't see other apps without one. It lets CorkKeys see installed keyboards and nothing else, and it is not a permission.
 
 ## Spell checker
 

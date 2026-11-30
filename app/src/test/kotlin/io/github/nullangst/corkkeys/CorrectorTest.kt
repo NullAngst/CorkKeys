@@ -66,6 +66,18 @@ class CorrectorTest {
         assertEquals("I", fix(en, "i"))
     }
 
+    @Test
+    fun commonWordsTipCloseCalls() {
+        val plain = TestWords.corrector("en")
+        assertEquals("known", plain.suggest("kbowin", false).first().word)
+        // A word you use a lot wins between two close matches...
+        val mine = Corrector(listOf(TestWords.get("en")), TestWords.keys("en"), boost = { if (it == "knowing") WordCounts.MAX_BOOST else 0f })
+        assertEquals("knowing", mine.suggest("kbowin", false).first().word)
+        // ...but never over a much closer one: "bowing" can't beat "knowing" for "kbowing".
+        val bowing = Corrector(listOf(TestWords.get("en")), TestWords.keys("en"), boost = { if (it == "bowing") WordCounts.MAX_BOOST else 0f })
+        assertEquals("knowing", fix(bowing, "kbowing"))
+    }
+
     /** Real words are never replaced: correct words, German nouns, and swear words and slurs. */
     private val keep = mapOf(
         "en" to listOf("the", "hello", "their", "there", "cafe", "fuck", "fucking", "shit", "bitch", "cunt", "asshole", "bollocks", "crap", "nigger", "faggot", "retard"),

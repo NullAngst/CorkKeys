@@ -12,6 +12,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.ScrollView
+import kotlin.math.roundToInt
 
 /**
  * Learned words and removed words, each listed in full. Tap a word to delete it from the list:
@@ -54,6 +55,20 @@ class WordListsActivity : Activity() {
         for (w in l) add(Ui.row(this, pal, w, str(R.string.words_tap_forget)) { confirm(w) { learned.remove(w) } })
         if (l.isNotEmpty()) add(Ui.row(this, pal, str(R.string.words_forget_all), null) { confirmAll { learned.clear() } })
 
+        add(Ui.header(this, pal, str(R.string.words_common)))
+        val common = CommonWords.get(this)
+        val top = if (common.load()) common.counts.top(CommonWords.today(), SHOWN) else emptyList()
+        if (top.isEmpty()) add(Ui.note(this, pal, str(R.string.words_common_none)))
+        for ((w, n) in top) {
+            add(Ui.row(this, pal, w, getString(R.string.words_common_count, n.roundToInt().coerceAtLeast(1))) {
+                confirm(w) {
+                    common.forget(w)
+                    common.save()
+                }
+            })
+        }
+        if (top.isNotEmpty()) add(Ui.row(this, pal, str(R.string.privacy_common_clear), null) { confirmAll { common.wipe() } })
+
         add(Ui.header(this, pal, str(R.string.words_removed)))
         val r = removed.all().sorted()
         if (r.isEmpty()) add(Ui.note(this, pal, str(R.string.words_removed_none)))
@@ -83,5 +98,10 @@ class WordListsActivity : Activity() {
             }
             .setNegativeButton(android.R.string.cancel, null)
             .show()
+    }
+
+    companion object {
+        /** Common words shown here, most used first. All of them count; this is just the top. */
+        private const val SHOWN = 100
     }
 }

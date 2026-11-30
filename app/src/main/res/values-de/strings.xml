@@ -121,7 +121,7 @@
     <string name="settings_swear_sub">Schimpfwörter und Beleidigungen werden nie in etwas anderes korrigiert. Das hier entscheidet nur, ob sie als Vorschläge erscheinen.</string>
     <string name="settings_no_suggest_fields">Vorschläge in jeder App</string>
     <string name="settings_no_suggest_fields_sub">Manche Apps bitten Tastaturen, nichts vorzuschlagen oder zu korrigieren, oft unbeabsichtigt. An schlägt CorkKeys dort trotzdem vor und korrigiert, wie Gboard. Nie in Passwortfeldern.</string>
-    <string name="settings_words_sub">Gelernte und entfernte Wörter ansehen und löschen.</string>
+    <string name="settings_words_sub">Gelernte, häufige und entfernte Wörter ansehen und löschen.</string>
     <string name="settings_spell_checker_note">CorkKeys kann auch die Rechtschreibprüfung von Android für andere Apps sein. Wähle es in den Android-Einstellungen unter System, Sprachen, Rechtschreibprüfung.</string>
     <string name="about_words">Wortlisten</string>
     <string name="about_words_sub">Aus der Leipzig Corpora Collection, über das aosp-dictionaries-Repository, unter CC BY 4.0.</string>
@@ -130,7 +130,7 @@
     <string name="privacy_learn_sub">Ein Wort, das in der Liste fehlt, wird gespeichert, sobald du es zweimal vollständig getippt hast. Nur das Wort: nichts darüber, was davor oder danach stand, wann oder wie oft. Nie in Passwort- oder Inkognitofeldern. Ausschalten löscht die gelernten Wörter.</string>
     <string name="privacy_fact_removed">Wörter, die du aus den Vorschlägen entfernst, werden genauso gespeichert, nur das Wort, damit sie entfernt bleiben.</string>
     <string name="privacy_fact_spell">Als Rechtschreibprüfung von Android antwortet CorkKeys nur; es speichert nichts und lernt nichts aus anderen Apps.</string>
-    <string name="words_title">Gelernte und entfernte Wörter</string>
+    <string name="words_title">Deine Wörter</string>
     <string name="words_learned">Gelernte Wörter</string>
     <string name="words_learned_none">Keine.</string>
     <string name="words_tap_forget">Tippen zum Vergessen</string>
@@ -220,4 +220,13 @@
     <string name="shortcuts_taken">Dieses Kürzel gibt es schon.</string>
     <string name="settings_capital_i">i großschreiben</string>
     <string name="settings_capital_i_sub">Die Autokorrektur macht im Englischen aus einem einzelnen i ein I und aus im ein I\'m. Aus bleiben sie klein.</string>
+    <string name="privacy_common">Meine häufigen Wörter lernen</string>
+    <string name="privacy_common_sub">Zählt, wie oft du jedes Wort verwendest, damit ein Tippfehler zwischen einem Wort, das du oft verwendest, und einem, das du nie verwendest, zu deinem wird. Nur Wörter aus den Listen oder deinen gelernten Wörtern, ganz getippt, gewischt oder ausgewählt, nie von der Autokorrektur eingesetzte. Die Zahlen halbieren sich alle drei Wochen, und nur die 2000 häufigsten bleiben. Verschlüsselt auf dem Telefon gespeichert. Nie in Passwort- oder Inkognito-Feldern oder auf dem Sperrbildschirm. Ausschalten löscht sie.</string>
+    <string name="privacy_common_clear">Häufige Wörter löschen</string>
+    <string name="privacy_common_clear_sub">Löscht sofort alle Zahlen. Mit eingeschaltetem Schalter beginnt das Lernen von vorn.</string>
+    <string name="privacy_common_clear_sure">Alle Zahlen zu häufigen Wörtern löschen?</string>
+    <string name="privacy_common_cleared">Häufige Wörter gelöscht</string>
+    <string name="words_common">Häufige Wörter</string>
+    <string name="words_common_none">Keine. Schalte „Meine häufigen Wörter lernen“ auf der Seite Datenschutz ein.</string>
+    <string name="words_common_count">Zuletzt etwa %1$d-mal verwendet. Tippen zum Vergessen</string>
 </resources>

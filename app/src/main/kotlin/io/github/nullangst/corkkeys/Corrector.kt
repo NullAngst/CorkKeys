@@ -67,6 +67,8 @@ class Corrector(
     private val keys: KeyMap?,
     private val removed: Set<String> = emptySet(),
     private val learned: Dictionary? = null,
+    /** Points for the words you use often (common words), or null with that switch off. */
+    private val boost: ((String) -> Float)? = null,
 ) {
     private val all: List<Dictionary> = dicts + listOfNotNull(learned)
 
@@ -107,7 +109,7 @@ class Corrector(
                 // Matches that differ only cheaply (case, accents, an apostrophe, ae/ss, a doubled
                 // letter) rank above every real edit: "haus" is "Haus" before it is "aus".
                 val tier = if (tiered && correction && cost <= CHEAP_TIER) CHEAP_TIER_BONUS else 0f
-                val score = d.frequency(id) - EDIT_WEIGHT * cost + bonus + tier
+                val score = d.frequency(id) - EDIT_WEIGHT * cost + bonus + tier + (boost?.invoke(w) ?: 0f)
                 val key = w.lowercase()
                 val prev = best[key]
                 if (prev == null || prefer(typed, w, score, prev)) best[key] = Candidate(w, score, correction, off, d.language)

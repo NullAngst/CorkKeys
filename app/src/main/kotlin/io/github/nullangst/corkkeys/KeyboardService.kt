@@ -356,6 +356,7 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
         super.onStartInputView(info, restarting)
         field = Field.read(info)
         pal = Themes.palette(this, prefs.theme)
+        if (prefs.commonWords) Dictionaries.onWorker { CommonWords.get(this).load() }
         fillWindow()
         applyPalette()
         if (!restarting) {
@@ -385,6 +386,7 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
         closeMenu()
         closeSearch(false)
         if (!prefs.learn || prefs.incognito) LearnedWords.get(this).forgetPending()
+        if (prefs.commonWords) Dictionaries.onWorker { CommonWords.get(this).save() }
     }
 
     override fun onFinishInput() {
@@ -517,11 +519,13 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
         val learned = LearnedWords.get(this)
         val removed = RemovedWords.get(this)
         val learnOn = prefs.learn && !incognito()
-        val key = langs.joinToString(",") + "|" + dicts.size + "|" + learnOn + "|" + learned.version + "|" + removed.version
+        val commonOn = prefs.commonWords && !incognito()
+        val key = langs.joinToString(",") + "|" + dicts.size + "|" + learnOn + "|" + learned.version + "|" + removed.version + "|" + commonOn
         if (key != correctorKey || corrector == null) {
             val keyMap = KeyMap.of(Letters.build(Letters.data(prefs.language), false))
             val mine = if (learnOn) learned.all().toList().takeIf { it.isNotEmpty() }?.let { Dictionary.ofWords("user", it, LEARNED_FREQUENCY) } else null
-            corrector = Corrector(dicts, keyMap, removed.all().toSet(), mine)
+            val common = CommonWords.get(this)
+            corrector = Corrector(dicts, keyMap, removed.all().toSet(), mine, if (commonOn) common::boost else null)
             correctorKey = key
         }
         return corrector
@@ -618,6 +622,22 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
         if (!allowed) return
         val c = corrector() ?: return
         if (LearnedWords.get(this).typedInFull(word, true, c.inList(word))) correctorKey = ""
+    }
+
+    /** Lock screen up: nothing is learned or counted there. */
+    private fun locked(): Boolean = try {
+        getSystemService(KeyguardManager::class.java)?.isKeyguardLocked == true
+    } catch (_: Exception) {
+        true
+    }
+
+    /** A word you meant to put in (see [Composer]): counted for common words, when that's on. */
+    fun used(word: String) {
+        if (!prefs.commonWords || incognito() || !field.allowsLearning || locked()) return
+        // Only real words, from the lists or learned: a name or code typed once isn't kept.
+        val c = corrector() ?: return
+        if (!WordCounts.countable(word) || !c.inList(word)) return
+        CommonWords.get(this).used(word)
     }
 
     // ---- Keys ----
@@ -894,6 +914,7 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
     override fun removeAsked(word: String) {
         keys?.let { Haptics.longPress(it, prefs.vibrate) }
         RemovedWords.get(this).add(word)
+        if (prefs.commonWords) CommonWords.get(this).forget(word)
         correctorKey = ""
         wordChanged()
     }
@@ -964,12 +985,7 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
     /** The history button shows with history on, outside password fields, and never on the lock screen. */
     private fun historyAllowed(): Boolean {
         if (!prefs.clipHistory || field.password) return false
-        val locked = try {
-            getSystemService(KeyguardManager::class.java)?.isKeyguardLocked == true
-        } catch (_: Exception) {
-            true
-        }
-        return !locked
+        return !locked()
     }
 
     override fun historyPressed() {

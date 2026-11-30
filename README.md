@@ -6,7 +6,7 @@ It is built the way [Corkboard](https://github.com/NullAngst/Corkboard) is: smal
 
 ## What it does
 
-A new install is a plain keyboard. Suggestions, autocorrect, swipe and learned words stay off until you turn them on.
+A new install is a plain keyboard. Suggestions, autocorrect, swipe, learned words and common words stay off until you turn them on.
 
 - English QWERTY, German QWERTZ with ü, ö and ä on the main layer, Spanish with ñ on the main layer.
 - A symbol on every letter's long-press, in the same spots as Gboard, with accents in the same popup. Long-press and release types the symbol; slide to an accented letter to pick it instead. ß and ẞ sit on s.
@@ -25,6 +25,7 @@ A new install is a plain keyboard. Suggestions, autocorrect, swipe and learned w
 - Emoji suggestions: when the word you type is an emoji's name, like pizza, dog or Hund, the emoji takes the last slot of the strip. Tap it and it goes in after the word. On by default; only whole names count, so everyday words like "you" or "this" never offer one.
 - Text shortcuts you set up in settings: type `brb` and "be right back" shows up in the middle of the strip. Nothing expands on its own, and autocorrect leaves your shortcuts alone.
 - Slide along the space bar to move the cursor. Slide left from backspace to delete whole words, slide back right to put them back before you lift. Hold backspace to repeat.
+- Common words, off by default: counts how often you use each word, so a typo between a word you use a lot and one you don't goes to yours. Counts fade over a few weeks, are saved encrypted on the phone, and "Clear common words" on the Privacy page deletes them.
 - A tools row with the editing panel (arrows, select, select all, cut, copy, paste, start and end of line), emoji, one-handed mode, a floating keyboard you drag anywhere, a voice keyboard handoff and settings.
 - Android's spell checker service, from the same word lists, for red underlines in other apps.
 - Themes: Light, Dark, Verdigris, Kawaii Light, Kawaii Dark and Material You, the same palettes as Corkboard. Bordered or flat keys.
@@ -60,7 +61,7 @@ Themes: Verdigris, Kawaii Light, Kawaii Dark, Dark with flat keys, Material You.
 
 ## Privacy, in short
 
-CorkKeys asks Android for no permissions at all. Without INTERNET, Android refuses every network connection it could try to make. Nothing you type is written anywhere unless you turn on learned words or clipboard history, and then only the words themselves or the clips are kept. Text shortcuts you add are saved on the phone too. CI fails the build if a permission, a logging call, or clipboard use outside `Paste.kt` and `ClipboardHistory.kt` ever shows up. The full notes are in [PRIVACY.md](PRIVACY.md).
+CorkKeys asks Android for no permissions at all. Without INTERNET, Android refuses every network connection it could try to make. Nothing you type is written anywhere unless you turn on learned words, common words or clipboard history, and then only the words, their counts, or the clips are kept. Text shortcuts you add are saved on the phone too. CI fails the build if a permission, a logging call, or clipboard use outside `Paste.kt` and `ClipboardHistory.kt` ever shows up. The full notes are in [PRIVACY.md](PRIVACY.md).
 
 ## Install and set up
 
