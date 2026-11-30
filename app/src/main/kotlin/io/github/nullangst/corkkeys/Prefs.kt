@@ -81,6 +81,7 @@ class Prefs(val kv: KeyValues, systemLanguage: String = "en") {
 
     // Privacy page
     var learn by bool("learn", false)
+    var commonWords by bool("common_words", false)
     var clipHistory by bool("clip_history", false)
     private var clipKeepRaw by str("clip_keep", "5")
 

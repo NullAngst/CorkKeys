@@ -121,7 +121,7 @@
     <string name="settings_swear_sub">Las palabrotas y los insultos nunca se corrigen por otra cosa. Esto solo decide si aparecen como sugerencias.</string>
     <string name="settings_no_suggest_fields">Sugerencias en todas las apps</string>
     <string name="settings_no_suggest_fields_sub">Algunas apps piden al teclado que no sugiera ni corrija, a menudo sin querer. Activado, CorkKeys sugiere y corrige ahí de todos modos, como Gboard. Nunca en campos de contraseña.</string>
-    <string name="settings_words_sub">Ver y borrar palabras aprendidas y palabras quitadas.</string>
+    <string name="settings_words_sub">Ver y borrar palabras aprendidas, frecuentes y eliminadas.</string>
     <string name="settings_spell_checker_note">CorkKeys también puede ser el corrector ortográfico de Android para otras apps. Elígelo en Ajustes de Android, Sistema, Idiomas, Corrector ortográfico.</string>
     <string name="about_words">Listas de palabras</string>
     <string name="about_words_sub">De la Leipzig Corpora Collection, a través del repositorio aosp-dictionaries, con licencia CC BY 4.0.</string>
@@ -130,7 +130,7 @@
     <string name="privacy_learn_sub">Una palabra que no está en la lista se guarda cuando la has escrito entera dos veces. Solo la palabra: nada de lo que iba antes o después, ni cuándo, ni cuántas veces. Nunca en campos de contraseña o de incógnito. Desactivarlo borra las palabras aprendidas.</string>
     <string name="privacy_fact_removed">Las palabras que quitas de las sugerencias se guardan igual, solo la palabra, para que sigan quitadas.</string>
     <string name="privacy_fact_spell">Como corrector ortográfico de Android, CorkKeys solo responde; no guarda nada ni aprende nada de otras apps.</string>
-    <string name="words_title">Palabras aprendidas y quitadas</string>
+    <string name="words_title">Tus palabras</string>
     <string name="words_learned">Palabras aprendidas</string>
     <string name="words_learned_none">Ninguna.</string>
     <string name="words_tap_forget">Toca para olvidarla</string>
@@ -220,4 +220,13 @@
     <string name="shortcuts_taken">Ese atajo ya existe.</string>
     <string name="settings_capital_i">Poner i en mayúscula</string>
     <string name="settings_capital_i_sub">En inglés, la autocorrección convierte una i sola en I e im en I\'m. Desactivado, se quedan en minúscula.</string>
+    <string name="privacy_common">Aprender mis palabras frecuentes</string>
+    <string name="privacy_common_sub">Cuenta cuántas veces usas cada palabra, para que un error entre una palabra que usas mucho y otra que no usas vaya a la tuya. Solo palabras de las listas o aprendidas, escritas enteras, deslizadas o elegidas, nunca las que puso la autocorrección. Los recuentos se reducen a la mitad cada tres semanas y solo se guardan las 2000 más usadas. Guardado cifrado en el teléfono. Nunca en campos de contraseña o incógnito, ni en la pantalla de bloqueo. Desactivarlo las borra.</string>
+    <string name="privacy_common_clear">Borrar palabras frecuentes</string>
+    <string name="privacy_common_clear_sub">Borra ahora todos los recuentos. Si el interruptor está activado, el aprendizaje empieza de nuevo.</string>
+    <string name="privacy_common_clear_sure">¿Borrar todos los recuentos de palabras frecuentes?</string>
+    <string name="privacy_common_cleared">Palabras frecuentes borradas</string>
+    <string name="words_common">Palabras frecuentes</string>
+    <string name="words_common_none">Ninguna. Activa «Aprender mis palabras frecuentes» en la página de Privacidad.</string>
+    <string name="words_common_count">Usada unas %1$d veces últimamente. Toca para olvidar</string>
 </resources>

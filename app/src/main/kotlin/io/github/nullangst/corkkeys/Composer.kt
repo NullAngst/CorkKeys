@@ -167,6 +167,8 @@ class Composer(private val svc: KeyboardService) {
             if (out != typed) c.commitText(out, 1) else c.finishComposingText()
         }
         if (out == typed && tapped) svc.learn(typed)
+        // Typed in full or swiped and kept: a word you meant. An autocorrected one doesn't count.
+        if (out == typed && (tapped || swiped)) svc.used(typed)
         word.setLength(0)
         tapped = true
         swiped = false
@@ -224,6 +226,7 @@ class Composer(private val svc: KeyboardService) {
             c.endBatchEdit()
         }
         if (learn) svc.learn(typed)
+        svc.used(out)
         svc.wordChanged()
     }
 

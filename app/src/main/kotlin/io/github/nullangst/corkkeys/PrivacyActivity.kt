@@ -6,6 +6,7 @@
 package io.github.nullangst.corkkeys
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -14,6 +15,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.ScrollView
+import android.widget.Toast
 
 /**
  * The Privacy page: every switch for something that stores what you type, off on a new install,
@@ -58,6 +60,22 @@ class PrivacyActivity : Activity() {
             // Off means gone: the learned words are deleted, not just ignored.
             if (!on) LearnedWords.get(this).clear()
             build()
+        })
+        add(Ui.switchRow(this, pal, str(R.string.privacy_common), prefs.commonWords, str(R.string.privacy_common_sub)) { on ->
+            prefs.commonWords = on
+            // Off means gone, like learned words.
+            if (!on) CommonWords.get(this).wipe()
+            build()
+        })
+        add(Ui.row(this, pal, str(R.string.privacy_common_clear), str(R.string.privacy_common_clear_sub)) {
+            AlertDialog.Builder(this, Themes.dialogTheme(pal))
+                .setMessage(R.string.privacy_common_clear_sure)
+                .setPositiveButton(R.string.words_delete) { _, _ ->
+                    CommonWords.get(this).wipe()
+                    Toast.makeText(this, R.string.privacy_common_cleared, Toast.LENGTH_SHORT).show()
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
         })
         add(Ui.row(this, pal, str(R.string.words_title), str(R.string.settings_words_sub)) {
             startActivity(Intent(this, WordListsActivity::class.java))

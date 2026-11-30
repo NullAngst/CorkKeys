@@ -1,5 +1,15 @@
 # Changes
 
+2026.11.30 - Common words, voice keyboard fix
+
+* "Learn my common words" on the Privacy page, off by default: counts how often you use each word (typed in full, swiped and kept, or picked, and only words from the lists), and adds up to 40 points to that word in suggestions and autocorrect, about half of one typo. Counts fade by half every three weeks, top 2000 kept, saved AES-256-GCM encrypted with their own Keystore key
+* "Clear common words" on the Privacy page deletes them all; switching off deletes them too. "Your words" lists the top 100 with tap to forget
+* Never counted in password fields, incognito or on the lock screen
+* Voice keyboard: the list of other keyboards was always empty on Android 11 and later. The manifest now declares it looks for keyboards (a queries entry, not a permission), so FUTO Voice Input and the rest show up
+* Device tests for the voice keyboard list, "kbowing" autocorrecting to "knowing" by taps, and the common-words file being encrypted
+
+Reasons for changes: requested after a typo went to a word nobody uses. The voice keyboard setting said no other keyboard was enabled with four of them on.
+
 2026.11.29 - Autocorrect fixes
 
 * Autocorrect fixes a letter hit instead of the space bar: "weekbday" becomes "week day". Only c, v, b, n and m count, the keys right above the space bar, and both halves have to be common words. The fix shows highlighted in the strip before space applies it, and backspace undoes it like any other correction

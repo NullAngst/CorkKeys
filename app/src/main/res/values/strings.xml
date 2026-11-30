@@ -134,7 +134,7 @@
     <string name="settings_swear_sub">Swear words and slurs are never corrected into something else. This only decides whether they show up as suggestions.</string>
     <string name="settings_no_suggest_fields">Suggestions in every app</string>
     <string name="settings_no_suggest_fields_sub">Some apps tell keyboards not to suggest or correct, often without meaning to. On, CorkKeys suggests and autocorrects there anyway, like Gboard. Never in password fields.</string>
-    <string name="settings_words_sub">See and delete learned words and words you removed.</string>
+    <string name="settings_words_sub">See and delete learned words, common words and words you removed.</string>
     <string name="settings_spell_checker_note">CorkKeys can also be Android\'s spell checker for other apps. Pick it under Android\'s Settings, System, Languages, Spell checker.</string>
     <string name="about_words">Word lists</string>
     <string name="about_words_sub">From the Leipzig Corpora Collection, via the aosp-dictionaries repository, under CC BY 4.0.</string>
@@ -143,7 +143,7 @@
     <string name="privacy_learn_sub">A word missing from the list is kept once you have typed it in full twice. Only the word: nothing about what came before or after it, when, or how often. Never in password or incognito fields. Turning this off deletes the learned words.</string>
     <string name="privacy_fact_removed">Words you remove from suggestions are kept the same way, only the word, so they stay removed.</string>
     <string name="privacy_fact_spell">As Android\'s spell checker, CorkKeys only answers; it keeps nothing and learns nothing from other apps.</string>
-    <string name="words_title">Learned and removed words</string>
+    <string name="words_title">Your words</string>
     <string name="words_learned">Learned words</string>
     <string name="words_learned_none">None.</string>
     <string name="words_tap_forget">Tap to forget</string>
@@ -233,4 +233,13 @@
     <string name="shortcuts_taken">That shortcut is already in use.</string>
     <string name="settings_capital_i">Capitalize i</string>
     <string name="settings_capital_i_sub">Autocorrect turns a lone i into I, and im into I\'m. Off, they stay lower case.</string>
+    <string name="privacy_common">Learn my common words</string>
+    <string name="privacy_common_sub">Counts how often you use each word, so a typo close to a word you use a lot and a word you don\'t goes to yours. Only words from the lists or your learned words, typed in full, swiped or picked: never ones autocorrect put in. Counts fade by half every three weeks, and only the 2000 most used are kept. Saved encrypted on the phone. Never in password or incognito fields, or on the lock screen. Turning this off deletes them.</string>
+    <string name="privacy_common_clear">Clear common words</string>
+    <string name="privacy_common_clear_sub">Deletes every count now. Learning starts over if the switch is on.</string>
+    <string name="privacy_common_clear_sure">Delete all common-word counts?</string>
+    <string name="privacy_common_cleared">Common words cleared</string>
+    <string name="words_common">Common words</string>
+    <string name="words_common_none">None. Turn on \"Learn my common words\" on the Privacy page.</string>
+    <string name="words_common_count">Used about %1$d times lately. Tap to forget</string>
 </resources>

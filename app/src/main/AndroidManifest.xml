@@ -3,6 +3,17 @@
      CI fails the build if the merged release manifest ever gains a permission. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!--
+        Lets CorkKeys see which other keyboards are installed, and nothing else, so the voice
+        keyboard setting can list them. Since Android 11 an app sees no other keyboard without
+        this, and the list came up empty. It is not a permission.
+    -->
+    <queries>
+        <intent>
+            <action android:name="android.view.InputMethod" />
+        </intent>
+    </queries>
+
     <application
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
