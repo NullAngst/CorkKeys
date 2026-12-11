@@ -166,12 +166,42 @@ object Geometry {
 class KeyMap private constructor(private val pos: Map<Char, FloatArray>, val rowHeight: Float) {
     fun center(c: Char): FloatArray? = pos[c] ?: pos[Chars.base(c)]
 
+    // near() runs for every letter of every trie node the corrector visits, so the answer is
+    // worked out once per pair of keys here instead of with map lookups on every call.
+    private val keyChars: CharArray = pos.keys.toCharArray()
+    private val slot = IntArray(SLOTS) { -1 }.also { t ->
+        keyChars.forEachIndexed { i, c -> if (c.code < SLOTS) t[c.code] = i }
+    }
+    private val nearPairs = BooleanArray(keyChars.size * keyChars.size).also { m ->
+        val n = keyChars.size
+        for (i in 0 until n) for (j in 0 until n) {
+            val p = pos.getValue(keyChars[i])
+            val q = pos.getValue(keyChars[j])
+            val dx = p[0] - q[0]
+            val dy = p[1] - q[1]
+            m[i * n + j] = dx * dx + dy * dy <= NEAR_KEYS * NEAR_KEYS
+        }
+    }
+
+    /** The index in [keyChars] of the key [c] is typed on, the same way [center] finds it; -1 for none. */
+    private fun slotOf(c: Char): Int {
+        if (c.code < SLOTS) {
+            val i = slot[c.code]
+            if (i >= 0) return i
+        } else if (pos.containsKey(c)) {
+            return keyChars.indexOf(c)
+        }
+        val b = Chars.base(c)
+        if (b == c) return -1
+        return if (b.code < SLOTS) slot[b.code] else keyChars.indexOf(b)
+    }
+
     fun near(a: Char, b: Char): Boolean {
-        val p = center(a) ?: return false
-        val q = center(b) ?: return false
-        val dx = p[0] - q[0]
-        val dy = p[1] - q[1]
-        return dx * dx + dy * dy <= NEAR_KEYS * NEAR_KEYS
+        val i = slotOf(a)
+        if (i < 0) return false
+        val j = slotOf(b)
+        if (j < 0) return false
+        return nearPairs[i * keyChars.size + j]
     }
 
     val letters: Set<Char> get() = pos.keys
@@ -179,6 +209,9 @@ class KeyMap private constructor(private val pos: Map<Char, FloatArray>, val row
     companion object {
         /** Keys whose centres are this many key widths apart or closer are neighbours. */
         const val NEAR_KEYS = 1.6f
+
+        /** Characters below this code get a direct lookup in [near]; every layout's letters do. */
+        private const val SLOTS = 0x250
 
         fun of(layout: Layout, plan: Plan = Geometry.plan(layout, Frame(1080, 2400, 2.75f), KeyHeight.NORMAL, Mode.DOCKED)): KeyMap {
             val u = plan.unit

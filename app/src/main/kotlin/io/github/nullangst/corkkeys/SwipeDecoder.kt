@@ -5,7 +5,6 @@
  */
 package io.github.nullangst.corkkeys
 
-import kotlin.math.hypot
 import kotlin.math.max
 import kotlin.math.sqrt
 
@@ -97,6 +96,8 @@ class SwipeDecoder(private val dicts: List<Dictionary>, private val keys: KeyMap
         val py = FloatArray(MAX_PATH)
         val ix = FloatArray(POINTS)
         val iy = FloatArray(POINTS)
+        val sx = FloatArray(POINTS)
+        val sy = FloatArray(POINTS)
 
         dicts.forEachIndexed { di, d ->
             val idx = indexes[di]
@@ -112,17 +113,17 @@ class SwipeDecoder(private val dicts: List<Dictionary>, private val keys: KeyMap
                         val c = keys.center(p[i])!!
                         px[i] = c[0]
                         py[i] = c[1]
-                        if (i > 0) len += hypot(px[i] - px[i - 1], py[i] - py[i - 1])
+                        if (i > 0) len += dist(px[i] - px[i - 1], py[i] - py[i - 1])
                     }
                     // A path far shorter or longer than the finger's can't be the word.
                     if (len > userLen * 2.2f + 1f || len < userLen * 0.4f - 1f) continue
                     resample(px, py, p.size, ix, iy)
                     var loc = 0f
-                    for (i in 0 until POINTS) loc += hypot(ux[i] - ix[i], uy[i] - iy[i])
+                    for (i in 0 until POINTS) loc += dist(ux[i] - ix[i], uy[i] - iy[i])
                     loc /= POINTS
                     if (loc > MAX_LOCATION) continue
                     val miss = keyMiss(ux, uy, px, py, p.size)
-                    val shape = shapeDistance(userShape, ix, iy)
+                    val shape = shapeDistance(userShape, ix, iy, sx, sy)
                     val score = d.frequency(id) / 255f * FREQ_WEIGHT - SHAPE_WEIGHT * shape - LOCATION_WEIGHT * loc - MISS_WEIGHT * miss + bonus
                     val key = w.lowercase()
                     val cand = Result(w, score, d.offensive(id))
@@ -152,10 +153,10 @@ class SwipeDecoder(private val dicts: List<Dictionary>, private val keys: KeyMap
         val out = ArrayList<Char>()
         for (c in keys.letters) {
             val p = keys.center(c) ?: continue
-            if (hypot(p[0] - x, (p[1] - y)) <= NEAR_END) out += c
+            if (dist(p[0] - x, (p[1] - y)) <= NEAR_END) out += c
         }
         if (out.isEmpty()) {
-            keys.letters.minByOrNull { val p = keys.center(it)!!; hypot(p[0] - x, p[1] - y) }?.let { out += it }
+            keys.letters.minByOrNull { val p = keys.center(it)!!; dist(p[0] - x, p[1] - y) }?.let { out += it }
         }
         return out
     }
@@ -209,16 +210,13 @@ class SwipeDecoder(private val dicts: List<Dictionary>, private val keys: KeyMap
         }
     }
 
-    private val sx = FloatArray(POINTS)
-    private val sy = FloatArray(POINTS)
-
-    @Synchronized
-    private fun shapeDistance(user: Shape, ix: FloatArray, iy: FloatArray): Float {
+    /** [sx] and [sy] are scratch space, one pair per [decode] call, so calls never share it. */
+    private fun shapeDistance(user: Shape, ix: FloatArray, iy: FloatArray, sx: FloatArray, sy: FloatArray): Float {
         ix.copyInto(sx)
         iy.copyInto(sy)
         normalizeInPlace(sx, sy)
         var sum = 0f
-        for (i in 0 until POINTS) sum += hypot(user.x[i] - sx[i], user.y[i] - sy[i])
+        for (i in 0 until POINTS) sum += dist(user.x[i] - sx[i], user.y[i] - sy[i])
         return sum / POINTS
     }
 
@@ -238,12 +236,19 @@ class SwipeDecoder(private val dicts: List<Dictionary>, private val keys: KeyMap
         const val MISS_WEIGHT = 0.9f
 
         /**
+         * Straight-line distance. Not kotlin.math.hypot: that guards against overflow nobody
+         * gets with screen coordinates and is many times slower on Android, which adds up over
+         * the thousands of candidate paths one swipe scores.
+         */
+        fun dist(dx: Float, dy: Float): Float = sqrt(dx * dx + dy * dy)
+
+        /**
          * Resamples the first [n] points of a polyline to [POINTS] points evenly spaced along its
          * length, into [ox] and [oy]. Returns the length. A single point repeats.
          */
         fun resample(x: FloatArray, y: FloatArray, n: Int, ox: FloatArray, oy: FloatArray): Float {
             var total = 0f
-            for (i in 1 until n) total += hypot(x[i] - x[i - 1], y[i] - y[i - 1])
+            for (i in 1 until n) total += dist(x[i] - x[i - 1], y[i] - y[i - 1])
             if (total <= 0f || n < 2) {
                 ox.fill(x[0])
                 oy.fill(y[0])
@@ -258,7 +263,7 @@ class SwipeDecoder(private val dicts: List<Dictionary>, private val keys: KeyMap
             var px = x[0]
             var py = y[0]
             while (i < n && k < POINTS) {
-                val seg = hypot(x[i] - px, y[i] - py)
+                val seg = dist(x[i] - px, y[i] - py)
                 if (acc + seg >= step && seg > 0f) {
                     val t = (step - acc) / seg
                     val nx = px + t * (x[i] - px)

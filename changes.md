@@ -1,5 +1,20 @@
 # Changes
 
+2026.12.11 - Long-press fix, speed-ups and bug fixes
+
+* Long-press and release always types the key's symbol now: @ on a, < on u, { on o, the comma on the period key. It gave an accent instead on keys whose popup has two rows (a, o, the period key), and on keys near the right edge whose popup had to shift left to fit (u, i, o and others)
+* The symbol sits in the row right above the key, nearest the finger. On keys near the right edge the popup runs leftwards from the key instead of being pushed off it, and a second row of accents goes above the first instead of between the first row and the key
+* The pick follows how far the finger slides from where the popup opened, one cell per cell width, so it can't jump to a different entry before you move
+* A long-press popup gives the firmer long-press vibration when it opens, like the language menu does
+* An encrypted file that can never be read (damaged, or its Keystore key gone) is deleted and started fresh. Before, clipboard history and common words would stop saving for good and retry the read on every copy
+* Switching the system between light and dark while the keyboard is up repaints Material You and the navigation bar right away, instead of at the next text field
+* Faster autocorrect and suggestions: the "are these keys neighbours" check the corrector runs for every letter of every word it looks at is worked out once per layout, not with map lookups each time
+* Faster swipe: distances use a plain square root instead of hypot, which is several times slower on Android and runs about 200 times for every candidate word a swipe scores. The scoring scratch arrays are per swipe, with no lock
+* Emoji search no longer rebuilds the set of every emoji on each letter typed
+* LongPressPopupTest: every popup key on every layout, portrait and landscape, shift on and off, types its first entry when released without sliding, and one cell of slide picks the next
+
+Reasons for changes: bug report that long-pressing a gave an accented a instead of @. The rest came out of a code review.
+
 2026.11.30 - Common words, voice keyboard fix
 
 * "Learn my common words" on the Privacy page, off by default: counts how often you use each word (typed in full, swiped and kept, or picked, and only words from the lists), and adds up to 40 points to that word in suggestions and autocorrect, about half of one typo. Counts fade by half every three weeks, top 2000 kept, saved AES-256-GCM encrypted with their own Keystore key

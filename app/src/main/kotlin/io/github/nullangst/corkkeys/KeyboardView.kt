@@ -110,9 +110,10 @@ class KeyboardView(ctx: Context, host: TouchHost) : View(ctx) {
 
     override fun getAccessibilityNodeProvider(): AccessibilityNodeProvider? = accessibility ?: super.getAccessibilityNodeProvider()
 
-    fun openPopup(k: PlacedKey) {
+    /** Opens the long-press popup over [k], with the finger at [fingerX]. */
+    fun openPopup(k: PlacedKey, fingerX: Float) {
         val list = if (shift != Shift.State.OFF && k.key.isLetter) Key.shiftPopup(k.key.popup) else k.key.popup
-        popup.show(list, k.box, width.toFloat())
+        popup.show(list, k.box, width.toFloat(), fingerX)
         invalidateOverlay()
     }
 
