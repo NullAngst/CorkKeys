@@ -22,6 +22,9 @@ interface TouchHost {
     fun tap(k: PlacedKey)
     fun popupPicked(text: String)
 
+    /** A long-press popup just opened. */
+    fun popupOpened()
+
     /** Long-press on a key that has no popup: space opens the language menu, comma opens settings. */
     fun longPress(k: PlacedKey): Boolean
     fun backspaceRepeat()
@@ -81,7 +84,9 @@ class Touch(private val view: KeyboardView, private val host: TouchHost) {
         }
         if (k.key.popup.isNotEmpty() && k.key.kind == Kind.CHAR && !k.key.longPressSettings) {
             host.released()
-            view.openPopup(k)
+            // Where the finger is now: the pick counts how far it slides from here.
+            view.openPopup(k, p.xs[p.n - 1])
+            host.popupOpened()
             p.mode = Mode.POPUP
             return@Runnable
         }

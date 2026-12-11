@@ -70,6 +70,14 @@ object EmojiData {
             emptyList()
         }.also { cached = it }
     }
+
+    @Volatile
+    private var drawable: Set<String>? = null
+
+    /** Every emoji [load] kept, as a set for quick membership tests. Built once. */
+    fun all(ctx: Context): Set<String> = drawable ?: load(ctx)
+        .flatMap { g -> g.entries.map { it.emoji } }
+        .toHashSet().also { drawable = it }
 }
 
 /**

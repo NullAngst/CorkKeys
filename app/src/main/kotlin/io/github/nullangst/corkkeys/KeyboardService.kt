@@ -346,8 +346,12 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
-        super.onConfigurationChanged(newConfig)
+        // The palette first: super may build the views again, and they take it as they're made.
         pal = Themes.palette(this, prefs.theme)
+        super.onConfigurationChanged(newConfig)
+        // Dark mode switched while the keyboard is up: repaint now, not at the next field.
+        applyPalette()
+        if (root != null) fillWindow()
     }
 
     // ---- A field opens, the cursor moves ----
@@ -729,6 +733,10 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
         }
         type(text, text.length == 1 && text[0].isLetter())
         updateShift()
+    }
+
+    override fun popupOpened() {
+        keys?.let { Haptics.longPress(it, prefs.vibrate) }
     }
 
     override fun longPress(k: PlacedKey): Boolean {
@@ -1146,7 +1154,7 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
             val found = if (q.isBlank()) {
                 null
             } else {
-                val ok = EmojiData.load(this).flatMap { g -> g.entries.map { it.emoji } }.toHashSet()
+                val ok = EmojiData.all(this)
                 val out = LinkedHashSet<String>()
                 for (l in listOf(lang, "en").distinct()) {
                     EmojiWords.get(this, l)?.search(q)?.forEach { if (it in ok) out += it }

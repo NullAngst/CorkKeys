@@ -8,9 +8,11 @@ package io.github.nullangst.corkkeys
 import android.content.Context
 import android.os.UserManager
 import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyPermanentlyInvalidatedException
 import android.security.keystore.KeyProperties
 import java.io.File
 import java.security.KeyStore
+import javax.crypto.AEADBadTagException
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
@@ -56,13 +58,34 @@ class ClipStore(ctx: Context, name: String, private val alias: String = CLIP_ALI
         if (!file.exists()) return ""
         return try {
             val bytes = file.readBytes()
-            val ivLen = bytes[0].toInt()
+            val ivLen = if (bytes.isEmpty()) 0 else bytes[0].toInt()
+            // Too short to hold an IV and a GCM tag: a write that never finished. Start over.
+            if (ivLen <= 0 || bytes.size < 1 + ivLen + GCM_TAG_BYTES) return broken()
             val c = Cipher.getInstance(TRANSFORM)
-            c.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, bytes, 1, ivLen))
+            c.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(GCM_TAG_BYTES * 8, bytes, 1, ivLen))
             String(c.doFinal(bytes, 1 + ivLen, bytes.size - 1 - ivLen), Charsets.UTF_8)
+        } catch (_: AEADBadTagException) {
+            // The key worked but the file doesn't match it: damaged, or made with a key that is gone.
+            broken()
+        } catch (_: KeyPermanentlyInvalidatedException) {
+            // The key is gone for good, so nothing could be written with it either: make a new one.
+            try {
+                KeyStore.getInstance(KEYSTORE).apply { load(null) }.deleteEntry(alias)
+            } catch (_: Exception) {
+            }
+            broken()
         } catch (_: Exception) {
             null
         }
+    }
+
+    /**
+     * A file that can never be read. Returning null would mean "try again later" forever, and
+     * nothing new would ever be saved over it, so it goes and the caller starts empty.
+     */
+    private fun broken(): String {
+        file.delete()
+        return ""
     }
 
     fun write(text: String) {
@@ -90,5 +113,6 @@ class ClipStore(ctx: Context, name: String, private val alias: String = CLIP_ALI
         private const val KEYSTORE = "AndroidKeyStore"
         const val CLIP_ALIAS = "corkkeys_clips"
         private const val TRANSFORM = "AES/GCM/NoPadding"
+        private const val GCM_TAG_BYTES = 16
     }
 }
