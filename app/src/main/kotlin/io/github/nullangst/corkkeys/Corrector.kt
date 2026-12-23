@@ -257,7 +257,7 @@ class Corrector(
             var found = 0
             var steps = 0
             while (q.isNotEmpty() && found < COMPLETIONS && steps++ < 4000) {
-                val e = q.poll()
+                val e = q.poll() ?: break
                 val id = (e and 0x7FFFFFFF).toInt()
                 val len = ((e shr 31) and 0xFF).toInt()
                 if ((e shr 39) and 1L == 1L) {

@@ -536,7 +536,6 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
         Dictionaries.load(this, need) {
             main.post {
                 correctorKey = ""
-                decoderKey = ""
                 if (composer.word.isNotEmpty()) wordChanged()
                 prepareDecoder()
             }
@@ -839,7 +838,8 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
             dropDecoder()
             return
         }
-        val key = langs.joinToString(",") + "|" + dicts.size + "|" + plan.lettersId()
+        // The lists themselves, not only their languages: one that was let go and loaded again is a new one.
+        val key = dicts.joinToString(",") { it.language + "@" + System.identityHashCode(it) } + "|" + plan.lettersId()
         if (key == decoderKey) return
         decoder = null
         decoderKey = key
