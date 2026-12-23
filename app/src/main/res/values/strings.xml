@@ -114,7 +114,7 @@
     <string name="privacy_incognito_sub">Learning stays off everywhere until you switch this back. Also in the long-press space menu. Apps can ask for it too, like Signal\'s incognito keyboard setting or a private browser tab, and get the same. The space bar shows it while it\'s on, and learned words aren\'t suggested.</string>
     <string name="privacy_facts">What CorkKeys can\'t do</string>
     <string name="privacy_fact_network">It has no internet permission, so Android blocks every network connection it could try to make.</string>
-    <string name="privacy_fact_stored">Nothing you type is written anywhere. The word you are typing lives in memory until it goes into the app, then it\'s gone.</string>
+    <string name="privacy_fact_stored">With learned words and common words off, nothing you type is written anywhere. The word you are typing lives in memory until it goes into the app, then it\'s gone.</string>
     <string name="privacy_fact_passwords">Password fields get no suggestions, no autocorrect, no swipe, no key bubbles and no learning.</string>
     <string name="privacy_fact_clipboard">With clipboard history off, which is the default, the clipboard is touched only when you press Paste, and normally the app pastes without the keyboard seeing the text.</string>
     <string name="privacy_fact_backup">Nothing goes into Android\'s cloud backup or device-to-device transfer.</string>

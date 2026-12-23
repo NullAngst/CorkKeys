@@ -133,7 +133,7 @@ class Corrector(
      */
     fun autocorrection(typed: String, candidates: List<Candidate>, capitalI: Boolean = true): String? {
         if (typed.any { it.isDigit() } || inList(typed)) return null
-        val split = spaceSplit(typed)
+        val split = spaceSplit(typed)?.takeIf { !isRemoved(it.first) }
         val best = candidates.firstOrNull { it.correction }
         if (split != null && (best == null || split.second > best.score)) return split.first
         if (best == null || best.word == typed) return null

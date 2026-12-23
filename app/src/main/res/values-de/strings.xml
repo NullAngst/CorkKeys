@@ -101,7 +101,7 @@
     <string name="privacy_incognito_sub">Lernen bleibt überall aus, bis du das wieder ausschaltest. Auch im Menü der lang gedrückten Leertaste. Apps können es auch anfordern, etwa die Inkognito-Tastatur-Einstellung von Signal oder ein privater Browser-Tab, und bekommen dasselbe. Die Leertaste zeigt es an, solange es an ist, und gelernte Wörter werden nicht vorgeschlagen.</string>
     <string name="privacy_facts">Was CorkKeys nicht kann</string>
     <string name="privacy_fact_network">Es hat keine Internetberechtigung, also blockiert Android jede Netzwerkverbindung, die es versuchen könnte.</string>
-    <string name="privacy_fact_stored">Nichts Getipptes wird irgendwo gespeichert. Das Wort, das du gerade tippst, liegt im Arbeitsspeicher, bis es in der App ist, dann ist es weg.</string>
+    <string name="privacy_fact_stored">Solange das Lernen neuer und häufiger Wörter aus ist, wird nichts Getipptes gespeichert. Das Wort, das du gerade tippst, liegt im Arbeitsspeicher, bis es in der App ist, dann ist es weg.</string>
     <string name="privacy_fact_passwords">Passwortfelder bekommen keine Vorschläge, keine Autokorrektur, kein Wischen, keine Tastenblasen und kein Lernen.</string>
     <string name="privacy_fact_clipboard">Mit ausgeschaltetem Zwischenablage-Verlauf, so ist es voreingestellt, wird die Zwischenablage nur berührt, wenn du Einfügen drückst, und normalerweise fügt die App ein, ohne dass die Tastatur den Text sieht.</string>
     <string name="privacy_fact_backup">Nichts landet in der Cloud-Sicherung von Android oder in der Übertragung auf ein anderes Gerät.</string>

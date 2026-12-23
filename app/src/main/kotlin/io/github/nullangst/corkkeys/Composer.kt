@@ -6,6 +6,7 @@
 package io.github.nullangst.corkkeys
 
 import android.os.SystemClock
+import android.view.KeyCharacterMap
 import android.view.KeyEvent
 import android.view.inputmethod.InputConnection
 
@@ -18,8 +19,32 @@ import android.view.inputmethod.InputConnection
  * before the cursor, where the cursor is) it reads from the app at the moment it needs it, and
  * the cursor position is taken from the app's own updates every time it moves.
  */
-class Composer(private val svc: KeyboardService) {
-    private val ic: InputConnection? get() = svc.currentInputConnection
+class Composer(private val host: Host, private val clock: () -> Long = { SystemClock.uptimeMillis() }) {
+    /** What the composer needs from the keyboard around it. A small fake in the tests. */
+    interface Host {
+        /** The app's text, or null when no field is open. */
+        fun connection(): InputConnection?
+        val field: FieldInfo
+
+        /** The double-space period setting. */
+        val doubleSpace: Boolean
+
+        /** Suggestions are on and allowed here, so the word being typed is tracked. */
+        fun composing(): Boolean
+        fun autocorrectOn(): Boolean
+        fun autocorrection(typed: String): String?
+
+        /** The word being typed changed: its suggestions need working out again. */
+        fun wordChanged()
+
+        /** A word went in exactly as tapped out. */
+        fun learn(word: String)
+
+        /** A word was meant: typed in full, swiped and kept, or picked. */
+        fun used(word: String)
+    }
+
+    private val ic: InputConnection? get() = host.connection()
 
     /** Where the app says the cursor is. -1 when it hasn't said. */
     var selStart = -1
@@ -32,7 +57,9 @@ class Composer(private val svc: KeyboardService) {
     /** The keyboard put a space after a word on its own: a picked suggestion or a swiped word. */
     var autoSpaced = false
 
+    /** A backspace slide: the text before it, and the selection it started from. */
     private var slideBefore: CharSequence? = null
+    private var slideStart = -1
     private var slideEnd = -1
     private var slideWords = 0
 
@@ -53,32 +80,56 @@ class Composer(private val svc: KeyboardService) {
     /** A word whose autocorrect was undone; it isn't corrected again. */
     private var rejected: String? = null
 
+    /** The word as it already stood in the app when the cursor landed on it. Not typed here, so not corrected. */
+    private var found: String? = null
+
     private var lastEditAt = 0L
 
     /** [word] is a swiped word, still swappable for one of its alternatives. */
     var swiped = false
         private set
 
-    fun start(initialSelStart: Int, initialSelEnd: Int) {
+    /**
+     * A field opens. [restarting]: the same field again, which some apps do on every letter. A
+     * word being typed there is still being typed, not one that was found.
+     */
+    fun start(initialSelStart: Int, initialSelEnd: Int, restarting: Boolean = false) {
+        val same = if (restarting) word.toString() else ""
+        val wasTapped = tapped
+        val wasCapsLock = capsLock
+        val wasRejected = rejected
+        val wasFound = found
         selStart = initialSelStart
         selEnd = initialSelEnd
         lastSpace = -1
         autoSpaced = false
         slideBefore = null
-        word.setLength(0)
-        tapped = true
+        clearWord()
         lastCorrection = null
         rejected = null
         swiped = false
         resync()
+        if (same.isNotEmpty() && word.toString() == same) {
+            tapped = wasTapped
+            capsLock = wasCapsLock
+            rejected = wasRejected
+            found = wasFound
+        }
+    }
+
+    private fun clearWord() {
+        word.setLength(0)
+        tapped = true
+        found = null
     }
 
     /** The field is closing: whatever is being typed stays as it is. */
     fun finish() {
         swiped = false
+        slideBefore = null
         if (word.isNotEmpty()) {
             ic?.finishComposingText()
-            word.setLength(0)
+            clearWord()
         }
     }
 
@@ -92,25 +143,26 @@ class Composer(private val svc: KeyboardService) {
         selStart = newStart
         selEnd = newEnd
         if (!moved || slideBefore != null) return
-        if (SystemClock.uptimeMillis() - lastEditAt < OWN_EDIT_MS) return
+        // Still at the end of the word being typed: a slow app catching up with our own typing.
+        if (word.isNotEmpty() && newStart == newEnd && candStart >= 0 && candEnd == newEnd && candEnd - candStart == word.length) return
+        val left = word.isNotEmpty() && leftWord(newStart, newEnd, candStart, candEnd)
+        if (!left && clock() - lastEditAt < OWN_EDIT_MS) return
         autoSpaced = false
         lastSpace = -1
         lastCorrection = null
         rejected = null
         swiped = false
         if (word.isNotEmpty()) {
-            val atEnd = newStart == newEnd && candStart >= 0 && candEnd == newEnd && candEnd - candStart == word.length
-            if (atEnd) return
             ic?.finishComposingText()
-            word.setLength(0)
+            clearWord()
         }
         resync()
-        svc.wordChanged()
+        host.wordChanged()
     }
 
     private fun edit(block: (InputConnection) -> Unit) {
         val c = ic ?: return
-        lastEditAt = SystemClock.uptimeMillis()
+        lastEditAt = clock()
         block(c)
     }
 
@@ -135,7 +187,7 @@ class Composer(private val svc: KeyboardService) {
      * becomes the word being typed again, so its suggestions show. Read fresh from the app.
      */
     private fun resync() {
-        if (!svc.composing() || word.isNotEmpty()) return
+        if (!host.composing() || word.isNotEmpty()) return
         val c = ic ?: return
         if (selStart < 0 || selStart != selEnd) return
         val after = c.getTextAfterCursor(1, 0)
@@ -150,6 +202,25 @@ class Composer(private val svc: KeyboardService) {
         word.append(w)
         tapped = false
         capsLock = false
+        found = w
+    }
+
+    /**
+     * Whether autocorrect may touch [typed]. Not after you undid a correction to it, and not when
+     * it was already in the text and the cursor only landed on it: that one you didn't type.
+     */
+    fun mayCorrect(typed: String): Boolean = typed != rejected && typed != found
+
+    /**
+     * Ends the word being typed as it stands, before something other than typing changes the text
+     * or moves the cursor: an arrow, a paste, a cut. Otherwise the next letter would replace the
+     * old word instead of going in where the cursor is now.
+     */
+    fun settle() {
+        finishWord(false)
+        autoSpaced = false
+        lastSpace = -1
+        lastCorrection = null
     }
 
     /**
@@ -160,19 +231,18 @@ class Composer(private val svc: KeyboardService) {
         if (word.isEmpty()) return null
         val typed = word.toString()
         var out = typed
-        if (autocorrect && typed != rejected && svc.autocorrectOn()) {
-            svc.autocorrection(typed)?.let { out = Chars.applyCase(typed, it, capsLock) }
+        if (autocorrect && mayCorrect(typed) && host.autocorrectOn()) {
+            host.autocorrection(typed)?.let { out = Chars.applyCase(typed, it, capsLock) }
         }
         edit { c ->
             if (out != typed) c.commitText(out, 1) else c.finishComposingText()
         }
-        if (out == typed && tapped) svc.learn(typed)
+        if (out == typed && tapped) host.learn(typed)
         // Typed in full or swiped and kept: a word you meant. An autocorrected one doesn't count.
-        if (out == typed && (tapped || swiped)) svc.used(typed)
-        word.setLength(0)
-        tapped = true
+        if (out == typed && (tapped || swiped)) host.used(typed)
+        clearWord()
         swiped = false
-        svc.wordChanged()
+        host.wordChanged()
         return if (out != typed) out else null
     }
 
@@ -215,8 +285,7 @@ class Composer(private val svc: KeyboardService) {
         lastCorrection = null
         rejected = null
         lastSpace = -1
-        word.setLength(0)
-        tapped = true
+        clearWord()
         edit { c ->
             c.beginBatchEdit()
             c.commitText(out, 1)
@@ -225,9 +294,9 @@ class Composer(private val svc: KeyboardService) {
             if (autoSpaced) c.commitText(" ", 1)
             c.endBatchEdit()
         }
-        if (learn) svc.learn(typed)
-        svc.used(out)
-        svc.wordChanged()
+        if (learn) host.learn(typed)
+        host.used(out)
+        host.wordChanged()
     }
 
     /** A key's text, or a pick from a long-press popup. */
@@ -240,16 +309,16 @@ class Composer(private val svc: KeyboardService) {
         // After a swipe, letters carry on the swiped word while suggestions are on; anything else ends it.
         if (swiped) {
             swiped = false
-            if (!svc.composing() || !isWordChar(one)) finishWord(false)
+            if (!host.composing() || !isWordChar(one)) finishWord(false)
         }
-        if (svc.composing() && (isWordStart(one) || word.isNotEmpty() && isWordChar(one))) {
+        if (host.composing() && (isWordStart(one) || word.isNotEmpty() && isWordChar(one))) {
             if (word.isEmpty()) capsLock = shiftLocked
             lastCorrection = null
             autoSpaced = false
             lastSpace = -1
             word.append(s)
             edit { it.setComposingText(word, 1) }
-            svc.wordChanged()
+            host.wordChanged()
             return
         }
         // Punctuation ends the word, and may autocorrect it first.
@@ -282,7 +351,7 @@ class Composer(private val svc: KeyboardService) {
         edit { c ->
             val before = c.getTextBeforeCursor(2, 0)
             val since = if (lastSpace < 0) -1 else now - lastSpace
-            if (Punctuation.doubleSpace(before, since, svc.field, svc.prefs.doubleSpace)) {
+            if (Punctuation.doubleSpace(before, since, host.field, host.doubleSpace)) {
                 c.beginBatchEdit()
                 c.deleteSurroundingText(1, 0)
                 c.commitText(". ", 1)
@@ -301,7 +370,7 @@ class Composer(private val svc: KeyboardService) {
         autoSpaced = false
         lastSpace = -1
         lastCorrection = null
-        val f = svc.field
+        val f = host.field
         if (f.enter != Enter.NEWLINE) {
             edit { it.performEditorAction(f.action) }
             return
@@ -316,15 +385,16 @@ class Composer(private val svc: KeyboardService) {
         // Straight after a swipe, backspace removes the whole swiped word.
         if (swiped && word.isNotEmpty()) {
             swiped = false
-            word.setLength(0)
+            clearWord()
             edit {
                 it.setComposingText("", 1)
                 it.finishComposingText()
             }
-            svc.wordChanged()
+            host.wordChanged()
             return
         }
         // Straight after an autocorrect: put the typed word back, and leave it alone from now on.
+        // It's the word being typed again, so letters added to it carry it on.
         lastCorrection?.let { lc ->
             lastCorrection = null
             val n = lc.replacement.length + lc.separator.length
@@ -332,10 +402,14 @@ class Composer(private val svc: KeyboardService) {
                 edit {
                     it.beginBatchEdit()
                     it.deleteSurroundingText(n, 0)
-                    it.commitText(lc.typed, 1)
+                    it.setComposingText(lc.typed, 1)
                     it.endBatchEdit()
                 }
+                clearWord()
+                word.append(lc.typed)
+                tapped = false
                 rejected = lc.typed
+                host.wordChanged()
                 return
             }
         }
@@ -343,11 +417,14 @@ class Composer(private val svc: KeyboardService) {
             val cut = if (word.length >= 2 && Character.isSurrogatePair(word[word.length - 2], word[word.length - 1])) 2 else 1
             word.setLength(word.length - cut)
             edit { it.setComposingText(word, 1) }
-            if (word.isEmpty()) edit { it.finishComposingText() }
-            svc.wordChanged()
+            if (word.isEmpty()) {
+                edit { it.finishComposingText() }
+                clearWord()
+            }
+            host.wordChanged()
             return
         }
-        if (svc.field.raw) {
+        if (host.field.raw) {
             key(KeyEvent.KEYCODE_DEL)
             return
         }
@@ -370,62 +447,86 @@ class Composer(private val svc: KeyboardService) {
             selStart -= n
             selEnd -= n
             resync()
-            if (word.isNotEmpty()) svc.wordChanged()
+            if (word.isNotEmpty()) host.wordChanged()
         }
     }
 
     /** Moves the cursor [steps] characters, negative for left. Arrow key events work in every app, terminals too. */
     fun cursor(steps: Int) {
-        finishWord(false)
-        lastCorrection = null
+        settle()
         val code = if (steps < 0) KeyEvent.KEYCODE_DPAD_LEFT else KeyEvent.KEYCODE_DPAD_RIGHT
         repeat(kotlin.math.abs(steps)) { key(code) }
     }
 
-    /** One key press and release. [shift] holds shift, so arrows extend the selection. */
-    fun key(code: Int, shift: Boolean = false) {
-        val c = ic ?: return
-        val now = SystemClock.uptimeMillis()
-        val meta = if (shift) KeyEvent.META_SHIFT_ON or KeyEvent.META_SHIFT_LEFT_ON else 0
-        lastEditAt = now
-        c.sendKeyEvent(KeyEvent(now, now, KeyEvent.ACTION_DOWN, code, 0, meta))
-        c.sendKeyEvent(KeyEvent(now, now, KeyEvent.ACTION_UP, code, 0, meta))
+    /** An arrow, start or end of line from the editing panel. [select] extends the selection. */
+    fun move(code: Int, select: Boolean) {
+        settle()
+        key(code, select)
     }
 
-    /** Backspace by word: selects the last [words] words so you see what will go. */
+    /**
+     * One key press and release. [shift] holds shift, so arrows extend the selection. The flags are
+     * the ones Android's own sendDownUpKeyEvents sets: without them an app takes this for a
+     * hardware keyboard, leaves touch mode and may treat enter as "send".
+     */
+    private fun key(code: Int, shift: Boolean = false) {
+        val c = ic ?: return
+        val now = clock()
+        val meta = if (shift) KeyEvent.META_SHIFT_ON or KeyEvent.META_SHIFT_LEFT_ON else 0
+        val flags = KeyEvent.FLAG_SOFT_KEYBOARD or KeyEvent.FLAG_KEEP_TOUCH_MODE
+        lastEditAt = now
+        for (action in intArrayOf(KeyEvent.ACTION_DOWN, KeyEvent.ACTION_UP)) {
+            c.sendKeyEvent(KeyEvent(now, now, action, code, 0, meta, KeyCharacterMap.VIRTUAL_KEYBOARD, 0, flags))
+        }
+    }
+
+    /**
+     * Backspace by word: selects the last [words] words so you see what will go. With text already
+     * selected, the words before it join the selection.
+     */
     fun selectWords(words: Int) {
         val c = ic ?: return
         if (slideBefore == null) {
-            finishWord(false)
-            lastCorrection = null
+            settle()
             slideBefore = c.getTextBeforeCursor(SLIDE_CHARS, 0) ?: ""
-            slideEnd = if (selStart == selEnd) selEnd else -1
+            slideStart = minOf(selStart, selEnd)
+            slideEnd = maxOf(selStart, selEnd)
         }
         slideWords = words
-        if (slideEnd < 0) return
+        if (slideStart < 0) return
         val n = BackspaceSlide.charsFor(slideBefore ?: "", words)
-        edit { it.setSelection(slideEnd - n, slideEnd) }
+        edit { it.setSelection((slideStart - n).coerceAtLeast(0), slideEnd) }
     }
 
-    /** The finger lifted: delete what the slide selected, or put the cursor back if nothing is. */
+    /** The finger lifted: delete what the slide selected, or put the selection back if it took no words. */
     fun deleteSelectedWords() {
         val before = slideBefore ?: return
         val n = BackspaceSlide.charsFor(before, slideWords)
-        val end = slideEnd
         slideBefore = null
         slideWords = 0
-        autoSpaced = false
-        lastSpace = -1
         edit { c ->
             when {
-                n > 0 && end >= 0 -> {
-                    c.setSelection(end - n, end)
+                slideStart < 0 && n > 0 -> c.deleteSurroundingText(n, 0)
+                slideStart < 0 -> {}
+                n > 0 -> {
+                    c.setSelection((slideStart - n).coerceAtLeast(0), slideEnd)
                     c.commitText("", 1)
                 }
-                n > 0 -> c.deleteSurroundingText(n, 0)
-                end >= 0 -> c.setSelection(end, end)
+                else -> c.setSelection(slideStart, slideEnd)
             }
         }
+    }
+
+    /**
+     * Android took the touch away mid-slide (a back gesture, the notification shade): nothing is
+     * deleted and the selection goes back to what it was. Forgetting the slide matters most: the
+     * next one would otherwise delete at this one's position.
+     */
+    fun cancelSlide() {
+        if (slideBefore == null) return
+        slideBefore = null
+        slideWords = 0
+        if (slideStart >= 0) edit { it.setSelection(slideStart, slideEnd) }
     }
 
     companion object {
@@ -434,6 +535,15 @@ class Composer(private val svc: KeyboardService) {
 
         /** Cursor updates this soon after an edit of ours are taken as caused by it. */
         const val OWN_EDIT_MS = 500L
+
+        /**
+         * Whether the cursor sits somewhere our own typing never puts it. Every edit to the word
+         * being typed leaves the cursor at the end of the composing text, so anywhere else is you
+         * tapping, however soon after a letter. One character either way is let through, for apps
+         * that report the cursor and the composing text one after the other.
+         */
+        fun leftWord(start: Int, end: Int, candStart: Int, candEnd: Int): Boolean =
+            candStart >= 0 && candEnd >= candStart && (start != end || end < candEnd - 1 || end > candEnd + 1)
 
         /** The longest word picked back up from before the cursor. */
         const val RESYNC_CHARS = 48

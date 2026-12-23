@@ -22,6 +22,7 @@ import android.view.ViewGroup
 import android.view.WindowInsets
 import android.view.WindowInsetsController
 import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputConnection
 import android.view.inputmethod.InputMethodSubtype
 import android.widget.FrameLayout
 import android.widget.LinearLayout
@@ -37,11 +38,11 @@ import android.widget.LinearLayout
  */
 class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, ToolsRow.Host,
     EditingPanel.Host, LanguageMenu.Host, KeyAccessibility.Host, FloatingKeyboard.Host,
-    ClipboardPanel.Host, EmojiPanel.Host, EmojiSearchBar.Host {
+    ClipboardPanel.Host, EmojiPanel.Host, EmojiSearchBar.Host, Composer.Host {
 
     lateinit var prefs: Prefs
         private set
-    var field: FieldInfo = FieldInfo.PLAIN
+    override var field: FieldInfo = FieldInfo.PLAIN
         private set
     val shift = Shift()
     private val composer = Composer(this)
@@ -81,8 +82,9 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
     private var lastCandidates: List<Candidate> = emptyList()
     private var lastAuto: String? = null
 
-    /** The emoji offered in the strip for the word being typed, and its slot. */
+    /** The emoji offered in the strip for the word being typed, the same without its skin tone, and its slot. */
     private var emojiOffer: String? = null
+    private var emojiOfferBase: String? = null
     private var emojiOfferSlot = -1
 
     /** Emoji search: the letter keys type into [query] instead of the app. */
@@ -93,7 +95,9 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
     private var decoder: SwipeDecoder? = null
     private var decoderKey = ""
     private var trail: SwipeTrail? = null
-    private var swipeGen = 0
+
+    /** Goes up when a field closes, so a swipe still being worked out isn't typed into the next one. */
+    private var fieldGen = 0
 
     override fun onCreate() {
         super.onCreate()
@@ -106,7 +110,7 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
     }
 
     override fun onDestroy() {
-        history.changed = null
+        history.detach()
         super.onDestroy()
     }
 
@@ -273,6 +277,8 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
         }
         applyMode()
         syncPanelHeight()
+        // The keys may have moved (rotation, a camera cutout): swipes are matched against where they are now.
+        prepareDecoder()
     }
 
     private fun mode(): Mode = prefs.mode
@@ -376,7 +382,7 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
         history.sync()
         strip?.setHistoryShown(historyAllowed())
         loadWords()
-        composer.start(info?.initialSelStart ?: -1, info?.initialSelEnd ?: -1)
+        composer.start(info?.initialSelStart ?: -1, info?.initialSelEnd ?: -1, restarting)
         Languages.announce(this, prefs.language)
         showLayout()
         refreshStrip()
@@ -385,7 +391,11 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
 
     override fun onFinishInputView(finishingInput: Boolean) {
         super.onFinishInputView(finishingInput)
+        fieldGen++
         keys?.touch?.cancelAll()
+        // A backspace or arrow still held would go on in the next field.
+        panel?.stopRepeating()
+        emojis?.stopRepeating()
         composer.finish()
         closeMenu()
         closeSearch(false)
@@ -411,8 +421,16 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
         val lang = Languages.of(newSubtype) ?: return
         if (lang in prefs.languages && lang != prefs.current) {
             prefs.current = lang
-            showLayout()
+            languageChanged()
         }
+    }
+
+    /** The language in use changed while the keyboard is up: its keys, its words, its swipes. */
+    private fun languageChanged() {
+        loadWords()
+        showLayout()
+        updateShift()
+        wordChanged()
     }
 
     private fun applyPalette() {
@@ -491,10 +509,14 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
 
     // ---- Words: suggestions, autocorrect, learning ----
 
-    /** Suggestions are on, and this field allows them. */
-    fun composing(): Boolean = prefs.suggestions && field.allowsSuggestions(prefs.inNoSuggestFields)
+    override fun connection(): InputConnection? = currentInputConnection
 
-    fun autocorrectOn(): Boolean = composing() && prefs.autocorrect && field.allowsAutocorrect
+    override val doubleSpace: Boolean get() = prefs.doubleSpace
+
+    /** Suggestions are on, and this field allows them. */
+    override fun composing(): Boolean = prefs.suggestions && field.allowsSuggestions(prefs.inNoSuggestFields)
+
+    override fun autocorrectOn(): Boolean = composing() && prefs.autocorrect && field.allowsAutocorrect
 
     /** Languages whose lists the keyboard needs right now. None at all for a plain keyboard. */
     private fun wordLanguages(): List<String> =
@@ -502,8 +524,15 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
 
     private fun loadWords() {
         val need = wordLanguages()
-        Dictionaries.keepOnly(need + SpellCheck.inUse)
-        if (need.isEmpty()) return
+        Dictionaries.keepOnly(need + SpellCheck.sessions.languages)
+        if (need.isEmpty()) {
+            // The corrector and the decoder hold on to the lists too: without this, switching
+            // suggestions and swipe off would free nothing.
+            corrector = null
+            correctorKey = ""
+            dropDecoder()
+            return
+        }
         Dictionaries.load(this, need) {
             main.post {
                 correctorKey = ""
@@ -536,12 +565,13 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
     }
 
     /** The word being typed changed: work out its suggestions off the main thread. */
-    fun wordChanged() {
+    override fun wordChanged() {
         val s = strip ?: return
         val typed = composer.word.toString()
         val gen = ++suggestGen
         if (composer.swiped) return
         emojiOffer = null
+        emojiOfferBase = null
         emojiOfferSlot = -1
         if (typed.isEmpty() || !composing()) {
             lastWord = ""
@@ -550,15 +580,16 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
         }
         val c = corrector()
         val swear = prefs.swearWords
-        val auto = autocorrectOn()
+        val auto = autocorrectOn() && composer.mayCorrect(typed)
         val locked = shift.locked
         val shortcut = Shortcuts.get(this).find(typed)
         val capitalI = prefs.capitalI
         val emojiLangs = if (prefs.emojiSuggest) wordLanguages().ifEmpty { listOf(prefs.language) } else emptyList()
+        val removed = if (emojiLangs.isEmpty()) emptySet<String>() else RemovedWords.get(this).all().toSet()
         Dictionaries.onWorker {
             val cands = c?.suggest(typed, swear).orEmpty()
             val fix = if (auto && shortcut == null) c?.autocorrection(typed, cands, capitalI) else null
-            val emoji = emojiFor(typed, emojiLangs)
+            val emoji = emojiFor(typed, emojiLangs, removed)
             main.post {
                 if (gen != suggestGen) return@post
                 lastWord = typed
@@ -569,11 +600,11 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
         }
     }
 
-    /** The emoji whose name is [typed] in one of the languages in use. Runs on the word thread. */
-    private fun emojiFor(typed: String, langs: List<String>): String? {
+    /** The emoji whose name is [typed] in one of the languages in use, unless you [removed] it. Runs on the word thread. */
+    private fun emojiFor(typed: String, langs: List<String>, removed: Set<String>): String? {
         if (langs.isEmpty() || typed.length < EmojiWords.MIN_SUGGEST) return null
         val ok = EmojiSuggestable.get(this)
-        for (l in langs) EmojiWords.get(this, l)?.suggest(typed) { it in ok }?.let { return it }
+        for (l in langs) EmojiWords.get(this, l)?.suggest(typed) { it in ok && it !in removed }?.let { return it }
         return null
     }
 
@@ -605,6 +636,7 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
             if (slot != highlight && !(shortcut != null && slot == 1)) {
                 if (slot < words.size) words[slot] = shown else words += shown
                 emojiOffer = shown
+                emojiOfferBase = emoji
                 emojiOfferSlot = slot
             }
         }
@@ -612,7 +644,7 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
     }
 
     /** What autocorrect would put in place of [typed], from the last suggestions when they match. */
-    fun autocorrection(typed: String): String? {
+    override fun autocorrection(typed: String): String? {
         // A shortcut is a word you made up on purpose: autocorrect leaves it alone.
         if (Shortcuts.get(this).find(typed) != null) return null
         if (typed == lastWord) return lastAuto
@@ -621,7 +653,7 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
     }
 
     /** A word went in exactly as tapped out. Learned only with the switch on, outside incognito and private fields. */
-    fun learn(word: String) {
+    override fun learn(word: String) {
         val allowed = prefs.learn && !incognito() && field.allowsLearning
         if (!allowed) return
         val c = corrector() ?: return
@@ -636,7 +668,7 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
     }
 
     /** A word you meant to put in (see [Composer]): counted for common words, when that's on. */
-    fun used(word: String) {
+    override fun used(word: String) {
         if (!prefs.commonWords || incognito() || !field.allowsLearning || locked()) return
         // Only real words, from the lists or learned: a name or code typed once isn't kept.
         val c = corrector() ?: return
@@ -783,6 +815,8 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
         updateShift()
     }
 
+    override fun cancelSelectedWords() = composer.cancelSlide()
+
     // ---- Swipe ----
 
     private fun swipeOn(): Boolean = prefs.swipe && field.allowsSwipe && page == Page.BASE &&
@@ -790,22 +824,35 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
 
     /**
      * The decoder for the keys on screen right now. Its index of words by first and last key is
-     * built on the word thread, so the first swipe after a layout change never waits for it.
+     * built on the word thread, so the first swipe after a layout change never waits for it. It
+     * is kept while the letters stay where they are, so a trip to ?123 or a new field doesn't
+     * build it again, and dropped as soon as they move: matching a swipe against another
+     * language's keys only gives wrong words.
      */
     private fun prepareDecoder() {
+        if (!prefs.swipe) dropDecoder()
         if (!swipeOn()) return
         val plan = keys?.plan ?: return
         val langs = wordLanguages()
         val dicts = langs.mapNotNull { Dictionaries.get(it) }
-        if (dicts.isEmpty() || dicts[0].language != prefs.language) return
-        val key = langs.joinToString(",") + "|" + dicts.size + "|" + System.identityHashCode(plan)
+        if (dicts.isEmpty() || dicts[0].language != prefs.language) {
+            dropDecoder()
+            return
+        }
+        val key = langs.joinToString(",") + "|" + dicts.size + "|" + plan.lettersId()
         if (key == decoderKey) return
+        decoder = null
         decoderKey = key
         val keyMap = KeyMap.of(baseLayout(), plan)
         Dictionaries.onWorker {
             val d = SwipeDecoder(dicts, keyMap)
             main.post { if (decoderKey == key) decoder = d }
         }
+    }
+
+    private fun dropDecoder() {
+        decoder = null
+        decoderKey = ""
     }
 
     override fun swipeAllowed(): Boolean = !searching && swipeOn() && decoder != null
@@ -820,14 +867,15 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
         val unit = keys?.plan?.unit ?: return
         val kx = FloatArray(xs.size) { xs[it] / unit }
         val ky = FloatArray(ys.size) { ys[it] / unit }
-        val gen = ++swipeGen
+        val gen = fieldGen
         val swear = prefs.swearWords
         val removed = RemovedWords.get(this).all().toSet()
-        val upper = shift.state
         Dictionaries.onWorker {
             val found = d.decode(kx, ky, 8).filter { it.word.lowercase() !in removed }
             main.post {
-                if (gen != swipeGen || found.isEmpty()) return@post
+                // Every swipe gets typed, in order, even when the next one started before this one was worked out.
+                if (gen != fieldGen || found.isEmpty()) return@post
+                val upper = shift.state
                 fun cased(w: String) = when (upper) {
                     Shift.State.LOCK -> w.map { Key.shiftText(it.toString()) }.joinToString("")
                     Shift.State.ONE, Shift.State.AUTO -> Chars.capitalize(w)
@@ -898,7 +946,10 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
         s.setToolsOpen(!s.toolsOpen)
     }
 
-    override fun pastePressed() = Paste.paste(this, currentInputConnection)
+    override fun pastePressed() {
+        composer.settle()
+        Paste.paste(this, currentInputConnection)
+    }
 
     override fun picked(slot: Int, word: String) {
         val offer = emojiOffer
@@ -921,10 +972,13 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
     /** Long-press on a suggestion: never suggest it again. */
     override fun removeAsked(word: String) {
         keys?.let { Haptics.longPress(it, prefs.vibrate) }
-        RemovedWords.get(this).add(word)
-        if (prefs.commonWords) CommonWords.get(this).forget(word)
+        // An emoji is removed whatever skin tone it was shown in.
+        val gone = if (word == emojiOffer) emojiOfferBase ?: word else word
+        RemovedWords.get(this).add(gone)
+        if (prefs.commonWords) CommonWords.get(this).forget(gone)
         correctorKey = ""
-        wordChanged()
+        // A swiped word's alternatives aren't worked out again, so this one is taken off the strip here.
+        if (composer.swiped) strip?.let { it.show(it.words - word, 0) } else wordChanged()
     }
 
     override fun tool(t: ToolsRow.Tool, v: View) {
@@ -970,22 +1024,27 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
 
     override fun edit(a: EditingPanel.Action, select: Boolean, v: View) {
         Haptics.key(v, prefs.vibrate)
-        val ic = currentInputConnection
         when (a) {
-            EditingPanel.Action.LEFT -> composer.key(KeyEvent.KEYCODE_DPAD_LEFT, select)
-            EditingPanel.Action.RIGHT -> composer.key(KeyEvent.KEYCODE_DPAD_RIGHT, select)
-            EditingPanel.Action.UP -> composer.key(KeyEvent.KEYCODE_DPAD_UP, select)
-            EditingPanel.Action.DOWN -> composer.key(KeyEvent.KEYCODE_DPAD_DOWN, select)
-            EditingPanel.Action.HOME -> composer.key(KeyEvent.KEYCODE_MOVE_HOME, select)
-            EditingPanel.Action.END -> composer.key(KeyEvent.KEYCODE_MOVE_END, select)
+            EditingPanel.Action.LEFT -> composer.move(KeyEvent.KEYCODE_DPAD_LEFT, select)
+            EditingPanel.Action.RIGHT -> composer.move(KeyEvent.KEYCODE_DPAD_RIGHT, select)
+            EditingPanel.Action.UP -> composer.move(KeyEvent.KEYCODE_DPAD_UP, select)
+            EditingPanel.Action.DOWN -> composer.move(KeyEvent.KEYCODE_DPAD_DOWN, select)
+            EditingPanel.Action.HOME -> composer.move(KeyEvent.KEYCODE_MOVE_HOME, select)
+            EditingPanel.Action.END -> composer.move(KeyEvent.KEYCODE_MOVE_END, select)
             EditingPanel.Action.SELECT -> {}
-            EditingPanel.Action.SELECT_ALL -> ic?.performContextMenuAction(android.R.id.selectAll)
-            EditingPanel.Action.CUT -> ic?.performContextMenuAction(android.R.id.cut)
-            EditingPanel.Action.COPY -> ic?.performContextMenuAction(android.R.id.copy)
-            EditingPanel.Action.PASTE -> Paste.paste(this, ic)
+            EditingPanel.Action.SELECT_ALL -> appEdit(android.R.id.selectAll)
+            EditingPanel.Action.CUT -> appEdit(android.R.id.cut)
+            EditingPanel.Action.COPY -> appEdit(android.R.id.copy)
+            EditingPanel.Action.PASTE -> pastePressed()
             EditingPanel.Action.BACKSPACE -> composer.backspace()
             EditingPanel.Action.CLOSE -> closeEditing()
         }
+    }
+
+    /** One of the app's own menu actions (select all, cut, copy), with the word being typed ended first. */
+    private fun appEdit(id: Int) {
+        composer.settle()
+        currentInputConnection?.performContextMenuAction(id)
     }
 
     // ---- Clipboard history ----
@@ -1194,8 +1253,7 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
         prefs.current = lang
         closeMenu()
         Languages.announce(this, lang)
-        showLayout()
-        updateShift()
+        languageChanged()
     }
 
     override fun incognitoToggled(on: Boolean) {
@@ -1203,6 +1261,8 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
         closeMenu()
         keys?.spaceLabel = spaceLabel()
         keys?.invalidate()
+        // Learned words come and go from the strip with it.
+        wordChanged()
     }
 
     private fun openSettings() {

@@ -72,7 +72,16 @@ class KeyboardView(ctx: Context, host: TouchHost) : View(ctx) {
 
     fun dp(v: Float) = v * resources.displayMetrics.density
 
+    /**
+     * Shows [l]. When nothing moved, the keys and the fingers on them are left alone: some apps
+     * restart the field on every letter, and a key already pressed for the next one has to survive that.
+     */
     fun setLayout(l: Layout, f: Frame, rowHeightDp: Float, m: Mode, rows: Int) {
+        if (plan != null && l.id == layout?.id && f == frame && rowHeightDp == rowDp && m == mode && rows == rowsForHeight) {
+            accessibility?.invalidateAll()
+            invalidate()
+            return
+        }
         layout = l
         frame = f
         rowDp = rowHeightDp
@@ -82,6 +91,7 @@ class KeyboardView(ctx: Context, host: TouchHost) : View(ctx) {
     }
 
     fun setFrame(f: Frame) {
+        if (plan != null && f == frame) return
         frame = f
         replan()
     }

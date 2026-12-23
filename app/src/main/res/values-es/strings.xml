@@ -101,7 +101,7 @@
     <string name="privacy_incognito_sub">El aprendizaje queda desactivado en todas partes hasta que lo vuelvas a quitar. También en el menú al mantener pulsado el espacio. Las apps también pueden pedirlo, como el ajuste de teclado de incógnito de Signal o una pestaña privada del navegador, y reciben lo mismo. La barra espaciadora lo indica mientras está activo y las palabras aprendidas no se sugieren.</string>
     <string name="privacy_facts">Lo que CorkKeys no puede hacer</string>
     <string name="privacy_fact_network">No tiene permiso de internet, así que Android bloquea cualquier conexión de red que intente.</string>
-    <string name="privacy_fact_stored">Nada de lo que escribes se guarda en ningún sitio. La palabra que estás escribiendo vive en memoria hasta que entra en la app y después desaparece.</string>
+    <string name="privacy_fact_stored">Con las palabras aprendidas y las frecuentes desactivadas, nada de lo que escribes se guarda en ningún sitio. La palabra que estás escribiendo vive en memoria hasta que entra en la app y después desaparece.</string>
     <string name="privacy_fact_passwords">Los campos de contraseña no tienen sugerencias, autocorrección, deslizamiento, burbujas de tecla ni aprendizaje.</string>
     <string name="privacy_fact_clipboard">Con el historial del portapapeles desactivado, que es lo predeterminado, el portapapeles solo se toca al pulsar Pegar y, normalmente, la app pega sin que el teclado vea el texto.</string>
     <string name="privacy_fact_backup">Nada va a la copia de seguridad en la nube de Android ni a la transferencia entre dispositivos.</string>

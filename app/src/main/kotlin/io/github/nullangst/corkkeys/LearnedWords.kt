@@ -63,7 +63,7 @@ class FileWordStore(ctx: Context, private val name: String) : WordStore {
 /**
  * Learned words: a word missing from the lists is kept once it has been typed in full twice,
  * and only while the Privacy page switch is on. Only the word itself is stored. The count of
- * how often a word has been typed stays in memory and is gone when the keyboard closes.
+ * how often a word has been typed stays in memory and is gone when Android stops the keyboard.
  */
 class LearnedWords(private val store: WordStore) {
     private var words: MutableSet<String>? = null

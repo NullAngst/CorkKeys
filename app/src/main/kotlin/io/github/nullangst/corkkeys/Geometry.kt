@@ -40,7 +40,7 @@ enum class Mode { DOCKED, ONE_LEFT, ONE_RIGHT, FLOATING }
  * What the keyboard has to fit into: the window's size and the parts of it covered by the
  * navigation bar and display cutouts.
  */
-class Frame(
+data class Frame(
     val windowWidth: Int,
     val windowHeight: Int,
     val density: Float,
@@ -59,6 +59,9 @@ class Plan(val keys: List<PlacedKey>, val width: Float, val height: Float, val u
         keys.firstOrNull { it.hit.contains(x, y) }?.let { return it }
         return keys.minByOrNull { it.hit.distance(x, y) }
     }
+
+    /** The same for any two plans whose letters sit in the same places. A swipe decoder is built for one of these. */
+    fun lettersId(): String = keys.filter { it.key.isLetter }.joinToString("|", "$unit|") { "${it.key.output}${it.box.cx},${it.box.cy}" }
 }
 
 object Geometry {

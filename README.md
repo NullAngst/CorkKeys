@@ -128,7 +128,7 @@ Releases are signed by GitHub Actions with a keystore stored in repo secrets. Ma
    - `KEY_PASSWORD`: the key password. Newer JDKs don't ask for a separate one, so it's the same as the keystore password.
 4. Delete `corkkeys.jks.b64`.
 
-If a secret is wrong or missing, the release run stops at the "Rename APK" step with "Signed APK not found". Fix the secret and run it again on the same tag; it replaces the APK.
+If a secret is missing, the release run stops at the "Decode signing keystore" step and names it. If one is wrong, it stops at "Build signed release APK" with Gradle's error. Fix the secret and run it again on the same tag; it replaces the APK.
 
 BACK UP THE KEYSTORE AND ITS PASSWORDS. If it is lost, no future APK can install over the current one, and the only way forward is uninstalling the keyboard, which deletes your settings and learned words.
 

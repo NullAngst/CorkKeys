@@ -58,10 +58,15 @@ class Key(
     }
 }
 
-/** A full set of key rows, top to bottom. */
+/** A full set of key rows, top to bottom. Two layouts with the same [id] have the same keys. */
 class Layout(val id: String, val rows: List<List<Key>>) {
     /** Widest row in key units. Rows narrower than this are centred. */
     val units: Float get() = maxOf(10f, rows.maxOf { r -> r.sumOf { it.width.toDouble() }.toFloat() })
+
+    companion object {
+        /** Ends the id of a layout whose comma key opens settings instead of offering emoji. */
+        const val NO_EMOJI = "_noemoji"
+    }
 }
 
 /**
@@ -113,6 +118,6 @@ object Letters {
             Key(".", popup = periodPopup + data.periodExtra),
             Key("", "\n", Kind.ENTER, width = 1.5f),
         )
-        return Layout("letters_$lang" + if (numberRow) "_num" else "", rows)
+        return Layout("letters_$lang" + (if (numberRow) "_num" else "") + (if (emojiComma) "" else Layout.NO_EMOJI), rows)
     }
 }

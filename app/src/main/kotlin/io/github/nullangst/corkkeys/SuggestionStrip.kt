@@ -52,7 +52,10 @@ class SuggestionStrip(ctx: Context, private val host: Host) : LinearLayout(ctx) 
     private val slots = LinearLayout(ctx).apply { orientation = HORIZONTAL }
     private val slotViews = ArrayList<TextView>()
     private val dividers = ArrayList<View>()
-    private var words: List<String> = emptyList()
+
+    /** What the slots show right now. */
+    var words: List<String> = emptyList()
+        private set
     var toolsRow: View? = null
         set(v) {
             field?.let { middle.removeView(it) }
