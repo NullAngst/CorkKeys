@@ -58,7 +58,7 @@ object LayoutSymbols {
                 Key("", kind = Kind.BACKSPACE, width = 1.5f),
             bottom(10f, emojiComma),
         )
-        return Layout("symbols_$language", rows)
+        return Layout("symbols_$language" + (if (emojiComma) "" else Layout.NO_EMOJI), rows)
     }
 
     fun page2(language: String, emojiComma: Boolean = true): Layout {
@@ -73,6 +73,6 @@ object LayoutSymbols {
                 Key("", kind = Kind.BACKSPACE, width = 1.5f),
             bottom(10f, emojiComma),
         )
-        return Layout("symbols2_$language", rows)
+        return Layout("symbols2_$language" + (if (emojiComma) "" else Layout.NO_EMOJI), rows)
     }
 }

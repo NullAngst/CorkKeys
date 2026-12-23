@@ -230,11 +230,19 @@ object Dictionaries {
 
     fun get(language: String): Dictionary? = loaded[language]
 
-    /** Starts loading [languages] that aren't loaded yet; [ready] runs on the worker thread after each. */
+    /**
+     * Starts loading [languages] that aren't loaded yet; [ready] runs on the worker thread after
+     * each. A list someone else is already loading counts too: [ready] runs once it is there.
+     */
     fun load(ctx: Context, languages: Collection<String>, ready: () -> Unit) {
         val app = ctx.applicationContext ?: ctx
         for (lang in languages) {
-            if (loaded.containsKey(lang) || !loading.add(lang)) continue
+            if (loaded.containsKey(lang)) continue
+            if (!loading.add(lang)) {
+                // One worker thread, so this runs after the load that is queued or under way.
+                worker.execute(ready)
+                continue
+            }
             worker.execute {
                 try {
                     // Android's packaging can store a .gz asset under its name without .gz,

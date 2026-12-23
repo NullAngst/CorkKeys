@@ -108,7 +108,9 @@ class ClipboardPanel(ctx: Context, private val host: Host) : LinearLayout(ctx) {
     }
 
     private fun card(c: Clip) = TextView(context).apply {
-        text = c.text
+        // Only what fits: laying out a whole copied page for three lines of it stalls the keyboard.
+        val shown = c.text.take(PREVIEW_CHARS)
+        text = shown
         maxLines = 3
         ellipsize = TextUtils.TruncateAt.END
         textSize = 15f
@@ -121,7 +123,7 @@ class ClipboardPanel(ctx: Context, private val host: Host) : LinearLayout(ctx) {
             setColor(pal.key)
             if (c.pinned) setStroke((2 * d).toInt(), pal.accent)
         }
-        contentDescription = (if (c.pinned) context.getString(R.string.clip_pinned) + ": " else "") + c.text
+        contentDescription = (if (c.pinned) context.getString(R.string.clip_pinned) + ": " else "") + shown
         isClickable = true
         isFocusable = true
         setOnClickListener {
@@ -154,5 +156,10 @@ class ClipboardPanel(ctx: Context, private val host: Host) : LinearLayout(ctx) {
         }
         addView(act(if (c.pinned) R.string.clip_unpin else R.string.clip_pin) { host.clipPin(c, !c.pinned) })
         addView(act(R.string.clip_delete) { host.clipDelete(c) })
+    }
+
+    companion object {
+        /** More than three lines can hold on any phone. */
+        private const val PREVIEW_CHARS = 400
     }
 }

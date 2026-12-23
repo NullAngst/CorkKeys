@@ -159,6 +159,8 @@ class CorrectorTest {
         val c = Corrector(listOf(TestWords.get("en")), TestWords.keys("en"), removed = setOf("help"))
         assertFalse(c.suggest("hel", false, 8).any { it.word == "help" })
         assertTrue("still a real word", c.inList("help"))
+        val split = Corrector(listOf(TestWords.get("en")), TestWords.keys("en"), removed = setOf("week day"))
+        assertTrue("a two-word fix can be removed too", fix(split, "weekbday") != "week day")
     }
 
     @Test

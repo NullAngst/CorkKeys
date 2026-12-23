@@ -120,8 +120,10 @@ class CommonWords private constructor(ctx: Context) {
     private var dirty = false
 
     /** Reads the saved counts once the phone has been unlocked. Until then nothing is counted. */
+    fun load(): Boolean = loaded || readSaved()
+
     @Synchronized
-    fun load(): Boolean {
+    private fun readSaved(): Boolean {
         if (loaded) return true
         val saved = store.read() ?: return false
         counts.decode(saved)
@@ -144,13 +146,20 @@ class CommonWords private constructor(ctx: Context) {
 
     fun boost(word: String): Float = if (loaded) counts.boost(word, today()) else 0f
 
+    /**
+     * Saves what changed. The keyboard often closes because the phone just got locked, and then
+     * the key can't be used: the counts stay marked as unsaved and go in the next time.
+     */
+    @Synchronized
     fun save() {
         if (!dirty || !loaded) return
-        if (counts.size == 0) store.delete() else store.write(counts.encode())
+        // Cleared before writing, so a word counted meanwhile isn't taken for saved.
         dirty = false
+        if (counts.size == 0) store.delete() else if (!store.write(counts.encode())) dirty = true
     }
 
-    /** Everything gone: memory and the file. */
+    /** Everything gone: memory and the file. Never in the middle of a save, which would bring the file back. */
+    @Synchronized
     fun wipe() {
         counts.clear()
         store.delete()

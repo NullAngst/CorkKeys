@@ -30,6 +30,9 @@ class ClipStore(ctx: Context, name: String, private val alias: String = CLIP_ALI
     private val app = ctx.applicationContext ?: ctx
     private val file = File(app.filesDir, name)
 
+    /** Written first, then renamed over [file], so a write cut short never damages what was saved. */
+    private val tmp = File(file.path + ".tmp")
+
     /** Whether the storage can be used right now: after the first unlock since boot. */
     fun ready(): Boolean = try {
         app.getSystemService(UserManager::class.java)?.isUserUnlocked != false
@@ -53,6 +56,7 @@ class ClipStore(ctx: Context, name: String, private val alias: String = CLIP_ALI
     }
 
     /** The saved text, an empty string when nothing is saved, or null when it can't be read now. */
+    @Synchronized
     fun read(): String? {
         if (!ready()) return null
         if (!file.exists()) return ""
@@ -88,25 +92,26 @@ class ClipStore(ctx: Context, name: String, private val alias: String = CLIP_ALI
         return ""
     }
 
-    fun write(text: String) {
-        if (!ready()) return
-        try {
+    /** Saves [text]. False when it couldn't, a locked phone mostly: what was saved before is still there. */
+    @Synchronized
+    fun write(text: String): Boolean {
+        if (!ready()) return false
+        return try {
             val c = Cipher.getInstance(TRANSFORM)
             c.init(Cipher.ENCRYPT_MODE, key())
             val iv = c.iv
             val body = c.doFinal(text.toByteArray(Charsets.UTF_8))
-            val tmp = File(file.path + ".tmp")
             tmp.writeBytes(byteArrayOf(iv.size.toByte()) + iv + body)
-            if (!tmp.renameTo(file)) {
-                file.delete()
-                tmp.renameTo(file)
-            }
+            tmp.renameTo(file) || file.delete() && tmp.renameTo(file)
         } catch (_: Exception) {
+            false
         }
     }
 
+    @Synchronized
     fun delete() {
         file.delete()
+        tmp.delete()
     }
 
     companion object {
