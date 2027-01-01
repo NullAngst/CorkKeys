@@ -11,6 +11,16 @@ type_phrase() {
     adb shell "$cmds"
 }
 
+# clear_all: everything selected and deleted in two keys. The device test's own clear_field sends sixty
+# fast deletes, which is a test of its own.
+clear_all() {
+    sleep 1
+    adb shell input keycombination 113 29
+    sleep 1
+    adb shell input keyevent 67
+    sleep 1
+}
+
 # typing_round <name>: every phrase, one field each round of eight to keep the dumps few.
 typing_round() {
     name=$1
@@ -28,12 +38,11 @@ typing_round() {
     type_text "teh"
     wait_for "typing-$name-ready" "the" 90
     cp -- "$out/typing-letters.tsv" "$keys_file"
-    clear_field
+    clear_all
     # Someone who types "to" a lot, with common words on: that is what made "15th" into "15to".
     type_phrase "to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to"
     sleep 1
-    clear_field
-    clear_field
+    clear_all
     right=0
     total=0
     : > "$out/typing-$name.txt"
@@ -51,7 +60,7 @@ typing_round() {
         else
             printf 'WRONG  [%s] -> [%s], wanted [%s]\n' "$typed" "$got" "$want" >> "$out/typing-$name.txt"
         fi
-        clear_field
+        clear_all
     done 3< "$here/phrases.txt"
     log "typing, $name: $right of $total phrases right"
     printf 'typing %s: %s of %s\n' "$name" "$right" "$total" >> "$out/typing-summary.txt"

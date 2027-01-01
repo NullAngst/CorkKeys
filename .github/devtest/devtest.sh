@@ -277,7 +277,7 @@ sleep 2
 tap_key "Enter" || true
 sleep 1
 check "a new line corrects" "the" "$(field_text | head -n 1)"
-clear_field
+clear_all
 type_phrase "teh "
 sleep 1
 tap_key "Delete" || true
@@ -285,7 +285,14 @@ sleep 1
 type_phrase " and teh "
 sleep 1
 check "an undone fix stays undone" "teh and teh " "$(field_text)"
+clear_all
+# The text goes from under the keyboard, right after the last letter. None of it may come back.
+type_phrase "see bowls"
 clear_field
+type_phrase "ok"
+sleep 1
+check "a word the app cleared stays gone" "ok" "$(field_text)"
+clear_all
 
 # ---- 0.5. Learned words are encrypted ----
 
