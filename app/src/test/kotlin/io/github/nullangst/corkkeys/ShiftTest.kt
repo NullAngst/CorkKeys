@@ -43,6 +43,18 @@ class ShiftTest {
     }
 
     @Test
+    fun capitalsTypedFastDontLock() {
+        // Shift, O, shift, P, shift, N, all inside a double-tap's time.
+        val s = Shift()
+        for (i in 0 until 3) {
+            s.tap(i * 120L)
+            assertEquals(State.ONE, s.state)
+            s.typed()
+            assertEquals(State.OFF, s.state)
+        }
+    }
+
+    @Test
     fun autoCapitalAtSentenceStart() {
         val s = Shift()
         s.auto(true)
