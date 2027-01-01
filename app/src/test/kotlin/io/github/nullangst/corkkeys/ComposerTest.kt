@@ -19,6 +19,7 @@ class ComposerTest {
         var time = 10_000L
         val learned = ArrayList<String>()
         val names = ArrayList<String>()
+        val used = ArrayList<String>()
         val fixes = mapOf("teh" to "the", "Smyth" to "Smith", "ctl" to "cat")
         override val field = Field.read(0x1, 0)
         override val doubleSpace = true
@@ -33,7 +34,9 @@ class ComposerTest {
         override fun learn(word: String) {
             learned += word
         }
-        override fun used(word: String) {}
+        override fun used(word: String) {
+            used += word
+        }
 
         val composer = Composer(this) { time }
 
@@ -134,6 +137,11 @@ class ComposerTest {
             assertEquals(s, t.text)
             assertFalse("$s is not learned", "teh" in t.learned)
         }
+        val t = Typing()
+        t.type("#te")
+        t.composer.pick("teh", 0)
+        t.type("see ")
+        assertEquals("picked from the strip or not", listOf("see"), t.used)
     }
 
     @Test

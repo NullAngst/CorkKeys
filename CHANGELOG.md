@@ -2,7 +2,37 @@
 
 Format: [Better Changelogs](https://github.com/NullAngst/Better_Changelogs)
 
-## 2026.12.23 - Typing, swipe, clipboard and spell checker fixes
+## 2027.01.01 - v1.7.0 - Autocorrect and spell check overhaul, encrypted word files - Release [here](https://github.com/NullAngst/CorkKeys/releases/tag/v1.7.0)
+
+* SECURITY: Changed learned words, removed words and text shortcuts to be saved encrypted, AES-256-GCM with an Android Keystore key, like clipboard history already was. They were plain text in the app's private storage. The old files are moved over and deleted the first time the keyboard starts
+* SECURITY: Fixed personal words showing on the lock screen. Learned words, common words and text shortcuts stay out of the strip there, so a shortcut for your address can't be read by whoever holds the phone
+* SECURITY: Changed learned words and common words to skip email and web address fields, and fields where the app asks keyboards not to suggest. That is how apps mark user names, one-time codes and a wallet's recovery words. Suggestions and autocorrect still show there, as before
+* SECURITY: Fixed copied files and images being opened to look for text in them, by clipboard history and by Paste in apps that can't paste by themselves. Another app could have hung the keyboard or filled its memory that way. Only the copied text, or a copied web link, is read now, and copies over 100,000 characters stay out of the history
+* Fixed "15th" turning into "15to". Letters straight after a number are never suggested for, corrected or learned: 1st, 2nd, 5pm, 20k, 16gb, 6ft
+* Fixed autocorrect inside web addresses, email addresses, file names, paths, @names, #tags and --options. A word corrected before a dot goes back to what you typed when a letter follows, so github.com stays github.com
+* Fixed autocorrect depending on how many endings a word has. Completions could push the right fix out, so "wil", "peopl" and "tomorro" were never corrected, and common words could tip "th" into "to"
+* Fixed names being corrected into other words. A word you give a capital in the middle of a sentence is only fixed for swapped letters, a missing accent or a known misspelling
+* Fixed abbreviations being corrected or put in capitals: lol, idk, btw, ngl, TBH, NFS and the like stay as typed. So do sooo and yesss, and OPNsense and LaTeX
+* Fixed "iphone" at the start of a sentence becoming "IPhone"
+* Fixed the apostrophe of "the dogs' bowls" and a closing single quote being swallowed
+* Fixed "cant", "wont", "whats", "hes" and "shes" being left alone, since the source list has them as words. Along with about 250 more rare words and lower-case names that are nearly always a slip ("calender", "hows", "english"), they are corrected now
+* Fixed fixes with a hyphen nobody asked for: "goin" became "go-in" and "infact" became "in-fact"
+* Fixed typing two capitals fast (shift, O, shift, P) turning on caps lock
+* Fixed the spell checker underlining words with a curly apostrophe (don’t), owners (Jellyfin's), compounds (well-known), web addresses and abbreviations
+* Added about 1,800 everyday words the source lists miss: chat, phones and computers, newer names, and British spellings, so "colour" is left alone
+* Added about 880 known misspellings with the word that was meant, for the ones no count of typos explains: wich, calender, noone, rythm
+* Added fixes for a missed space: "alot", "ofcourse", "thisis"
+* Added autocorrect on a new line, the same as on space. Enter keys that send or search still send what you typed
+* Changed how autocorrect weighs a typo. Long words need less proof than short ones, a letter typed on top of its neighbour costs less, and a wrong first letter costs more. On made-up English slips it had not been tuned on, it fixes 86% (74% before) and gets 7% wrong (11% before)
+* Changed an undone autocorrect to stay undone until the field closes. Before, moving the cursor forgot it
+* Changed the spell checker to accept words from every language that is on, with "Two languages at once" on, and to put the fix autocorrect would pick first
+* Changed emoji used while incognito or in a password field to stay out of the recent row
+* Changed Recents to show no picture of the shortcuts and "Your words" screens, on Android 13 and later
+* Added unit tests that type about 650 phrases and 430 misspellings through the real composer and word lists. New ones go in app/src/test/resources/typing
+
+Why: A bug report that 15th became 15to. Typing everyday things through the keyboard, in tests and on an emulator, turned up the rest.
+
+## 2026.12.23 - v1.6.0 - Typing, swipe, clipboard and spell checker fixes - Release [here](https://github.com/NullAngst/CorkKeys/releases/tag/v1.6.0)
 
 * SECURITY: Fixed saved clips outliving their hour. A clip only left memory and the encrypted file when you opened the clipboard panel, so one you copied and forgot could sit there for days. Clips now go when their hour is up, or the next time the keyboard opens if the phone was asleep or locked
 * Fixed letters landing in the wrong place with suggestions on. After an arrow, a paste or a cut from the editing panel, or a tap elsewhere in the text right after a letter, the next letter still went to the old word
@@ -29,7 +59,7 @@ Format: [Better Changelogs](https://github.com/NullAngst/Better_Changelogs)
 
 Why: A code review of the whole app turned these up.
 
-## 2026.12.11 - v1.5.0 - Long-press fix, speed-ups and bug fixes
+## 2026.12.11 - v1.5.0 - Long-press fix, speed-ups and bug fixes - Release [here](https://github.com/NullAngst/CorkKeys/releases/tag/v1.5.0)
 
 * Long-press and release always types the key's symbol now: @ on a, < on u, { on o, the comma on the period key. It gave an accent instead on keys whose popup has two rows (a, o, the period key), and on keys near the right edge whose popup had to shift left to fit (u, i, o and others)
 * The symbol sits in the row right above the key, nearest the finger. On keys near the right edge the popup runs leftwards from the key instead of being pushed off it, and a second row of accents goes above the first instead of between the first row and the key
@@ -44,7 +74,7 @@ Why: A code review of the whole app turned these up.
 
 Why: Bug report that long-pressing a gave an accented a instead of @. The rest came out of a code review.
 
-## 2026.11.30 - v1.4.0 - Common words, voice keyboard fix
+## 2026.11.30 - v1.4.0 - Common words, voice keyboard fix - Release [here](https://github.com/NullAngst/CorkKeys/releases/tag/v1.4.0)
 
 * "Learn my common words" on the Privacy page, off by default: counts how often you use each word (typed in full, swiped and kept, or picked, and only words from the lists), and adds up to 40 points to that word in suggestions and autocorrect, about half of one typo. Counts fade by half every three weeks, top 2000 kept, saved AES-256-GCM encrypted with their own Keystore key
 * "Clear common words" on the Privacy page deletes them all; switching off deletes them too. "Your words" lists the top 100 with tap to forget
@@ -54,7 +84,7 @@ Why: Bug report that long-pressing a gave an accented a instead of @. The rest c
 
 Why: Requested after a typo went to a word nobody uses. The voice keyboard setting said no other keyboard was enabled with four of them on.
 
-## 2026.11.29 - v1.3.0 - Autocorrect fixes
+## 2026.11.29 - v1.3.0 - Autocorrect fixes - Release [here](https://github.com/NullAngst/CorkKeys/releases/tag/v1.3.0)
 
 * Autocorrect fixes a letter hit instead of the space bar: "weekbday" becomes "week day". Only c, v, b, n and m count, the keys right above the space bar, and both halves have to be common words. The fix shows highlighted in the strip before space applies it, and backspace undoes it like any other correction
 * New "Capitalize i" switch, off by default: autocorrect no longer turns a lone "i" into "I" or "im" into "I'm", it gives "i'm"
@@ -62,7 +92,7 @@ Why: Requested after a typo went to a word nobody uses. The voice keyboard setti
 
 Why: Bug reports. Autocorrect did nothing for "weekbday", since the nearest one-word fix ("weekday") costs a full edit and never cleared the bar. Lower-case "i" was getting capitalized. Autocorrect was missing in Instagram and Gemini.
 
-## 2026.11.28 - v1.2.0 - Emoji search, emoji suggestions, text shortcuts
+## 2026.11.28 - v1.2.0 - Emoji search, emoji suggestions, text shortcuts - Release [here](https://github.com/NullAngst/CorkKeys/releases/tag/v1.2.0)
 
 * Emoji search from a magnifier on the emoji board. The letter keys type into it; it matches names and keywords in the keyboard's language and English, ignoring case and accents. With nothing typed it shows recent emoji
 * Emoji suggestions, on by default: when the typed word is an emoji's whole name ("pizza", "Hund", "fuego") the emoji takes the last slot of the strip and goes in after the word. The symbols group and emoji the phone can't draw are never offered
@@ -72,7 +102,7 @@ Why: Bug reports. Autocorrect did nothing for "weekbday", since the nearest one-
 
 Why: Requested after the clipboard history and emoji release. Emoji suggestions only match whole names because keyword matching offered an emoji on about one in three of the most common words in each language.
 
-## 2026.11.28 - v1.1.0 - Clipboard history and emoji
+## 2026.11.28 - v1.1.0 - Clipboard history and emoji - Release [here](https://github.com/NullAngst/CorkKeys/releases/tag/v1.1.0)
 
 * Clipboard history, off by default and switched on on the Privacy page, with its own button next to Paste: every copy kept in memory for an hour, pinned clips kept until deleted, Clear for the unpinned ones
 * "Saved across restarts" setting: none, 1, 3, 5, 10, 20 or 50 of the newest clips (5 by default) plus every pinned clip are saved, AES-256-GCM encrypted with an Android Keystore key, in credential-encrypted storage
@@ -85,7 +115,7 @@ Why: Requested after the clipboard history and emoji release. Emoji suggestions 
 
 Why: Requested for v1.0.0. Clipboard history works like Gboard's defaults, with the saved count left to you and the saved part encrypted.
 
-## 2026.11.27 - v1.0.0 - Suggestions, swipe, modes and docs
+## 2026.11.27 - v1.0.0 - Suggestions, swipe, modes and docs - Release [here](https://github.com/NullAngst/CorkKeys/releases/tag/v1.0.0)
 
 * Word lists for English (US), German and Spanish from aosp-dictionaries (Leipzig Corpora Collection, CC BY 4.0), 250,000 words each, with extra lists for swear words and slurs
 * Suggestions with three slots, autocorrect that never touches words in the lists, undo with backspace, long-press a suggestion to remove it
@@ -106,7 +136,7 @@ Why: Requested for v1.0.0. Clipboard history works like Gboard's defaults, with 
 
 Why: v0.5.0 went out with only the plain keyboard, because the later pull requests merged into each other's branches instead of main. This brings the rest of the first build in.
 
-## 2026.11.27 - v0.5.0 - First build
+## 2026.11.27 - v0.5.0 - First build - Release [here](https://github.com/NullAngst/CorkKeys/releases/tag/v0.5.0)
 
 * Build setup matching Corkboard: Android Gradle Plugin 9, minSdk 29, target and compile SDK 37, R8 for release, debug builds installable next to release builds
 * CI: debug build, lint and unit tests on pushes and pull requests, plus checks that fail the build on any permission in the merged release manifest, any runtime library besides the Kotlin standard library, any logging call, or clipboard use outside Paste.kt

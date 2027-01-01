@@ -308,7 +308,8 @@ class Composer(private val host: Host, private val clock: () -> Long = { SystemC
     fun pick(choice: String, slot: Int) {
         val typed = word.toString()
         val out = if (typed.isEmpty()) choice else Chars.applyCase(typed, choice, capsLock)
-        val learn = slot == 0 && tapped && typed.isNotEmpty()
+        val own = place != WordContext.Place.ATTACHED
+        val learn = own && slot == 0 && tapped && typed.isNotEmpty()
         lastCorrection = null
         lastSpace = -1
         clearWord()
@@ -321,7 +322,7 @@ class Composer(private val host: Host, private val clock: () -> Long = { SystemC
             c.endBatchEdit()
         }
         if (learn) host.learn(typed)
-        host.used(out)
+        if (own) host.used(out)
         host.wordChanged()
     }
 
