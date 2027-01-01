@@ -12,9 +12,11 @@ permissions:
 jobs:
   device:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-java@v6
         with:
@@ -24,6 +26,14 @@ jobs:
 
       - name: Build debug APK
         run: bash ./gradlew --no-daemon assembleDebug
+
+      # The last release too, so the typing test shows what the branch changed.
+      - name: Build the last release's debug APK
+        run: |
+          tag=$(git tag --list 'v*' --sort=-v:refname | sed -n 1p)
+          git worktree add ../released "$tag"
+          (cd ../released && bash ./gradlew --no-daemon assembleDebug)
+          cp ../released/app/build/outputs/apk/debug/app-debug.apk old.apk
 
       # Lets the emulator use hardware acceleration on GitHub's runners.
       - name: Enable KVM

@@ -246,6 +246,81 @@ for _ in 1 2 3 4 5 6 7 8 9 10; do
 done
 check "CorkKeys is the keyboard" "$ime" "$(adb shell settings get secure default_input_method | tr -d '\r')"
 
+# ---- 0. Typing, the last release against this branch ----
+
+# shellcheck source=/dev/null
+. "$here/typing.sh"
+if [ -f old.apk ]; then
+    adb install -r -t old.apk >/dev/null
+    for _ in 1 2 3 4 5; do
+        adb shell ime enable "$ime" >/dev/null 2>&1
+        adb shell ime set "$ime" >/dev/null 2>&1
+        [ "$(adb shell settings get secure default_input_method | tr -d '\r')" = "$ime" ] && break
+        sleep 3
+    done
+    typing_round released
+    adb shell "run-as $pkg rm -f files/common_words.bin"
+    adb install -r -t app/build/outputs/apk/debug/app-debug.apk >/dev/null
+    for _ in 1 2 3 4 5; do
+        adb shell ime enable "$ime" >/dev/null 2>&1
+        adb shell ime set "$ime" >/dev/null 2>&1
+        [ "$(adb shell settings get secure default_input_method | tr -d '\r')" = "$ime" ] && break
+        sleep 3
+    done
+fi
+typing_round branch
+check "every phrase types right" "$(grep -c . "$out/typing-branch.txt")" "$(grep -c '^ok' "$out/typing-branch.txt")"
+
+# Enter corrects like space; a correction undone once stays undone in the same field.
+type_phrase "teh"
+sleep 2
+tap_key "Enter" || true
+sleep 1
+check "a new line corrects" "the" "$(field_text | head -n 1)"
+clear_field
+type_phrase "teh "
+sleep 1
+tap_key "Delete" || true
+sleep 1
+type_phrase " and teh "
+sleep 1
+check "an undone fix stays undone" "teh and teh " "$(field_text)"
+clear_field
+
+# ---- 0.5. Learned words are encrypted ----
+
+prefs suggestions=true autocorrect=true learn=true
+open_field
+read_keys learn-keys
+type_text "zorblaxo zorblaxo "
+sleep 2
+log "app files after learning: $(adb shell "run-as $pkg ls files" | tr -d '\r' | tr '\n' ' ')"
+check "learned words file is encrypted" "0" "$(adb shell "run-as $pkg cat files/learned_words.bin" | grep -a -c zorblaxo || true)"
+if adb shell "run-as $pkg ls files/learned_words.bin" 2>&1 | grep -q 'No such'; then fail "a word typed twice is learned" "no learned_words.bin"; else pass "a word typed twice is learned"; fi
+prefs suggestions=true autocorrect=true learn=true
+open_field
+read_keys learn-keys
+type_text "zorbl"
+wait_for learn-restart "zorblaxo" 60
+
+# ---- 0.6. The spell checker, in a field with the keyboard's own suggestions off ----
+
+adb shell settings put secure spell_checker_enabled 1
+adb shell settings put secure selected_spell_checker "$pkg/io.github.nullangst.corkkeys.SpellCheck"
+adb shell settings put secure selected_spell_checker_subtype 0
+prefs
+open_field
+read_keys spell-keys
+cp -- "$out/typing-letters.tsv" "$keys_file"
+type_phrase "teh quick 15th recieve github.com lol "
+sleep 6
+type_phrase "dont well-known systemd wich "
+sleep 6
+shot 30-spell-checker
+log "spell checker: $(adb shell dumpsys textservices | grep -i -m 3 'corkkeys' | tr -s ' ' | tr '\n' ' ')"
+clear_field
+adb shell settings put secure selected_spell_checker ""
+
 # ---- 1. Plain keyboard ----
 
 prefs
@@ -598,6 +673,14 @@ read_keys 23-shortcut-keys
 tap_key "be right back" || true
 sleep 1
 check "shortcut text from the strip" "be right back " "$(field_text)"
+files=" $(adb shell "run-as $pkg ls files" | tr -d '\r' | tr '\n' ' ') "
+log "app files after using a shortcut: $files"
+case "$files" in
+    *" shortcuts.txt "*) fail "the plain shortcuts file is moved over" "shortcuts.txt is still there" ;;
+    *" shortcuts.bin "*) pass "the plain shortcuts file is moved over" ;;
+    *) fail "the plain shortcuts file is moved over" "no shortcuts.bin" ;;
+esac
+check "shortcuts file is encrypted" "0" "$(adb shell "run-as $pkg cat files/shortcuts.bin" | grep -a -c 'right back' || true)"
 
 # A fresh field: emptying one with fast key events races the keyboard re-reading the word.
 prefs suggestions=true
