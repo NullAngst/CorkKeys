@@ -28,6 +28,7 @@ class WordListsActivity : Activity() {
         list = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         scroll = ScrollView(this).apply { addView(list) }
         setContentView(scroll)
+        Ui.hideFromRecents(this)
     }
 
     override fun onResume() {

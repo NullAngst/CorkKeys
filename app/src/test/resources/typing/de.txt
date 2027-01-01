@@ -1,0 +1,67 @@
+# Phrases typed key by key through the real composer and the real word lists, by TypingTest.
+# One a line: what is typed, then a tab and what has to be in the text field after a space at the end.
+# No tab: it has to stay exactly as typed. Lines starting with ## are headings.
+das ist gut
+am 15ten März
+der 15. März
+um 17 Uhr
+um 17:30 Uhr
+ich hab 2 Katzen
+5km laufen
+10kg
+3x täglich
+wie gehts	wie gehts
+wie geht's
+gibt's was neues
+hab's gesehen
+ich muss los
+ich weiss nicht	ich weiß nicht
+auf der strasse	auf der Straße
+das ist nciht gut	das ist nicht gut
+ich bni da	ich bin da
+morgne frueh	morgen früh
+viel spass	viel Spaß
+ich habe hunger	ich habe Hunger
+guten morgen	guten morgen
+danke schön
+bis später
+lg aus Berlin
+hdl
+vllt morgen
+kp was das ist
+ok cool
+omg lol
+naja
+achso
+z.B. so
+u.a.
+d.h.
+bzw. so
+usw.
+www.spiegel.de
+max@web.de
+github.com/foo
+#deutschland
+Müller
+Frau Schröder
+Herr Nguyen
+Zugverspätung
+Haustürschlüssel
+Kühlschranktür
+Netzwerkkabel
+Datenschutzerklärung
+ä ö ü
+Mfg
+WLAN
+USB-Kabel
+E-Mail
+handy	Handy
+ich bin im homeoffice	ich bin im Homeoffice
+wir sehn uns
+kannste machen
+am Wochenende
+sowas
+nix
+nen kaffee	nen Kaffee
+einfach so
+Scheiße

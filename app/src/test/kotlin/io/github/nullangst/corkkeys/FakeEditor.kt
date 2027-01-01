@@ -29,6 +29,26 @@ class FakeEditor(start: String = "") {
         selEnd = to
     }
 
+    /** The app empties its text by itself. */
+    fun clear() {
+        text.setLength(0)
+        select(0)
+        compStart = -1
+        compEnd = -1
+    }
+
+    /** A character goes without the keyboard having a say. The composing region shrinks with it. */
+    fun hardwareBackspace() {
+        if (selStart == 0) return
+        text.deleteCharAt(selStart - 1)
+        select(selStart - 1)
+        if (compEnd > selStart) compEnd = selStart
+        if (compStart >= compEnd) {
+            compStart = -1
+            compEnd = -1
+        }
+    }
+
     /** Text goes in place of the composing text, or of the selection when there is none. */
     fun put(s: String, compose: Boolean = false) {
         val from = if (compStart >= 0) compStart else selStart

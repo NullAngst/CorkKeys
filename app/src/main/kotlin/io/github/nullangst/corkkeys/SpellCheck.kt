@@ -15,51 +15,74 @@ import java.util.concurrent.ConcurrentHashMap
  * lists and the same corrector as the keyboard. Android only sends it words after you pick
  * CorkKeys as the spell checker in Android's own settings. It checks and answers; it keeps
  * nothing and never adds to learned words.
+ *
+ * Any app can ask a spell checker about any word, so it never looks at your learned words, your
+ * common words or your shortcuts either. An app could otherwise find out what you type by trying
+ * words and seeing which ones pass.
  */
 class SpellCheck : SpellCheckerService() {
     override fun createSession(): Session = Checker()
 
     private inner class Checker : Session() {
-        private var lang = "en"
+        private var langs = listOf("en")
         private var keyMap: KeyMap? = null
+        private var corrector: Corrector? = null
 
         override fun onCreate() {
             val loc = locale.orEmpty().lowercase()
-            lang = Languages.ALL.firstOrNull { loc.startsWith(it) } ?: "en"
+            val lang = Languages.ALL.firstOrNull { loc.startsWith(it) } ?: "en"
+            // Typing in two languages at once, a word from the other one is no mistake.
+            langs = prefs()?.let { Languages.mixed(lang, it.languages, it.twoAtOnce && lang in it.languages) } ?: listOf(lang)
             keyMap = KeyMap.of(Letters.build(Letters.data(lang), false))
-            sessions.opened(lang)
-            Dictionaries.load(this@SpellCheck, listOf(lang)) {}
+            langs.forEach { sessions.opened(it) }
+            Dictionaries.load(this@SpellCheck, langs) {}
         }
 
         override fun onClose() {
-            sessions.closed(lang)
+            langs.forEach { sessions.closed(it) }
+        }
+
+        /** Null until every list is loaded: with one missing, its words would all be underlined. */
+        private fun corrector(): Corrector? {
+            corrector?.let { return it }
+            val dicts = langs.mapNotNull { Dictionaries.get(it) }
+            if (dicts.size < langs.size) return null
+            return Corrector(dicts, keyMap).also { corrector = it }
         }
 
         override fun onGetSuggestions(textInfo: TextInfo?, suggestionsLimit: Int): SuggestionsInfo {
             val word = textInfo?.text?.trim().orEmpty()
             // Nothing to judge, or the list isn't loaded yet: say it's fine rather than guess.
-            if (word.isEmpty() || word.none { it.isLetter() } || word.any { it.isDigit() }) return known()
-            val d = Dictionaries.get(lang) ?: return known()
-            val c = Corrector(listOf(d), keyMap)
-            if (c.inList(word)) return known()
-            val swear = try {
-                Prefs.open(this@SpellCheck).swearWords
-            } catch (_: Exception) {
-                false
-            }
-            val fixes = c.suggest(word, swear, suggestionsLimit.coerceIn(1, 5))
-                .map { Chars.applyCase(word, it.word) }
+            if (!WordContext.checkable(word)) return known()
+            val c = corrector() ?: return known()
+            if (!c.looksWrong(word)) return known()
+            val swear = prefs()?.swearWords == true
+            val found = c.suggest(word, swear, MOST_FIXES)
+            // What autocorrect would do comes first, so the strip and the red line's menu agree.
+            val sure = c.autocorrection(word, found)
+            val fixes = (listOfNotNull(sure) + found.map { it.word })
+                .map { Chars.applyCase(word, it) }
+                .filter { it != word }
                 .distinct()
+                .take(suggestionsLimit.coerceIn(1, MOST_FIXES))
                 .toTypedArray()
             val attrs = SuggestionsInfo.RESULT_ATTR_LOOKS_LIKE_TYPO or
-                (if (fixes.isNotEmpty()) SuggestionsInfo.RESULT_ATTR_HAS_RECOMMENDED_SUGGESTIONS else 0)
+                (if (sure != null) SuggestionsInfo.RESULT_ATTR_HAS_RECOMMENDED_SUGGESTIONS else 0)
             return SuggestionsInfo(attrs, fixes)
         }
 
         private fun known() = SuggestionsInfo(SuggestionsInfo.RESULT_ATTR_IN_THE_DICTIONARY, arrayOf())
     }
 
+    private fun prefs(): Prefs? = try {
+        Prefs.open(this)
+    } catch (_: Exception) {
+        null
+    }
+
     companion object {
+        private const val MOST_FIXES = 5
+
         /** Open spell checker sessions, so the keyboard doesn't unload a list one of them needs. */
         val sessions = OpenSessions()
     }

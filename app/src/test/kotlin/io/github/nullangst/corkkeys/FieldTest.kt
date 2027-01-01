@@ -54,6 +54,15 @@ class FieldTest {
     }
 
     @Test
+    fun nothingIsLearnedWhereTheAppWantsNoSuggestions() {
+        // User names, one-time codes, a wallet's recovery words. Suggestions may still show there.
+        assertTrue(Field.read(text, 0).allowsLearning)
+        assertFalse(Field.read(text or 0x80000, 0).allowsLearning)
+        assertFalse("email", Field.read(text or 0x20, 0).allowsLearning)
+        assertFalse("web address", Field.read(text or 0x10, 0).allowsLearning)
+    }
+
+    @Test
     fun swipeOnlyInPlainText() {
         assertTrue(Field.read(text, 0).allowsSwipe)
         for (t in listOf(text or 0x10, text or 0x20, text or 0xd0, 0x2, 0x3, 0x4, 0x0) + passwords) {

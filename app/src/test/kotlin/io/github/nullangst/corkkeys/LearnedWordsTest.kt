@@ -14,10 +14,13 @@ class LearnedWordsTest {
     private class MemoryStore : WordStore {
         var saved: List<String> = emptyList()
         var writes = 0
-        override fun read() = saved
-        override fun write(words: Collection<String>) {
+        var locked = false
+        override fun read() = if (locked) null else saved
+        override fun write(words: Collection<String>): Boolean {
+            if (locked) return false
             saved = words.toList()
             writes++
+            return true
         }
     }
 
@@ -88,6 +91,20 @@ class LearnedWordsTest {
         l.clear()
         assertTrue(s.saved.isEmpty())
         assertTrue(l.all().isEmpty())
+    }
+
+    @Test
+    fun nothingIsOverwrittenWhileTheStorageIsLocked() {
+        val s = MemoryStore()
+        s.saved = listOf("Zhai")
+        s.locked = true
+        val l = LearnedWords(s)
+        repeat(3) { l.typedInFull("Kristensson", true, false) }
+        val r = RemovedWords(s)
+        r.add("help")
+        assertTrue(l.all().isEmpty() && r.all().isEmpty())
+        s.locked = false
+        assertEquals("what was saved is still there", setOf("Zhai"), l.all())
     }
 
     @Test

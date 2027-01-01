@@ -16,8 +16,8 @@ object TestWords {
 
     @Synchronized
     fun get(lang: String): Dictionary = cache.getOrPut(lang) {
-        val extra = File(dir, "${lang}_extra.txt").takeIf { it.exists() }?.inputStream()
-        Dictionary.read(lang, File(dir, "$lang.txt.gz").inputStream(), extra)
+        fun optional(name: String) = File(dir, name).takeIf { it.exists() }?.inputStream()
+        Dictionary.read(lang, File(dir, "$lang.txt.gz").inputStream(), optional("${lang}_extra.txt"), optional("${lang}_fixes.txt"))
     }
 
     fun keys(lang: String) = KeyMap.of(Letters.build(Letters.data(lang), false))

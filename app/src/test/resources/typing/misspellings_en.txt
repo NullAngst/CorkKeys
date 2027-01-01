@@ -1,0 +1,433 @@
+# Everyday misspellings and slips, one a line: what is typed, a tab, the word that was meant. TypingTest
+# checks each one on its own. A word that is fine as it is stands on both sides.
+teh	the
+hte	the
+taht	that
+thta	that
+waht	what
+wnat	want
+adn	and
+nad	and
+jsut	just
+juts	just
+becuase	because
+becasue	because
+beacuse	because
+becouse	because
+cuase	cause
+thier	their
+recieve	receive
+recieved	received
+beleive	believe
+belive	believe
+freind	friend
+freinds	friends
+wierd	weird
+seperate	separate
+definately	definitely
+definitly	definitely
+definetly	definitely
+defiantly	defiantly
+tommorow	tomorrow
+tomorow	tomorrow
+tommorrow	tomorrow
+tomorrwo	tomorrow
+untill	until
+wich	which
+whcih	which
+wether	whether
+alot	a lot
+alright	alright
+calender	calendar
+occured	occurred
+occuring	occurring
+occassion	occasion
+accomodate	accommodate
+neccessary	necessary
+necesary	necessary
+goverment	government
+enviroment	environment
+restaraunt	restaurant
+resturant	restaurant
+embarass	embarrass
+existance	existence
+grammer	grammar
+independant	independent
+knowlege	knowledge
+maintainance	maintenance
+maintenence	maintenance
+noticable	noticeable
+posession	possession
+prefered	preferred
+privelege	privilege
+publically	publicly
+refered	referred
+relevent	relevant
+religous	religious
+rember	remember
+remeber	remember
+succesful	successful
+suprise	surprise
+suprised	surprised
+truely	truly
+tounge	tongue
+wellcome	welcome
+writting	writing
+yuor	your
+yoru	your
+youer	your
+foward	forward
+foriegn	foreign
+finaly	finally
+fourty	forty
+greatful	grateful
+garantee	guarantee
+gaurd	guard
+happend	happened
+immediatly	immediately
+intresting	interesting
+intrested	interested
+jewelery	jewelry
+liason	liaison
+libary	library
+lisence	license
+medeval	medieval
+millenium	millennium
+mispell	misspell
+neighbor	neighbor
+nieghbor	neighbor
+paralell	parallel
+peice	piece
+percieve	perceive
+persistant	persistent
+pharoah	pharaoh
+plese	please
+pleae	please
+potatos	potatoes
+tomatos	tomatoes
+probaly	probably
+probly	probably
+prolly	probably
+pronounciation	pronunciation
+realy	really
+realley	really
+reccomend	recommend
+recomend	recommend
+rythm	rhythm
+sargent	sergeant
+scedule	schedule
+shcedule	schedule
+sentance	sentence
+sincerly	sincerely
+speach	speech
+stregth	strength
+temperture	temperature
+thsi	this
+htis	this
+tihs	this
+throught	through
+togehter	together
+togther	together
+tonigth	tonight
+tonihgt	tonight
+twelth	twelfth
+tyrany	tyranny
+useing	using
+usally	usually
+usualy	usually
+vaccum	vacuum
+vegtable	vegetable
+wat	wat
+wendesday	Wednesday
+wensday	Wednesday
+wednesday	Wednesday
+thrusday	Thursday
+thurday	Thursday
+saterday	Saturday
+satruday	Saturday
+febuary	February
+janurary	January
+monday	Monday
+friday	Friday
+whther	whether
+wil	will
+willl	will
+woudl	would
+wuold	would
+coudl	could
+cuold	could
+shoudl	should
+shuold	should
+dosent	doesn't
+doesnt	doesn't
+dosnt	doesn't
+didnt	didn't
+cant	can't
+wont	won't
+couldnt	couldn't
+wouldnt	wouldn't
+shouldnt	shouldn't
+isnt	isn't
+arent	aren't
+wasnt	wasn't
+werent	weren't
+havent	haven't
+hasnt	hasn't
+hadnt	hadn't
+im	i'm
+ive	i've
+youre	you're
+theyre	they're
+thats	that's
+whats	what's
+hes	he's
+shes	she's
+theres	there's
+heres	here's
+whos	who's
+wheres	where's
+hows	how's
+youve	you've
+weve	we've
+theyve	they've
+youll	you'll
+theyll	they'll
+itll	it'll
+yall	yall
+aint	ain't
+lets	lets
+ur	ur
+fro	fro
+form	form
+hsa	has
+hda	had
+hvae	have
+haev	have
+ahve	have
+knwo	know
+konw	know
+nwo	now
+lkie	like
+liek	like
+liike	like
+mkae	make
+siad	said
+sicne	since
+smae	same
+soem	some
+tiem	time
+tkae	take
+tjat	that
+thay	they
+tehy	they
+htey	they
+tehre	there
+thign	thing
+thikn	think
+htink	think
+thnk	think
+waht's	what's
+wehn	when
+whne	when
+wiht	with
+wtih	with
+witht	with
+yera	year
+yaers	years
+abotu	about
+abuot	about
+baout	about
+aroudn	around
+bakc	back
+bcak	back
+befoer	before
+btu	but
+bwe	be
+cna	can
+cann	can
+comming	coming
+dya	day
+eveyr	every
+evrey	every
+fo	of
+frmo	from
+gaem	game
+geting	getting
+giong	going
+gonig	going
+goign	going
+gogin	going
+gerat	great
+graet	great
+hapy	happy
+hapyp	happy
+heelo	hello
+helo	hello
+hellp	help
+hlep	help
+hosue	house
+hoem	home
+hwole	whole
+intot	into
+isthe	is the
+itno	into
+lastt	last
+litle	little
+littel	little
+loev	love
+lvoe	love
+morining	morning
+monring	morning
+mroe	more
+nto	not
+noe	now
+nigth	night
+ohter	other
+opne	open
+owrk	work
+wokr	work
+wrok	work
+peolpe	people
+poeple	people
+peopel	people
+pelase	please
+rigth	right
+rihgt	right
+schol	school
+shcool	school
+shwo	show
+somthing	something
+soemthing	something
+somehting	something
+sory	sorry
+sorrry	sorry
+srory	sorry
+stil	still
+tahnks	thanks
+thnaks	thanks
+thansk	thanks
+thakns	thanks
+thx	thx
+todya	today
+toady	toady
+tyr	try
+tyring	trying
+udner	under
+wekeend	weekend
+weeknd	weekend
+yesterdya	yesterday
+yestarday	yesterday
+yeasterday	yesterday
+anythign	anything
+anyhting	anything
+nothign	nothing
+everthing	everything
+everyting	everything
+evrything	everything
+awsome	awesome
+awseome	awesome
+excelent	excellent
+exellent	excellent
+adress	address
+apparantly	apparently
+aparently	apparently
+arguement	argument
+basicly	basically
+begining	beginning
+buisness	business
+bussiness	business
+catagory	category
+cemetary	cemetery
+collegue	colleague
+congradulations	congratulations
+concious	conscious
+concensus	consensus
+dissapear	disappear
+dissapointed	disappointed
+disapointed	disappointed
+eigth	eighth
+equiptment	equipment
+excercise	exercise
+experiance	experience
+extreamly	extremely
+facinating	fascinating
+firey	fiery
+guage	gauge
+harrass	harass
+heighth	height
+humerous	humorous
+hygene	hygiene
+ignorence	ignorance
+innoculate	inoculate
+inteligence	intelligence
+liesure	leisure
+lightening	lightening
+manuever	maneuver
+minature	miniature
+miniscule	minuscule
+mischievious	mischievous
+occurance	occurrence
+oppurtunity	opportunity
+opertunity	opportunity
+parliment	parliament
+pasttime	pastime
+personel	personnel
+playwrite	playwright
+presance	presence
+questionaire	questionnaire
+rediculous	ridiculous
+ridiculus	ridiculous
+sieze	seize
+similer	similar
+supercede	supersede
+supposably	supposedly
+tatoo	tattoo
+tendancy	tendency
+threshhold	threshold
+transfered	transferred
+unfortunatly	unfortunately
+unforseen	unforeseen
+visable	visible
+volenteer	volunteer
+wasnt'	wasn't
+infact	in fact
+aswell	as well
+atleast	at least
+ofcourse	of course
+eachother	each other
+noone	no one
+thankyou	thank you
+inthe	in the
+ofthe	of the
+onthe	on the
+tothe	to the
+forthe	for the
+atthe	at the
+andthe	and the
+isnot	is not
+itis	it is
+iam	i am
+iwill	i will
+ihave	i have
+alittle	a little
+abit	a bit
+incase	in case
+inorder	in order
+icecream	ice cream
+everytime	every time
+goodmorning	good morning
+willbe	will be
+tobe	to be
+howto	how to
+outof	out of
+somany	so many
+toomuch	too much
+letme	let me
+wouldbe	would be
+canbe	can be
+youare	you are
+wehave	we have
+theyare	they are
+thisis	this is
+thatis	that is
+whatis	what is

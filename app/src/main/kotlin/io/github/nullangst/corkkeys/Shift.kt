@@ -34,8 +34,12 @@ class Shift {
         state = next
     }
 
-    /** A letter was typed: one capital is used up, caps lock stays. */
+    /**
+     * A letter was typed: one capital is used up, caps lock stays. The next shift starts a new tap, or
+     * shift, O, shift, P typed fast would count as a double-tap and lock.
+     */
     fun typed() {
+        lastTap = NEVER
         if (state == State.ONE || state == State.AUTO) state = State.OFF
     }
 
