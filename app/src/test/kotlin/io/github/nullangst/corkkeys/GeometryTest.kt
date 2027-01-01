@@ -118,6 +118,23 @@ class GeometryTest {
     }
 
     @Test
+    fun lettersIdFollowsTheLetters() {
+        val l = Letters.build(LayoutEnglish.data, false)
+        fun id(f: Frame, layout: Layout = l, mode: Mode = Mode.DOCKED) = Geometry.plan(layout, f, KeyHeight.NORMAL, mode).lettersId()
+        val f = Frame(1080, 2400, 2.75f)
+        assertEquals(id(f), id(Frame(1080, 2400, 2.75f)))
+        assertEquals("the navigation bar sits below the letters", id(f), id(Frame(1080, 2400, 2.75f, insetBottom = 132)))
+        val moved = listOf(
+            id(f, Letters.build(LayoutGerman.data, false)),
+            id(f, Letters.build(LayoutEnglish.data, true)),
+            id(f, mode = Mode.ONE_LEFT),
+            id(Frame(2400, 1080, 2.75f)),
+            id(Frame(2400, 1080, 2.75f, insetLeft = 110)),
+        )
+        assertEquals("every move gives another id", moved.size + 1, (moved + id(f)).toSet().size)
+    }
+
+    @Test
     fun findPicksTheNearestKeyBetweenKeys() {
         val l = Letters.build(LayoutEnglish.data, false)
         val p = Geometry.plan(l, Frame(1080, 2400, 2.75f), KeyHeight.NORMAL, Mode.DOCKED)

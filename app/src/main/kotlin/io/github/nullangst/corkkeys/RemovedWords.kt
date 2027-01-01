@@ -18,10 +18,14 @@ class RemovedWords(private val store: WordStore) {
     var version = 0
         private set
 
-    fun all(): Set<String> = words ?: store.read().map { it.lowercase() }.toMutableSet().also { if (store.ready) words = it }
+    /** The set that gets changed and saved, or null while the storage can't be read. */
+    @Synchronized
+    private fun loaded(): MutableSet<String>? = words ?: store.read()?.map { it.lowercase() }?.toMutableSet()?.also { words = it }
+
+    fun all(): Set<String> = loaded().orEmpty()
 
     fun add(word: String) {
-        val set = all() as MutableSet<String>
+        val set = loaded() ?: return
         if (set.add(word.lowercase())) {
             store.write(set)
             version++
@@ -29,7 +33,7 @@ class RemovedWords(private val store: WordStore) {
     }
 
     fun remove(word: String) {
-        val set = all() as MutableSet<String>
+        val set = loaded() ?: return
         if (set.remove(word.lowercase())) {
             store.write(set)
             version++
@@ -43,13 +47,13 @@ class RemovedWords(private val store: WordStore) {
     }
 
     companion object {
-        const val FILE = "removed_words.txt"
+        const val NAME = "removed_words"
 
         @Volatile
         private var shared: RemovedWords? = null
 
         fun get(ctx: Context): RemovedWords = shared ?: synchronized(this) {
-            shared ?: RemovedWords(FileWordStore(ctx, FILE)).also { shared = it }
+            shared ?: RemovedWords(EncryptedWordStore(ctx, NAME)).also { shared = it }
         }
     }
 }

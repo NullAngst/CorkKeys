@@ -150,6 +150,9 @@ class EmojiPanel(ctx: Context, private val host: Host) : LinearLayout(ctx) {
         }
     }
 
+    /** Lets go of a held backspace. */
+    fun stopRepeating() = handler.removeCallbacksAndMessages(null)
+
     fun applyPalette(p: Palette) {
         pal = p
         setBackgroundColor(p.keyboardBg)
@@ -431,12 +434,8 @@ class EmojiPanel(ctx: Context, private val host: Host) : LinearLayout(ctx) {
             private var hovered = NONE
             private val loc = IntArray(2)
 
-            /** Ids: tone options first while the picker is open, then every emoji in scroll order. */
-            private fun all(): List<Pair<String, RectF>> {
-                val out = ArrayList<Pair<String, RectF>>()
-                for (s in sections) s.items.forEachIndexed { i, it -> out += it.text to box(s, i) }
-                return out
-            }
+            /** How many emoji there are. Their ids count up from 0 in scroll order; tones start at [TONE_BASE]. */
+            private fun count(): Int = sections.sumOf { it.items.size }
 
             private fun toneId(i: Int) = TONE_BASE + i
 
@@ -470,7 +469,8 @@ class EmojiPanel(ctx: Context, private val host: Host) : LinearLayout(ctx) {
                     val l = toneFrame.left + i * cell
                     return t to RectF(l, toneFrame.top, l + cell, toneFrame.bottom)
                 }
-                return all().getOrNull(id)
+                val (s, i) = sectionAndIndex(id) ?: return null
+                return s.items[i].text to box(s, i)
             }
 
             private fun describe(id: Int, text: String): String {
@@ -487,7 +487,7 @@ class EmojiPanel(ctx: Context, private val host: Host) : LinearLayout(ctx) {
                     val info = AccessibilityNodeInfo.obtain(this@Grid)
                     onInitializeAccessibilityNodeInfo(info)
                     if (toneItem != null) toneOptions.indices.forEach { info.addChild(this@Grid, toneId(it)) }
-                    else all().indices.forEach { info.addChild(this@Grid, it) }
+                    else for (i in 0 until count()) info.addChild(this@Grid, i)
                     return info
                 }
                 val (text, b) = target(id) ?: return null
@@ -520,16 +520,10 @@ class EmojiPanel(ctx: Context, private val host: Host) : LinearLayout(ctx) {
                 return info
             }
 
-            private fun itemFor(id: Int): Item? {
-                var i = id
-                for (s in sections) {
-                    if (i < s.items.size) return s.items[i]
-                    i -= s.items.size
-                }
-                return null
-            }
+            private fun itemFor(id: Int): Item? = sectionAndIndex(id)?.let { (s, i) -> s.items[i] }
 
             private fun sectionAndIndex(id: Int): Pair<Section, Int>? {
+                if (id < 0) return null
                 var i = id
                 for (s in sections) {
                     if (i < s.items.size) return s to i

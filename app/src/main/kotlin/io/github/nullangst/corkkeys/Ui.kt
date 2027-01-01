@@ -55,6 +55,11 @@ object Ui {
         }
     }
 
+    /** Keeps a screen with your own words on it out of the Recents overview's pictures. Android 13 and later. */
+    fun hideFromRecents(act: Activity) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) act.setRecentsScreenshotEnabled(false)
+    }
+
     fun title(ctx: Context, pal: Palette, text: String) = TextView(ctx).apply {
         this.text = text
         textSize = 26f

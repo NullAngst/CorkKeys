@@ -1,0 +1,562 @@
+# Phrases typed key by key through the real composer and the real word lists, by TypingTest.
+# One a line: what is typed, then a tab and what has to be in the text field after a space at the end.
+# No tab: it has to stay exactly as typed. Lines starting with ## are headings.
+
+## ordinals, units, times, numbers with letters
+the 15th of March
+1st
+2nd
+3rd
+21st 22nd 23rd 24th
+December 31st
+the 4th one
+5pm
+5 pm
+10am
+8:30pm
+9:45am
+20k
+100k people
+5k run
+1.5x
+2x faster
+6ft 2in
+180lbs
+75kg
+10mg
+500mb
+16gb ram
+2tb
+1080p
+4k tv
+60fps
+144hz
+3d printer
+the 90s
+1980s music
+80s
+50cm
+12oz
+5mph
+65mph
+30min
+45mins
+2hrs
+24hr
+10yr
+3yo
+7yrs old
+$5k
+5gb
+100w
+12v
+2.5gbe
+b2b
+mp3 player
+h2o
+covid19
+ps5
+r2d2
+24x7
+24/7
+4x4
+i5
+i7
+Win11
+v1.7.0
+v2
+rc1
+50ish
+
+## web, mail, handles
+example.com
+github.com
+www.reddit.com
+john@gmail.com
+foo.bar@example.org
+#linux rocks
+r/linux
+u/someone
+/etc/fstab
+~/Downloads
+sudo apt-get install ffmpeg
+file.txt
+readme.md
+script.sh
+192.168.1.3
+https://example.com/foo
+foo_bar
+my_script_name.sh
+:wq
+:wrd
+/srv/nfs
+--help
+-rf
+main.kt
+
+## hyphens, slashes, apostrophes
+co-op
+e-mail
+re-do
+well-known
+mid-90s
+and/or
+he/him
+w/o
+y'all
+rock 'n' roll
+'twas
+o'clock
+Friday's
+dogs'
+James'
+I'd've
+ma'am
+it's
+'tis
+
+## abbreviations and chat
+lol
+lmao
+omg
+tbh
+idk
+brb
+btw
+imo
+imho
+smh
+ngl
+fr
+rn
+afaik
+iirc
+wtf
+ty
+np
+thx
+pls
+plz
+u
+ur
+r
+k
+kk
+ok
+yep
+nope
+yeah
+yea
+ya
+nah
+gonna
+wanna
+gotta
+kinda
+sorta
+dunno
+lemme
+gimme
+hmm
+hmmm
+haha
+hahaha
+hehe
+ugh
+meh
+aww
+awww
+sooo
+noooo
+yesss
+bruh
+bro
+sus
+yeet
+dm
+dms
+irl
+fyi
+eta
+asap
+rip
+gg
+wfh
+tldr
+ama
+eli5
+nvm
+ikr
+ffs
+gtfo
+stfu
+tysm
+bf
+gf
+hbu
+wbu
+wyd
+hmu
+ofc
+obv
+tho
+thru
+til
+cuz
+coz
+ig
+af
+lil
+
+## acronyms in capitals
+TBH
+IDK
+NFS
+NASA
+SSD
+HDD
+USB
+VPN
+DNS
+SSH
+CPU
+GPU
+AMD
+KDE
+TLS
+DHCP
+OPNsense
+GPL
+URL
+API
+WHM
+RMM
+ETA
+AKA
+DIY
+PSU
+NVMe
+RTX
+HDMI
+
+## tech words
+nginx
+systemd
+ssh
+scp
+rsync
+grep
+sudo
+chmod
+Kubuntu
+openSUSE
+Tumbleweed
+Gentoo
+Debian
+Ubuntu
+Jellyfin
+Plex
+Docker
+Portainer
+Unbound
+AdGuard
+cPanel
+CloudLinux
+ffmpeg
+yt-dlp
+ok google
+Wayland
+btrfs
+ext4
+xfs
+AppImage
+Flatpak
+Firefox
+GitHub
+README
+changelog
+repo
+repos
+cron
+crontab
+localhost
+Vaultwarden
+Nextcloud
+Tailscale
+WireGuard
+Mullvad
+Proxmox
+TrueNAS
+Synology
+iptables
+ufw
+Cloudflare
+Discord
+WhatsApp
+TikTok
+YouTube
+iPhone
+iPad
+iOS
+macOS
+Pixel
+Gboard
+Thinkpad	ThinkPad
+Ryzen
+Keychron
+
+## names and places
+Brayden
+Aiden
+Siobhan
+Nguyen
+Patel
+Kowalski
+Rammstein
+Kubernetes
+Atlanta
+Walmart
+Costco
+Kroger
+Chick-fil-A
+Publix
+Xfinity
+
+## names in a sentence
+my friend Kaylin is here
+email me at pat.smith@gmail.com
+check example.net/wich
+
+## sentences
+see you on the 15th
+my birthday is the 3rd of May
+meet at 5pm or 6ish
+i'll be there at 7:30pm
+it costs $20 and takes 2hrs
+I have 2 dogs and 3 cats
+call me asap pls
+i dont know	i don't know
+i cant do that	i can't do that
+i wont go	i won't go
+its fine
+im here	i'm here
+ill be there
+id say so
+youre right	you're right
+theyre here	they're here
+thats it	that's it
+whats up	what's up
+isnt it	isn't it
+didnt see	didn't see
+couldnt go	couldn't go
+wouldnt do	wouldn't do
+shouldnt be	shouldn't be
+wasnt me	wasn't me
+havent seen	haven't seen
+hasnt been	hasn't been
+doesnt work	doesn't work
+youll see	you'll see
+ive been	i've been
+weve been	we've been
+theres one	there's one
+heres one	here's one
+lets go
+hes here	he's here
+shes here	she's here
+I met Dmitri and Siobhan yesterday
+ask Zhai about it
+we flew to Hilo last week
+the Publix on 5th Ave
+I use OPNsense and nginx
+her name is Xochitl
+hows it going	how's it going
+whats the plan for the 4th	what's the plan for the 4th
+ill see you at 7ish on the 21st
+the 15th, 16th, and 17th
+1st, 2nd, 3rd.
+it's my 30th bday
+im 6ft tall and 180lbs	i'm 6ft tall and 180lbs
+see teh 2nd one	see the 2nd one
+he said "teh" to me	he said "the" to me
+(teh end)	(the end)
+wait...waht	wait...what
+wait... waht	wait... what
+yes/no
+his/her
+9am-5pm
+mon-fri
+go to github.com/foo/bar.git
+cd /usr/local/bin
+run sudo apt-get install nginx
+its in ~/.config/nvim
+set FOO=bar
+use --help or -h
+#teh #wich
+@teh
+teh.	the.
+teh,	the,
+teh!	the!
+teh?	the?
+teh:	the:
+teh;	the;
+index.html
+foo.tar.gz
+version 2.0rc1
+192.168.1.50:8080
+localhost:3000
+10:30am
+3pm.
+50%
+5% off
+#1
+no. 1
+e.g. this
+i.e. that
+a.m.
+U.S.A.
+Ph.D.
+Mr. Smyth
+St. Louis
+Dr. Patel
+vs.
+etc.
+omg lol
+ok thx bye
+k thx
+lmao ur funny
+idk tbh
+ty so much
+np!
+yw :)
+u there?
+r u ok
+wyd tn
+its ok
+brb 5 min
+ngl thats wild	ngl that's wild
+heyyy
+hiiii
+soooo good
+yesssss
+nooooo
+loooove it
+whyyyy
+omgggg
+ahhhhh
+hahahahaha
+lolol
+xoxo
+mmmm
+zzzz
+grrrr
+don't
+can't
+won't
+shouldn't've
+y'all're
+rock n roll
+Rock 'n' Roll
+the '90s
+the 90's
+80's music
+the boys' room
+Chris' car
+Jess's car
+goin' home
+nothin' much
+'hello'
+'teh'	'the'
+THIS IS FINE
+I DONT CARE	I DON'T CARE
+TLDR
+THe end	The end
+hELLO	hello
+WiFi
+Wi-Fi
+eBay
+iphone	iPhone
+Iphone	iPhone
+ipad	iPad
+youtube	YouTube
+Youtube	YouTube
+facebook	Facebook
+monday	Monday
+on tuesday	on Tuesday
+in january	in January
+in march
+may be
+christmas	Christmas
+america	America
+english	English
+german	German
+atlanta	Atlanta
+new york	new York
+mcdonalds	McDonald's
+mcdonald's	McDonald's
+walmart	Walmart
+well-knwon	well-known
+e-mial	e-mail
+x-ray
+t-shirt
+t-shirts
+self-hosted
+long-term
+half-assed
+mother-in-law
+covid-19
+a b c d
+plan b
+vitamin c
+i think i am
+an mp3 file
+a 2.5gbe card
+the rtx 4090
+ryzen 7 2700	Ryzen 7 2700
+rx 6600
+usb-c
+ddr4 ram
+on the 15th of march
+every 3rd day
+2x4
+4x4 truck
+size 10.5
+5'10"
+6'
+12"
+72°F
+100°
+50/50
+9/11
+1/2 cup
+2tbsp
+3tsp
+1 lb
+5lb bag
+5 lbs
+mins
+30 secs
+2 hrs
+yrs
+approx 10
+fb messenger
+insta dm	Insta dm
+ig story
+tiktok	TikTok
+netflix	Netflix
+spotify	Spotify
+paypal	PayPal
+wanna go
+gonna be late
+gotta go
+lemme know
+gimme that
+kinda weird
+dunno man
+c'mon man
+cuz i said so
+bc why not
+wtf is that
+what the fuck
+holy shit
+bullshit
+damn

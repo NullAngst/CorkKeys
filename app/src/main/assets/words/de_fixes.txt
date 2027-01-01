@@ -1,0 +1,57 @@
+# Known misspellings and the word that was meant: misspelling<TAB>right word, one a line. Lower case on the
+# left. Only the ones the corrector can't work out by itself belong here. Add a line when autocorrect keeps
+# missing one.
+addresse	Adresse
+agressiv	aggressiv
+atmosphere	Atmosphäre
+aufjedenfall	auf jeden Fall
+ausversehen	aus Versehen
+bni	bin
+desweiteren	des Weiteren
+ebend	eben
+eigendlich	eigentlich
+entgültig	endgültig
+garkein	gar kein
+garkeine	gar keine
+garkeinen	gar keinen
+garnicht	gar nicht
+garnichts	gar nichts
+hauptsätzlich	hauptsächlich
+hälst	hältst
+immernoch	immer noch
+interresant	interessant
+intressant	interessant
+maschiene	Maschine
+nehmlich	nämlich
+nichtmal	nicht mal
+nähmlich	nämlich
+orginal	Original
+packet	Paket
+packete	Pakete
+projeckt	Projekt
+pupertät	Pubertät
+reperatur	Reparatur
+reperaturen	Reparaturen
+reperieren	reparieren
+rythmus	Rhythmus
+seperat	separat
+standart	Standard
+strohmausfall	Stromausfall
+sylvester	Silvester
+tolleranz	Toleranz
+vieleicht	vielleicht
+villeicht	vielleicht
+vorallem	vor allem
+vorraus	voraus
+vorraussetzung	Voraussetzung
+vorraussichtlich	voraussichtlich
+wahrscheinlig	wahrscheinlich
+warscheinlich	wahrscheinlich
+wiederspiegeln	widerspiegeln
+wiederspiegelt	widerspiegelt
+wiso	wieso
+wärend	während
+wärent	während
+ziehmlich	ziemlich
+zimlich	ziemlich
+zumindestens	zumindest

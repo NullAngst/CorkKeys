@@ -6,64 +6,11 @@
 package io.github.nullangst.corkkeys
 
 import android.content.Context
-import android.os.UserManager
-import java.io.File
-
-/** Where a list of words lives. A file in credential-encrypted storage on the phone, a list in the tests. */
-interface WordStore {
-    /** False until the storage can be read: before the first unlock after a reboot. */
-    val ready: Boolean get() = true
-    fun read(): List<String>
-    fun write(words: Collection<String>)
-}
-
-/**
- * One word per line in the app's normal (credential-encrypted) storage, so it can't be read
- * before the phone has been unlocked once after a reboot. Until then nothing is read or written.
- */
-class FileWordStore(ctx: Context, private val name: String) : WordStore {
-    private val app = ctx.applicationContext ?: ctx
-
-    override val ready: Boolean get() = unlocked()
-
-    private fun unlocked(): Boolean = try {
-        app.getSystemService(UserManager::class.java)?.isUserUnlocked != false
-    } catch (_: Exception) {
-        false
-    }
-
-    override fun read(): List<String> {
-        if (!unlocked()) return emptyList()
-        return try {
-            File(app.filesDir, name).takeIf { it.exists() }?.readLines(Charsets.UTF_8)?.filter { it.isNotBlank() }.orEmpty()
-        } catch (_: Exception) {
-            emptyList()
-        }
-    }
-
-    override fun write(words: Collection<String>) {
-        if (!unlocked()) return
-        try {
-            val f = File(app.filesDir, name)
-            if (words.isEmpty()) {
-                f.delete()
-                return
-            }
-            val tmp = File(app.filesDir, "$name.tmp")
-            tmp.writeText(words.sorted().joinToString("\n", postfix = "\n"), Charsets.UTF_8)
-            if (!tmp.renameTo(f)) {
-                f.delete()
-                tmp.renameTo(f)
-            }
-        } catch (_: Exception) {
-        }
-    }
-}
 
 /**
  * Learned words: a word missing from the lists is kept once it has been typed in full twice,
  * and only while the Privacy page switch is on. Only the word itself is stored. The count of
- * how often a word has been typed stays in memory and is gone when the keyboard closes.
+ * how often a word has been typed stays in memory and is gone when Android stops the keyboard.
  */
 class LearnedWords(private val store: WordStore) {
     private var words: MutableSet<String>? = null
@@ -73,8 +20,12 @@ class LearnedWords(private val store: WordStore) {
     var version = 0
         private set
 
+    /** The set that gets changed and saved, or null while the storage can't be read. */
+    @Synchronized
+    private fun loaded(): MutableSet<String>? = words ?: store.read()?.toMutableSet()?.also { words = it }
+
     /** Read once the storage is ready; before that, an empty set that isn't kept. */
-    fun all(): Set<String> = words ?: store.read().toMutableSet().also { if (store.ready) words = it }
+    fun all(): Set<String> = loaded().orEmpty()
 
     /**
      * A word went into the app as typed, letter by letter. [allowed] is the switch, incognito
@@ -86,7 +37,7 @@ class LearnedWords(private val store: WordStore) {
             return false
         }
         if (known || word.length < 2 || word.length > MAX_LENGTH || !word.all { it.isLetter() || it == '\'' || it == '’' || it == '-' }) return false
-        val set = all() as MutableSet<String>
+        val set = loaded() ?: return false
         if (word in set) return false
         val n = (pending[word] ?: 0) + 1
         if (n < TIMES) {
@@ -101,7 +52,7 @@ class LearnedWords(private val store: WordStore) {
     }
 
     fun remove(word: String) {
-        val set = all() as MutableSet<String>
+        val set = loaded() ?: return
         if (set.remove(word)) {
             store.write(set)
             version++
@@ -121,14 +72,14 @@ class LearnedWords(private val store: WordStore) {
     companion object {
         const val TIMES = 2
         const val MAX_LENGTH = 40
-        const val FILE = "learned_words.txt"
+        const val NAME = "learned_words"
 
         @Volatile
         private var shared: LearnedWords? = null
 
         /** One copy for the keyboard and the settings screens, which run in the same process. */
         fun get(ctx: Context): LearnedWords = shared ?: synchronized(this) {
-            shared ?: LearnedWords(FileWordStore(ctx, FILE)).also { shared = it }
+            shared ?: LearnedWords(EncryptedWordStore(ctx, NAME)).also { shared = it }
         }
     }
 }

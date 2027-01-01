@@ -72,7 +72,16 @@ class KeyboardView(ctx: Context, host: TouchHost) : View(ctx) {
 
     fun dp(v: Float) = v * resources.displayMetrics.density
 
+    /**
+     * Shows [l]. When nothing moved, the keys and the fingers on them are left alone: some apps
+     * restart the field on every letter, and a key already pressed for the next one has to survive that.
+     */
     fun setLayout(l: Layout, f: Frame, rowHeightDp: Float, m: Mode, rows: Int) {
+        if (plan != null && l.id == layout?.id && f == frame && rowHeightDp == rowDp && m == mode && rows == rowsForHeight) {
+            accessibility?.invalidateAll()
+            invalidate()
+            return
+        }
         layout = l
         frame = f
         rowDp = rowHeightDp
@@ -82,6 +91,7 @@ class KeyboardView(ctx: Context, host: TouchHost) : View(ctx) {
     }
 
     fun setFrame(f: Frame) {
+        if (plan != null && f == frame) return
         frame = f
         replan()
     }
@@ -110,9 +120,10 @@ class KeyboardView(ctx: Context, host: TouchHost) : View(ctx) {
 
     override fun getAccessibilityNodeProvider(): AccessibilityNodeProvider? = accessibility ?: super.getAccessibilityNodeProvider()
 
-    fun openPopup(k: PlacedKey) {
+    /** Opens the long-press popup over [k], with the finger at [fingerX]. */
+    fun openPopup(k: PlacedKey, fingerX: Float) {
         val list = if (shift != Shift.State.OFF && k.key.isLetter) Key.shiftPopup(k.key.popup) else k.key.popup
-        popup.show(list, k.box, width.toFloat())
+        popup.show(list, k.box, width.toFloat(), fingerX)
         invalidateOverlay()
     }
 

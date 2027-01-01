@@ -172,6 +172,20 @@ class LayoutTest {
         }
     }
 
+    /** The keyboard view leaves the keys alone when the layout's id hasn't changed, so an id has to say it all. */
+    @Test
+    fun differentKeysHaveDifferentIds() {
+        val every = all() + languages.flatMap { lang ->
+            listOf(
+                Letters.build(Letters.data(lang), false, emojiComma = false),
+                Letters.build(Letters.data(lang), true, emojiComma = false),
+                LayoutSymbols.page1(lang, emojiComma = false),
+                LayoutSymbols.page2(lang, emojiComma = false),
+            )
+        }
+        assertEquals(every.size, every.map { it.id }.toSet().size)
+    }
+
     @Test
     fun actionsAreNeverTyped() {
         assertTrue(Key.isAction(Key.ACTION_SETTINGS))

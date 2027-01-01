@@ -103,7 +103,7 @@ class FloatingKeyboard(ctx: Context, private val host: Host) : LinearLayout(ctx)
 
     private fun move(t: View, left: Int, top: Int) {
         val lp = t.layoutParams as FrameLayout.LayoutParams
-        val w = t.width
+        val w = widthOf(t)
         val h = t.height
         lp.gravity = Gravity.TOP or Gravity.START
         lp.leftMargin = left.coerceIn(safe.left, maxOf(safe.left, safe.right - w))
@@ -119,14 +119,19 @@ class FloatingKeyboard(ctx: Context, private val host: Host) : LinearLayout(ctx)
             ((lp.topMargin - safe.top).toFloat() / freeY).coerceIn(0f, 1f)
     }
 
-    /** Puts the keyboard at a saved position, once it has been measured. */
-    fun place(fx: Float, fy: Float) {
+    /**
+     * The width the keyboard has, or is about to get. Just switched from full width to floating,
+     * the view still has its old one, which leaves no room to move and would put it in the corner.
+     */
+    private fun widthOf(t: View): Int = t.layoutParams.width.takeIf { it > 0 } ?: t.width
+
+    /** Puts the keyboard at a saved position, and once more when its new height is known. */
+    fun place(fx: Float, fy: Float, again: Boolean = true) {
         val t = target ?: return
-        if (t.width == 0 || t.height == 0) {
-            t.post { if (t.width > 0) place(fx, fy) }
-            return
-        }
-        val freeX = (safe.width() - t.width).coerceAtLeast(0)
+        if (again && (t.height == 0 || t.isLayoutRequested)) t.post { place(fx, fy, false) }
+        val w = widthOf(t)
+        if (w == 0 || t.height == 0) return
+        val freeX = (safe.width() - w).coerceAtLeast(0)
         val freeY = (safe.height() - t.height).coerceAtLeast(0)
         move(t, safe.left + (fx * freeX).toInt(), safe.top + (fy * freeY).toInt())
     }

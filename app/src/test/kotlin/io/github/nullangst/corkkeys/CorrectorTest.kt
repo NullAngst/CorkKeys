@@ -159,6 +159,8 @@ class CorrectorTest {
         val c = Corrector(listOf(TestWords.get("en")), TestWords.keys("en"), removed = setOf("help"))
         assertFalse(c.suggest("hel", false, 8).any { it.word == "help" })
         assertTrue("still a real word", c.inList("help"))
+        val split = Corrector(listOf(TestWords.get("en")), TestWords.keys("en"), removed = setOf("week day"))
+        assertTrue("a two-word fix can be removed too", fix(split, "weekbday") != "week day")
     }
 
     @Test
@@ -171,10 +173,88 @@ class CorrectorTest {
     }
 
     @Test
-    fun autocorrectMarginIsOneConstant() {
-        // A made-up word far from anything common stays as typed.
+    fun aMadeUpWordStays() {
         val c = TestWords.corrector("en")
         for (w in listOf("zqxv", "Kristensson", "bfgq", "xyzzy")) assertNull(w, fix(c, w))
-        assertEquals(60f, Corrector.AUTOCORRECT_MARGIN)
+    }
+
+    @Test
+    fun longerWordsNeedLessProof() {
+        for (n in 3 until 12) assertTrue("$n letters", Corrector.margin(n) >= Corrector.margin(n + 1))
+        // A letter short of a less common word, with nothing else near it.
+        val c = TestWords.corrector("en")
+        for ((typed, want) in mapOf("challege" to "challenge", "somewere" to "somewhere", "temperatur" to "temperature", "peopl" to "people"))
+            assertEquals(typed, want, fix(c, typed))
+    }
+
+    @Test
+    fun aWordThatBothEndsAndFixesWhatWasTypedIsAFix() {
+        val c = TestWords.corrector("en")
+        assertEquals("will", fix(c, "wil"))
+        assertTrue("the best correction is always in the list", c.suggest("th", false, 3).any { it.correction })
+    }
+
+    @Test
+    fun aNameIsLeftAlone() {
+        val c = TestWords.corrector("en")
+        fun name(w: String) = c.autocorrection(w, c.suggest(w, false), name = true)
+        for (w in listOf("Siobhanne", "Publixx", "Kowalczyk", "Zhai")) assertNull(w, name(w))
+        assertEquals("only swapped letters are fixed in one", "April", name("Aprli"))
+        // German gives every noun a capital, so there it says nothing.
+        val de = TestWords.corrector("de")
+        assertEquals("Haustür", de.autocorrection("Haustüe", de.suggest("Haustüe", false), name = true))
+    }
+
+    @Test
+    fun capitalsOnPurposeStay() {
+        val c = TestWords.corrector("en")
+        for (w in listOf("TBH", "XKCD", "OPNx", "LaTeX", "sooo", "noooo", "awwww", "I'd've")) assertNull(w, fix(c, w))
+        assertEquals("the apostrophe is still missing", "DON'T", Chars.applyCase("DONT", fix(c, "DONT") ?: ""))
+        assertEquals("The", Chars.applyCase("THe", fix(c, "THe") ?: ""))
+    }
+
+    @Test
+    fun iPhoneKeepsItsSmallLetter() {
+        assertEquals("iPhone", Chars.applyCase("Iphone", "iPhone"))
+        assertEquals("IPHONE", Chars.applyCase("IPHONE", "iPhone"))
+    }
+
+    @Test
+    fun ownersAndApostrophes() {
+        val c = TestWords.corrector("en")
+        for (w in listOf("Jellyfin's", "dogs'", "James'", "goin'", "don’t")) assertTrue(w, c.inList(w))
+        assertEquals("the", fix(c, "teh"))
+        assertEquals("a closing quote is kept", "the'", fix(c, "teh'"))
+        assertNull("more than one of them, not an owner", fix(c, "dinos"))
+    }
+
+    @Test
+    fun knownMisspellingsComeFromTheirList() {
+        val d = Dictionary.build("t", sequenceOf("which\t180\t-", "with\t190\t-"), fixes = listOf("# note", "wich\twhich", "", "broken line"))
+        assertEquals("which", d.knownFix("wich"))
+        assertEquals("which", d.knownFix("Wich"))
+        assertNull(d.knownFix("with"))
+        val c = Corrector(listOf(d), null)
+        assertEquals("which", fix(c, "wich"))
+        val removed = Corrector(listOf(d), null, removed = setOf("which"))
+        assertTrue("a word you removed is never offered", removed.suggest("wich", false).none { it.word == "which" })
+    }
+
+    @Test
+    fun twoWordsRunTogether() {
+        val en = TestWords.corrector("en")
+        for ((typed, want) in mapOf("ofcourse" to "of course", "alot" to "a lot", "thisis" to "this is", "iam" to "i am", "Iwill" to "I will"))
+            assertEquals(typed, want, fix(en, typed))
+        assertNull("a brand is not two words", en.missedSpace("facebook"))
+        assertNull("German makes words this way", TestWords.corrector("de").missedSpace("dasist"))
+        assertEquals("a ver", fix(TestWords.corrector("es"), "aver"))
+    }
+
+    @Test
+    fun whatTheSpellCheckerUnderlines() {
+        val c = TestWords.corrector("en")
+        for (w in listOf("teh", "definately", "wich", "recieve")) assertTrue(w, c.looksWrong(w))
+        for (w in listOf("the", "The", "don’t", "Jellyfin's", "well-known", "TBH", "OPNsense", "systemd", "lol", "fuck")) assertFalse(w, c.looksWrong(w))
+        assertTrue("one bad half is enough", c.looksWrong("well-knwon"))
     }
 }

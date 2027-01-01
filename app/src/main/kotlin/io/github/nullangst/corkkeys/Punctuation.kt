@@ -41,8 +41,11 @@ object Punctuation {
     /** The keyboard added a space after a word, and [c] is typed next: should the space go? */
     fun pullsBack(c: Char): Boolean = c in PULL_BACK
 
-    /** Picking a suggestion adds a space only when the text after the cursor doesn't start with one. */
-    fun spaceAfterPick(after: CharSequence?): Boolean = after.isNullOrEmpty() || !after[0].isWhitespace()
+    /**
+     * Picking a suggestion adds a space, unless the text after the cursor starts with one or with
+     * punctuation that sits right after a word: fixing "helo" in "helo, you" gives "hello, you".
+     */
+    fun spaceAfterPick(after: CharSequence?): Boolean = after.isNullOrEmpty() || !after[0].isWhitespace() && !pullsBack(after[0])
 
     /** A swiped word gets a space before it unless the cursor is at the start or after an opener. */
     fun spaceBeforeSwipe(before: CharSequence?): Boolean {

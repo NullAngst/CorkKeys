@@ -12,12 +12,12 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ShortcutsTest {
-    private class MemoryStore(var ready_: Boolean = true) : WordStore {
+    private class MemoryStore(var ready: Boolean = true) : WordStore {
         var lines = listOf<String>()
-        override val ready: Boolean get() = ready_
-        override fun read(): List<String> = if (ready_) lines else emptyList()
-        override fun write(words: Collection<String>) {
-            if (ready_) lines = words.sorted()
+        override fun read(): List<String>? = if (ready) lines else null
+        override fun write(words: Collection<String>): Boolean {
+            if (ready) lines = words.sorted()
+            return ready
         }
     }
 
@@ -70,11 +70,12 @@ class ShortcutsTest {
 
     @Test
     fun lockedStorageIsNotCachedEmpty() {
-        val store = MemoryStore(ready_ = false)
+        val store = MemoryStore(ready = false)
         store.lines = listOf("brb\tbe right back")
         val s = Shortcuts(store)
         assertNull("nothing before the first unlock", s.find("brb"))
-        store.ready_ = true
+        assertFalse("and nothing is saved over what is there", s.put("omw", "on my way"))
+        store.ready = true
         assertEquals("be right back", s.find("brb"))
     }
 

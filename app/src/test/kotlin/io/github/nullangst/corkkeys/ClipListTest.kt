@@ -21,6 +21,7 @@ class ClipListTest {
         l.add("a", 3)
         assertEquals(listOf("a", "b"), l.items.map { it.text })
         assertFalse("blank copies are skipped", l.add("  ", 4))
+        assertFalse("and so is a whole log file", l.add("x".repeat(ClipList.MAX_LENGTH + 1), 5))
     }
 
     @Test
@@ -33,6 +34,36 @@ class ClipListTest {
         assertEquals(listOf("pinned", "new", "old"), l.shown(hour).map { it.text })
         assertEquals(listOf("pinned", "new"), l.shown(hour + 1).map { it.text })
         assertEquals(listOf("pinned"), l.shown(hour * 3).map { it.text })
+    }
+
+    @Test
+    fun aNewCopyDropsTheOnesWhoseHourIsUp() {
+        val l = ClipList(5)
+        l.add("old", 0)
+        l.add("new", hour + 1)
+        assertEquals("gone without the panel ever being opened", listOf("new"), l.items.map { it.text })
+    }
+
+    @Test
+    fun knowsWhenTheNextHourIsUp() {
+        val l = ClipList(5)
+        assertEquals(null, l.nextExpiry())
+        l.add("pinned", 5)
+        l.pin(l.items[0], true)
+        assertEquals("pinned clips never run out", null, l.nextExpiry())
+        l.add("a", 10)
+        l.add("b", 20)
+        assertEquals(10 + hour, l.nextExpiry())
+    }
+
+    @Test
+    fun pinningAClipThatJustRanOutKeepsIt() {
+        val l = ClipList(5)
+        l.add("a", 0)
+        val shown = l.shown(hour).single()
+        l.expire(hour + 1)
+        l.pin(shown, true)
+        assertEquals(listOf("a"), l.shown(hour * 3).map { it.text })
     }
 
     @Test

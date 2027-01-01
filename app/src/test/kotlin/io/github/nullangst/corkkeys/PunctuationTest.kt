@@ -58,7 +58,8 @@ class PunctuationTest {
         assertTrue(Punctuation.spaceAfterPick(""))
         assertTrue(Punctuation.spaceAfterPick(null))
         assertTrue(Punctuation.spaceAfterPick("next"))
-        assertTrue(Punctuation.spaceAfterPick(","))
+        assertTrue(Punctuation.spaceAfterPick("(aside)"))
+        for (after in listOf(", you", ".", "!", ")")) assertFalse("no space in front of $after", Punctuation.spaceAfterPick(after))
         assertFalse("there is one already", Punctuation.spaceAfterPick(" next"))
         assertFalse(Punctuation.spaceAfterPick("\nnext"))
     }

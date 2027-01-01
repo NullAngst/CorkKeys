@@ -8,6 +8,8 @@ package io.github.nullangst.corkkeys
 import android.content.ClipDescription
 import android.content.ClipboardManager
 import android.content.Context
+import android.os.Handler
+import android.os.Looper
 import java.util.Base64
 
 /** One copied piece of text. [time] is wall-clock milliseconds, so expiry survives a restart. */
@@ -23,7 +25,8 @@ class ClipList(var keep: Int) {
 
     /** Adds a copy. The same text copied again moves to the top instead of appearing twice. */
     fun add(text: String, now: Long): Boolean {
-        if (text.isBlank()) return false
+        if (text.isBlank() || text.length > MAX_LENGTH) return false
+        expire(now)
         val old = items.firstOrNull { it.text == text }
         if (old != null) items.remove(old)
         items.add(0, Clip(text, now, old?.pinned == true))
@@ -37,14 +40,19 @@ class ClipList(var keep: Int) {
     /** Drops unpinned clips older than [EXPIRY_MS]. Returns true when anything went. */
     fun expire(now: Long): Boolean = items.removeAll { !it.pinned && now - it.time > EXPIRY_MS }
 
+    /** When the next unpinned clip's hour is up, or null with none left. */
+    fun nextExpiry(): Long? = items.filter { !it.pinned }.minOfOrNull { it.time }?.plus(EXPIRY_MS)
+
     /** What the panel shows: pinned clips first, then the rest, newest first in each. */
     fun shown(now: Long): List<Clip> {
         expire(now)
         return items.filter { it.pinned } + items.filter { !it.pinned }
     }
 
+    /** Pinning one whose hour ran out while the panel showed it brings it back. */
     fun pin(clip: Clip, on: Boolean) {
         clip.pinned = on
+        if (on && clip !in items) items.add(0, clip)
     }
 
     fun delete(clip: Clip) {
@@ -62,6 +70,9 @@ class ClipList(var keep: Int) {
         /** Gboard's default: unpinned clips go after an hour. */
         const val EXPIRY_MS = 60L * 60L * 1000L
         const val MAX_IN_MEMORY = 200
+
+        /** Longer copies are not kept: a few whole log files would fill the keyboard's memory. */
+        const val MAX_LENGTH = 100_000
 
         /** One clip per line: pinned flag, time, then the text in base64 so newlines survive. */
         fun encode(clips: List<Clip>): String = clips.joinToString("\n") {
@@ -99,7 +110,12 @@ class ClipboardHistory private constructor(ctx: Context) {
     private val store = ClipStore(app, FILE)
     val list = ClipList(prefs.clipKeep)
     private var loaded = false
+
+    /** The last save failed (the phone was locked), so the file is behind. */
+    private var unsaved = false
     private var listening: ClipboardManager? = null
+    private val main = Handler(Looper.getMainLooper())
+    private val expiryDue = Runnable { tidy() }
 
     /** Asked on every copy: is the keyboard incognito right now? */
     var incognito: () -> Boolean = { prefs.incognito }
@@ -109,9 +125,41 @@ class ClipboardHistory private constructor(ctx: Context) {
 
     private val listener = ClipboardManager.OnPrimaryClipChangedListener { onCopy() }
 
-    /** Starts or stops listening to match the switch. */
+    /**
+     * Starts or stops listening to match the switch. Runs every time the keyboard opens, so clips
+     * whose hour ran out while the phone slept go then, from the saved file too.
+     */
     fun sync() {
-        if (prefs.clipHistory) start() else stop()
+        if (prefs.clipHistory) {
+            start()
+            tidy()
+        } else {
+            stop()
+        }
+    }
+
+    /** The keyboard service is going away: let go of it. */
+    fun detach() {
+        changed = null
+        incognito = { prefs.incognito }
+    }
+
+    /** Drops clips whose hour is up, saves that, and comes back when the next one is due. */
+    private fun tidy() {
+        load()
+        if (list.expire(System.currentTimeMillis())) {
+            save()
+            changed?.invoke()
+        } else if (unsaved) {
+            save()
+        }
+        schedule()
+    }
+
+    private fun schedule() {
+        main.removeCallbacks(expiryDue)
+        val due = list.nextExpiry() ?: return
+        main.postDelayed(expiryDue, (due - System.currentTimeMillis()).coerceAtLeast(0) + EXPIRY_SLACK_MS)
     }
 
     private fun start() {
@@ -125,6 +173,7 @@ class ClipboardHistory private constructor(ctx: Context) {
     private fun stop() {
         listening?.removePrimaryClipChangedListener(listener)
         listening = null
+        main.removeCallbacks(expiryDue)
     }
 
     private fun onCopy() {
@@ -133,11 +182,11 @@ class ClipboardHistory private constructor(ctx: Context) {
             val cm = listening ?: return
             val clip = cm.primaryClip ?: return
             if (sensitive(clip.description)) return
-            if (clip.itemCount == 0) return
-            val text = clip.getItemAt(0).coerceToText(app)?.toString() ?: return
+            val text = Paste.textOf(clip)?.toString() ?: return
             load()
             if (list.add(text, System.currentTimeMillis())) {
                 save()
+                schedule()
                 changed?.invoke()
             }
         } catch (_: Exception) {
@@ -165,10 +214,19 @@ class ClipboardHistory private constructor(ctx: Context) {
     fun save() {
         // Until the saved clips have been read, writing would throw them away.
         if (!loaded) load()
-        if (!loaded) return
+        if (!loaded) {
+            unsaved = true
+            return
+        }
         list.keep = prefs.clipKeep
+        list.expire(System.currentTimeMillis())
         val keep = list.toSave()
-        if (keep.isEmpty()) store.delete() else store.write(ClipList.encode(keep))
+        if (keep.isEmpty()) {
+            store.delete()
+            unsaved = false
+        } else {
+            unsaved = !store.write(ClipList.encode(keep))
+        }
     }
 
     fun shown(): List<Clip> {
@@ -199,10 +257,14 @@ class ClipboardHistory private constructor(ctx: Context) {
         stop()
         list.items.clear()
         store.delete()
+        unsaved = false
     }
 
     companion object {
         const val FILE = "clips.bin"
+
+        /** Checked just after an hour is up, not on the dot, so the clip has really run out by then. */
+        private const val EXPIRY_SLACK_MS = 1000L
 
         @Volatile
         private var shared: ClipboardHistory? = null

@@ -17,12 +17,12 @@ On a new install, nothing you type is written anywhere. The word you are typing 
 | Settings | Always | Device-protected storage | Your switches and choices. No typed text. |
 | Learned words | Only with "Learn new words" on (off by default) | Credential-encrypted storage | The words themselves. Never what came before or after them, when you typed them, or how often. |
 | Common words | Only with "Learn my common words" on (off by default) | Memory, plus an encrypted file in credential-encrypted storage | Up to 2000 words with a count of how often you used each, fading by half every three weeks, and the day each was last used. Never the order of words or what came around them. |
-| Removed words | When you long-press a suggestion to remove it | Credential-encrypted storage | The words themselves, so they stay removed. |
+| Removed words | When you long-press a suggestion to remove it | Credential-encrypted storage | The words and emoji themselves, so they stay removed. |
 | Clipboard history | Only with "Clipboard history" on (off by default) | Memory, plus an encrypted file in credential-encrypted storage | Text you copied: pinned clips, and as many of the newest as "Saved across restarts" says (5 by default). |
 | Text shortcuts | When you add one in settings | Credential-encrypted storage | Each shortcut and the text it stands for, exactly as you typed them. |
 | Recent emoji and skin tones | When you use the emoji board | Memory only | Which emoji you used last and the tone you picked for each. Gone when the keyboard restarts. |
 
-A word is learned only after you type it in full twice, letter by letter. The count of how often a word has been typed is kept in memory only and is gone when the keyboard closes. Turning "Learn new words" off deletes the learned words.
+A word is learned only after you type it in full twice, letter by letter. The count of how often a word has been typed is kept in memory only and is gone when Android stops the keyboard. Turning "Learn new words" off deletes the learned words.
 
 Both word lists can be viewed and deleted in settings, under "Learned and removed words".
 
@@ -45,7 +45,7 @@ A Paste press first asks the app to paste, the same as the app's own Paste menu 
 Switch it on on the Privacy page and CorkKeys listens for copies. Android only lets the keyboard in use read the clipboard while another app is in front, which is what makes this work, and it's also why history only fills while CorkKeys is your keyboard.
 
 - Every copy goes into memory. Unpinned clips are dropped after an hour, the same as Gboard. Pinned clips stay until you delete them.
-- "Saved across restarts" picks how many of the newest unpinned clips are also written to storage, so a reboot doesn't lose them: none, 1, 3, 5, 10, 20 or 50, with 5 to start. Pinned clips are always saved. A saved clip still goes after its hour unless pinned.
+- "Saved across restarts" picks how many of the newest unpinned clips are also written to storage, so a reboot doesn't lose them: none, 1, 3, 5, 10, 20 or 50, with 5 to start. Pinned clips are always saved. A saved clip still goes after its hour unless pinned. If Android has stopped the keyboard or the phone is locked at that moment, the clip leaves the file the next time the keyboard opens.
 - The saved file sits in credential-encrypted storage, unreadable until the phone's first unlock after a reboot, and its contents are encrypted again with AES-256-GCM. The key lives in Android's Keystore: it can't be copied off the phone and only works while the phone is unlocked. Until it can be used, history stays in memory and the file is left alone.
 - Copies an app marks sensitive with Android's `EXTRA_IS_SENSITIVE` are never recorded. Password managers mark passwords this way. An app that doesn't mark them leaves that to you: delete the clip, or keep history off.
 - Nothing is recorded while incognito, whether you switched it on or the app asked for it.

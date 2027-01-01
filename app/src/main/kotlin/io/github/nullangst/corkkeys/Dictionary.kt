@@ -33,6 +33,8 @@ class Dictionary private constructor(
     private val nextSibling: IntArray,
     private val nodeWord: IntArray,
     private val nodeMax: ByteArray,
+    /** Misspellings whose right word no sum of typos finds: "calender" is "calendar". Lower case to fix. */
+    private val fixes: Map<String, String>,
 ) {
     val size: Int get() = freqs.size
     val nodes: Int get() = nodeChar.size
@@ -40,6 +42,9 @@ class Dictionary private constructor(
     fun word(id: Int): String = String(text, start[id], start[id + 1] - start[id])
     fun frequency(id: Int): Int = freqs[id].toInt() and 0xFF
     fun offensive(id: Int): Boolean = flags[id].toInt() and FLAG_OFFENSIVE != 0
+
+    /** What [typed] is a known misspelling of, or null. */
+    fun knownFix(typed: String): String? = fixes[typed.lowercase()]
 
     // The trie, for Corrector and SwipeDecoder. Node 0 is the root and holds no letter.
     fun child(node: Int): Int = firstChild[node]
@@ -151,7 +156,7 @@ class Dictionary private constructor(
             start[words] = textLen
         }
 
-        fun build(): Dictionary {
+        fun build(fixes: Map<String, String>): Dictionary {
             val max = ByteArray(nodes)
             // Children are always made after their parent, so going backwards visits every child first.
             for (n in nodes - 1 downTo 0) {
@@ -165,7 +170,7 @@ class Dictionary private constructor(
             return Dictionary(
                 language,
                 text.copyOf(textLen), start.copyOf(words + 1), freqs.copyOf(words), flags.copyOf(words),
-                nodeChar.copyOf(nodes), firstChild.copyOf(nodes), nextSibling.copyOf(nodes), nodeWord.copyOf(nodes), max,
+                nodeChar.copyOf(nodes), firstChild.copyOf(nodes), nextSibling.copyOf(nodes), nodeWord.copyOf(nodes), max, fixes,
             )
         }
     }
@@ -175,20 +180,28 @@ class Dictionary private constructor(
 
         /**
          * Builds from lines of "word<TAB>frequency<TAB>flag". [extra] lines are merged in after
-         * the main list. Blank and malformed lines are skipped.
+         * the main list, and the ones flagged "x" are words to leave out of it. [fixes] are lines of
+         * "misspelling<TAB>right word". Blank and malformed lines are skipped.
          */
-        fun build(language: String, lines: Sequence<String>, extra: Sequence<String> = emptySequence()): Dictionary {
+        fun build(
+            language: String, lines: Sequence<String>, extra: List<String> = emptyList(), fixes: List<String> = emptyList(),
+        ): Dictionary {
             val b = Builder(language)
-            for (seq in listOf(lines, extra)) for (line in seq) {
+            val out = extra.filter { it.endsWith("\tx") && it[0] != '#' }.mapTo(HashSet()) { it.substringBefore('\t') }
+            for (seq in listOf(lines, extra.asSequence())) for (line in seq) {
                 if (line.isEmpty() || line[0] == '#') continue
                 val t1 = line.indexOf('\t')
                 if (t1 <= 0) continue
                 val t2 = line.indexOf('\t', t1 + 1)
                 val f = (if (t2 < 0) line.substring(t1 + 1) else line.substring(t1 + 1, t2)).trim().toIntOrNull() ?: continue
                 val flag = if (t2 < 0) "" else line.substring(t2 + 1).trim()
-                b.add(line.substring(0, t1), f, flag == "o")
+                val word = line.substring(0, t1)
+                if (word !in out) b.add(word, f, flag == "o")
             }
-            return b.build()
+            return b.build(
+                fixes.filter { it.isNotEmpty() && it[0] != '#' && '\t' in it }
+                    .associate { it.substringBefore('\t').lowercase() to it.substringAfter('\t').trim() },
+            )
         }
 
         /** Reads a list that may or may not be gzipped, going by the first two bytes. */
@@ -200,14 +213,12 @@ class Dictionary private constructor(
             return if (gz) GZIPInputStream(b, 1 shl 16) else b
         }
 
-        fun read(language: String, list: InputStream, extra: InputStream?): Dictionary {
+        fun read(language: String, list: InputStream, extra: InputStream?, fixes: InputStream? = null): Dictionary {
             val main = BufferedReader(InputStreamReader(unpacked(list), Charsets.UTF_8), 1 shl 16)
-            val more = extra?.let { BufferedReader(InputStreamReader(it, Charsets.UTF_8)) }
-            main.use { m ->
-                val extraLines = more?.use { it.readLines() }.orEmpty()
-                return build(language, m.lineSequence(), extraLines.asSequence())
-            }
+            main.use { m -> return build(language, m.lineSequence(), small(extra), small(fixes)) }
         }
+
+        private fun small(file: InputStream?): List<String> = file?.bufferedReader(Charsets.UTF_8)?.use { it.readLines() }.orEmpty()
 
         /** A small list of the user's own learned words, which count as real words. */
         fun ofWords(language: String, words: Collection<String>, freq: Int): Dictionary =
@@ -230,11 +241,19 @@ object Dictionaries {
 
     fun get(language: String): Dictionary? = loaded[language]
 
-    /** Starts loading [languages] that aren't loaded yet; [ready] runs on the worker thread after each. */
+    /**
+     * Starts loading [languages] that aren't loaded yet; [ready] runs on the worker thread after
+     * each. A list someone else is already loading counts too: [ready] runs once it is there.
+     */
     fun load(ctx: Context, languages: Collection<String>, ready: () -> Unit) {
         val app = ctx.applicationContext ?: ctx
         for (lang in languages) {
-            if (loaded.containsKey(lang) || !loading.add(lang)) continue
+            if (loaded.containsKey(lang)) continue
+            if (!loading.add(lang)) {
+                // One worker thread, so this runs after the load that is queued or under way.
+                worker.execute(ready)
+                continue
+            }
             worker.execute {
                 try {
                     // Android's packaging can store a .gz asset under its name without .gz,
@@ -244,12 +263,7 @@ object Dictionaries {
                     } catch (_: IOException) {
                         app.assets.open("words/$lang.txt")
                     }
-                    val extra = try {
-                        app.assets.open("words/${lang}_extra.txt")
-                    } catch (_: Exception) {
-                        null
-                    }
-                    loaded[lang] = Dictionary.read(lang, list, extra)
+                    loaded[lang] = Dictionary.read(lang, list, optional(app, "words/${lang}_extra.txt"), optional(app, "words/${lang}_fixes.txt"))
                     failed.remove(lang)
                 } catch (_: Throwable) {
                     // An OutOfMemoryError lands here too: the keyboard keeps working without suggestions.
@@ -260,6 +274,13 @@ object Dictionaries {
                 ready()
             }
         }
+    }
+
+    /** A file not every language has. */
+    private fun optional(app: Context, name: String): InputStream? = try {
+        app.assets.open(name)
+    } catch (_: IOException) {
+        null
     }
 
     /** Lets go of every list but [keep], so turning suggestions off frees the memory. */

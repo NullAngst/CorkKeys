@@ -22,12 +22,18 @@ interface TouchHost {
     fun tap(k: PlacedKey)
     fun popupPicked(text: String)
 
+    /** A long-press popup just opened. */
+    fun popupOpened()
+
     /** Long-press on a key that has no popup: space opens the language menu, comma opens settings. */
     fun longPress(k: PlacedKey): Boolean
     fun backspaceRepeat()
     fun cursor(steps: Int)
     fun selectWords(words: Int)
     fun deleteSelectedWords()
+
+    /** Android took the touch away mid-slide: nothing gets deleted. */
+    fun cancelSelectedWords()
 
     fun swipeAllowed(): Boolean
     fun swipeMoved(x: Float, y: Float)
@@ -39,7 +45,8 @@ interface TouchHost {
  * a space bar slide or a backspace slide.
  *
  * A key types when its finger lifts. When a second finger lands while the first is still down,
- * the first key types right away, so fast two-thumb typing comes out in order. Shift acts on the
+ * the first key types right away, space, enter and backspace included, so fast two-thumb typing
+ * comes out in order. Shift acts on the
  * press, so holding it while tapping a letter gives a capital.
  */
 class Touch(private val view: KeyboardView, private val host: TouchHost) {
@@ -81,7 +88,9 @@ class Touch(private val view: KeyboardView, private val host: TouchHost) {
         }
         if (k.key.popup.isNotEmpty() && k.key.kind == Kind.CHAR && !k.key.longPressSettings) {
             host.released()
-            view.openPopup(k)
+            // Where the finger is now: the pick counts how far it slides from here.
+            view.openPopup(k, p.xs[p.n - 1])
+            host.popupOpened()
             p.mode = Mode.POPUP
             return@Runnable
         }
@@ -103,6 +112,7 @@ class Touch(private val view: KeyboardView, private val host: TouchHost) {
     }
 
     fun cancelAll() {
+        val sliding = pointers.values.any { it.mode == Mode.BACKSPACE }
         handler.removeCallbacks(longPress)
         handler.removeCallbacks(repeatTick)
         longPressFor = null
@@ -110,6 +120,7 @@ class Touch(private val view: KeyboardView, private val host: TouchHost) {
         pointers.clear()
         view.closePopup()
         host.released()
+        if (sliding) host.cancelSelectedWords()
     }
 
     fun onTouchEvent(e: MotionEvent): Boolean {
@@ -120,11 +131,16 @@ class Touch(private val view: KeyboardView, private val host: TouchHost) {
                 val x = e.getX(i)
                 val y = e.getY(i)
                 val k = plan.find(x, y) ?: return true
-                // Rolling typing: a key still held types now, before the new one.
-                for (other in pointers.values) {
-                    if (other.mode == Mode.PRESS && other.key.key.kind == Kind.CHAR) {
-                        host.tap(other.key)
+                // Rolling typing: a key still held types now, before the new one, and a backspace slide
+                // deletes what it selected. Over a copy: space and enter can go back to the letters,
+                // which clears the list.
+                for (other in pointers.values.toList()) {
+                    if (other.mode == Mode.BACKSPACE) {
                         other.mode = Mode.DONE
+                        host.deleteSelectedWords()
+                    } else if (other.mode == Mode.PRESS && other.key.key.kind in ROLLS) {
+                        other.mode = Mode.DONE
+                        host.tap(other.key)
                     }
                 }
                 val p = Pointer(e.getPointerId(i), k, x, y)
@@ -267,6 +283,9 @@ class Touch(private val view: KeyboardView, private val host: TouchHost) {
         const val REPEAT_FAST_MS = 35L
         const val REPEAT_FAST_AFTER = 8
         const val CURSOR_STEP_DP = 12f
+
+        /** Keys that type early when the next finger lands. Not the page keys, which would change the keys under it. */
+        private val ROLLS = setOf(Kind.CHAR, Kind.SPACE, Kind.ENTER, Kind.BACKSPACE)
 
         /** Time since boot, the clock MotionEvent uses. */
         fun now(): Long = SystemClock.uptimeMillis()

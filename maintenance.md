@@ -37,6 +37,7 @@ Before each release, and after an Android update on your own phone:
 3. Rotate mid-word, in portrait and landscape, with gesture and three-button navigation. Keys should fill the width and stay clear of the navigation bar.
 4. Swipe a few sentences. Try the editing panel, one-handed on both sides, the floating keyboard, all the heights.
 4.5. Long-press the comma, slide to emoji, type a few, try a skin tone and a flag, and backspace them. Switch on clipboard history, copy a few things in another app, then paste one from the history button, pin one, and restart the phone to see the saved ones come back. Search for an emoji from the magnifier, type "pizza" in a text field and tap the emoji in the strip, and add a shortcut in settings and use it.
+4.6. With suggestions on, type half a word, open the editing panel, press the left arrow and type a letter: it has to go in at the cursor. Then turn off "Two languages at once", switch language from the space bar menu and swipe a word without leaving the field.
 5. Paste in a plain text field, Chrome, Firefox and a terminal app (Termux uses the fallback path).
 6. Reboot, and type the lock screen PIN with CorkKeys before unlocking.
 7. Turn on TalkBack and type a word by sliding and lifting.
@@ -100,4 +101,4 @@ Unicode puts out a new emoji version about once a year, usually in September. Ph
 
 ## 8. Release
 
-Follow "Making a release" in the README. Add an entry to `changes.md` first.
+Follow "Making a release" in the README. Add an entry to `CHANGELOG.md` first, in the [Better Changelogs](https://github.com/NullAngst/Better_Changelogs) format.

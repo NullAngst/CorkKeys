@@ -70,6 +70,14 @@ object EmojiData {
             emptyList()
         }.also { cached = it }
     }
+
+    @Volatile
+    private var drawable: Set<String>? = null
+
+    /** Every emoji [load] kept, as a set for quick membership tests. Built once. */
+    fun all(ctx: Context): Set<String> = drawable ?: load(ctx)
+        .flatMap { g -> g.entries.map { it.emoji } }
+        .toHashSet().also { drawable = it }
 }
 
 /**
@@ -94,9 +102,13 @@ class EmojiRecents {
     private val recent = ArrayList<String>()
     private val tone = HashMap<String, String>()
 
+    /** True while nothing should be remembered: incognito and password fields. */
+    var paused: () -> Boolean = { false }
+
     val list: List<String> get() = recent
 
     fun used(emoji: String) {
+        if (paused()) return
         recent.remove(emoji)
         recent.add(0, emoji)
         while (recent.size > MAX) recent.removeAt(recent.size - 1)

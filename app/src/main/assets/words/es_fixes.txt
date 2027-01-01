@@ -1,0 +1,42 @@
+# Known misspellings and the word that was meant: misspelling<TAB>right word, one a line. Lower case on the
+# left. Only the ones the corrector can't work out by itself belong here. Add a line when autocorrect keeps
+# missing one.
+ahiga	haya
+ahy	ahí
+almoada	almohada
+almuada	almohada
+apesar	a pesar
+aser	hacer
+atraves	a través
+aveces	a veces
+bueníssimo	buenísimo
+conciente	consciente
+derepente	de repente
+derrepente	de repente
+desicion	decisión
+dijistes	dijiste
+enfin	en fin
+enserio	en serio
+entonses	entonces
+exelente	excelente
+exelentes	excelentes
+felis	feliz
+fuistes	fuiste
+grasias	gracias
+haci	así
+haiga	haya
+hicistes	hiciste
+hisiste	hiciste
+necesitto	necesito
+nesecito	necesito
+nesesito	necesito
+nose	no sé
+osea	o sea
+porfavor	por favor
+talvez	tal vez
+tanbien	también
+tmbien	también
+travez	través
+vesino	vecino
+vien	bien
+zanaoria	zanahoria

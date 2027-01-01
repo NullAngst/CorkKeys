@@ -28,6 +28,7 @@ class ShortcutsActivity : Activity() {
         list = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         scroll = ScrollView(this).apply { addView(list) }
         setContentView(scroll)
+        Ui.hideFromRecents(this)
     }
 
     override fun onResume() {
@@ -128,7 +129,11 @@ class ShortcutsActivity : Activity() {
                 error.visibility = View.VISIBLE
                 return@setOnClickListener
             }
-            all.put(k, t, key)
+            if (!all.put(k, t, key)) {
+                error.text = str(R.string.shortcuts_not_saved)
+                error.visibility = View.VISIBLE
+                return@setOnClickListener
+            }
             dlg.dismiss()
             build()
         }

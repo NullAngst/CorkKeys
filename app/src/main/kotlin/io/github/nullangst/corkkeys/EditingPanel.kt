@@ -160,9 +160,12 @@ class EditingPanel(ctx: Context, private val host: Host) : LinearLayout(ctx) {
     /** Opening the panel always starts with Select off. */
     fun reset() {
         select = false
-        handler.removeCallbacksAndMessages(null)
+        stopRepeating()
         restyle()
     }
+
+    /** Lets go of a held arrow or backspace. */
+    fun stopRepeating() = handler.removeCallbacksAndMessages(null)
 
     fun applyPalette(p: Palette) {
         pal = p

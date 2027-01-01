@@ -5,6 +5,7 @@
  */
 package io.github.nullangst.corkkeys
 
+import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.view.inputmethod.InputConnection
@@ -24,10 +25,20 @@ object Paste {
         try {
             val cm = ctx.getSystemService(ClipboardManager::class.java) ?: return
             val clip = cm.primaryClip ?: return
-            if (clip.itemCount == 0) return
-            val text = clip.getItemAt(0).coerceToText(ctx)
+            val text = textOf(clip)
             if (!text.isNullOrEmpty()) ic.commitText(text, 1)
         } catch (_: Exception) {
         }
+    }
+
+    /**
+     * The text of a copy, or the address of a copied link. Never what a content: or file: address
+     * points at: Android's own coerceToText would open it, and the app on the other end could hand
+     * over something huge or never answer, with the keyboard waiting on it.
+     */
+    fun textOf(clip: ClipData): CharSequence? {
+        if (clip.itemCount == 0) return null
+        val item = clip.getItemAt(0)
+        return item.text ?: item.uri?.takeIf { it.scheme == "http" || it.scheme == "https" }?.toString()
     }
 }
