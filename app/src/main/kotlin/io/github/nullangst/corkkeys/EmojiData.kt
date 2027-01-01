@@ -102,9 +102,13 @@ class EmojiRecents {
     private val recent = ArrayList<String>()
     private val tone = HashMap<String, String>()
 
+    /** True while nothing should be remembered: incognito and password fields. */
+    var paused: () -> Boolean = { false }
+
     val list: List<String> get() = recent
 
     fun used(emoji: String) {
+        if (paused()) return
         recent.remove(emoji)
         recent.add(0, emoji)
         while (recent.size > MAX) recent.removeAt(recent.size - 1)

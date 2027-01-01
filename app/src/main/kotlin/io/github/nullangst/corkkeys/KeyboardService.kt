@@ -96,6 +96,9 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
     private var decoderKey = ""
     private var trail: SwipeTrail? = null
 
+    /** The phone is locked, and whoever holds it may not be you: nothing of yours shows up in the strip. */
+    private var lockScreen = false
+
     /** Goes up when a field closes, so a swipe still being worked out isn't typed into the next one. */
     private var fieldGen = 0
 
@@ -107,6 +110,13 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
         history.incognito = { incognito() }
         history.changed = { main.post { if (clips?.visibility == View.VISIBLE) showClips() } }
         history.sync()
+        recents.paused = { incognito() || field.password }
+        // Your own words come out of encrypted files. Done here, off the main thread, so the first letter typed doesn't wait for it.
+        Dictionaries.onWorker {
+            Shortcuts.get(this).all()
+            RemovedWords.get(this).all()
+            if (prefs.learn) LearnedWords.get(this).all()
+        }
     }
 
     override fun onDestroy() {
@@ -365,6 +375,7 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
     override fun onStartInputView(info: EditorInfo?, restarting: Boolean) {
         super.onStartInputView(info, restarting)
         field = Field.read(info)
+        lockScreen = locked()
         pal = Themes.palette(this, prefs.theme)
         if (prefs.commonWords) Dictionaries.onWorker { CommonWords.get(this).load() }
         fillWindow()
@@ -550,8 +561,8 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
         if (dicts.isEmpty() || dicts[0].language != prefs.language) return null
         val learned = LearnedWords.get(this)
         val removed = RemovedWords.get(this)
-        val learnOn = prefs.learn && !incognito()
-        val commonOn = prefs.commonWords && !incognito()
+        val learnOn = prefs.learn && !incognito() && !lockScreen
+        val commonOn = prefs.commonWords && !incognito() && !lockScreen
         val key = langs.joinToString(",") + "|" + dicts.size + "|" + learnOn + "|" + learned.version + "|" + removed.version + "|" + commonOn
         if (key != correctorKey || corrector == null) {
             val keyMap = KeyMap.of(Letters.build(Letters.data(prefs.language), false))
@@ -580,14 +591,15 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
         val c = corrector()
         val swear = prefs.swearWords
         val auto = autocorrectOn() && composer.mayCorrect(typed)
+        val name = composer.name
         val locked = shift.locked
-        val shortcut = Shortcuts.get(this).find(typed)
+        val shortcut = shortcutFor(typed)
         val capitalI = prefs.capitalI
         val emojiLangs = if (prefs.emojiSuggest) wordLanguages().ifEmpty { listOf(prefs.language) } else emptyList()
         val removed = if (emojiLangs.isEmpty()) emptySet<String>() else RemovedWords.get(this).all().toSet()
         Dictionaries.onWorker {
             val cands = c?.suggest(typed, swear).orEmpty()
-            val fix = if (auto && shortcut == null) c?.autocorrection(typed, cands, capitalI) else null
+            val fix = if (auto && shortcut == null) c?.autocorrection(typed, cands, capitalI, name) else null
             val emoji = emojiFor(typed, emojiLangs, removed)
             main.post {
                 if (gen != suggestGen) return@post
@@ -598,6 +610,9 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
             }
         }
     }
+
+    /** Your text for a shortcut. Not on the lock screen, where "addr" would hand out your address. */
+    private fun shortcutFor(typed: String): String? = if (lockScreen) null else Shortcuts.get(this).find(typed)
 
     /** The emoji whose name is [typed] in one of the languages in use, unless you [removed] it. Runs on the word thread. */
     private fun emojiFor(typed: String, langs: List<String>, removed: Set<String>): String? {
@@ -643,17 +658,17 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
     }
 
     /** What autocorrect would put in place of [typed], from the last suggestions when they match. */
-    override fun autocorrection(typed: String): String? {
+    override fun autocorrection(typed: String, name: Boolean): String? {
         // A shortcut is a word you made up on purpose: autocorrect leaves it alone.
-        if (Shortcuts.get(this).find(typed) != null) return null
+        if (shortcutFor(typed) != null) return null
         if (typed == lastWord) return lastAuto
         val c = corrector() ?: return null
-        return c.autocorrection(typed, c.suggest(typed, prefs.swearWords), prefs.capitalI)
+        return c.autocorrection(typed, c.suggest(typed, prefs.swearWords), prefs.capitalI, name)
     }
 
     /** A word went in exactly as tapped out. Learned only with the switch on, outside incognito and private fields. */
     override fun learn(word: String) {
-        val allowed = prefs.learn && !incognito() && field.allowsLearning
+        val allowed = prefs.learn && !incognito() && field.allowsLearning && !lockScreen
         if (!allowed) return
         val c = corrector() ?: return
         if (LearnedWords.get(this).typedInFull(word, true, c.inList(word))) correctorKey = ""
@@ -668,7 +683,7 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
 
     /** A word you meant to put in (see [Composer]): counted for common words, when that's on. */
     override fun used(word: String) {
-        if (!prefs.commonWords || incognito() || !field.allowsLearning || locked()) return
+        if (!prefs.commonWords || incognito() || !field.allowsLearning || lockScreen) return
         // Only real words, from the lists or learned: a name or code typed once isn't kept.
         val c = corrector() ?: return
         if (!WordCounts.countable(word) || !c.inList(word)) return
@@ -1050,10 +1065,7 @@ class KeyboardService : InputMethodService(), TouchHost, SuggestionStrip.Host, T
     // ---- Clipboard history ----
 
     /** The history button shows with history on, outside password fields, and never on the lock screen. */
-    private fun historyAllowed(): Boolean {
-        if (!prefs.clipHistory || field.password) return false
-        return !locked()
-    }
+    private fun historyAllowed(): Boolean = prefs.clipHistory && !field.password && !locked()
 
     override fun historyPressed() {
         if (clips?.visibility == View.VISIBLE) {

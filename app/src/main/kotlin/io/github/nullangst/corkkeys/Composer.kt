@@ -32,7 +32,9 @@ class Composer(private val host: Host, private val clock: () -> Long = { SystemC
         /** Suggestions are on and allowed here, so the word being typed is tracked. */
         fun composing(): Boolean
         fun autocorrectOn(): Boolean
-        fun autocorrection(typed: String): String?
+
+        /** What goes in instead of [typed], or null. [name]: it was given a capital by hand, mid-sentence. */
+        fun autocorrection(typed: String, name: Boolean): String?
 
         /** The word being typed changed: its suggestions need working out again. */
         fun wordChanged()
@@ -77,11 +79,18 @@ class Composer(private val host: Host, private val clock: () -> Long = { SystemC
     /** The last autocorrect, while backspace can still undo it. */
     private var lastCorrection: Correction? = null
 
-    /** A word whose autocorrect was undone; it isn't corrected again. */
-    private var rejected: String? = null
+    /** Words whose autocorrect was undone in this field. They aren't corrected again, and go when it closes. */
+    private val undone = HashSet<String>()
 
     /** The word as it already stood in the app when the cursor landed on it. Not typed here, so not corrected. */
     private var found: String? = null
+
+    /** What [word] sits against: a word of its own, or a piece of an address, a path, a compound. */
+    private var place = WordContext.Place.WORD
+
+    /** [word] got its capital by hand in the middle of a sentence: most likely a name. */
+    var name = false
+        private set
 
     private var lastEditAt = 0L
 
@@ -97,7 +106,6 @@ class Composer(private val host: Host, private val clock: () -> Long = { SystemC
         val same = if (restarting) word.toString() else ""
         val wasTapped = tapped
         val wasCapsLock = capsLock
-        val wasRejected = rejected
         val wasFound = found
         selStart = initialSelStart
         selEnd = initialSelEnd
@@ -106,13 +114,12 @@ class Composer(private val host: Host, private val clock: () -> Long = { SystemC
         slideBefore = null
         clearWord()
         lastCorrection = null
-        rejected = null
+        if (!restarting) undone.clear()
         swiped = false
         resync()
         if (same.isNotEmpty() && word.toString() == same) {
             tapped = wasTapped
             capsLock = wasCapsLock
-            rejected = wasRejected
             found = wasFound
         }
     }
@@ -121,11 +128,14 @@ class Composer(private val host: Host, private val clock: () -> Long = { SystemC
         word.setLength(0)
         tapped = true
         found = null
+        place = WordContext.Place.WORD
+        name = false
     }
 
     /** The field is closing: whatever is being typed stays as it is. */
     fun finish() {
         swiped = false
+        undone.clear()
         slideBefore = null
         if (word.isNotEmpty()) {
             ic?.finishComposingText()
@@ -150,7 +160,6 @@ class Composer(private val host: Host, private val clock: () -> Long = { SystemC
         autoSpaced = false
         lastSpace = -1
         lastCorrection = null
-        rejected = null
         swiped = false
         if (word.isNotEmpty()) {
             ic?.finishComposingText()
@@ -198,18 +207,35 @@ class Composer(private val host: Host, private val clock: () -> Long = { SystemC
         while (i < before.length && !isWordStart(before[i])) i++
         val w = before.substring(i)
         if (w.isEmpty() || w.length > RESYNC_CHARS - 1) return
+        if (!placeAfter(before.subSequence(0, i))) return
         edit { it.setComposingRegion(selEnd - w.length, selEnd) }
         word.append(w)
+        name = name && w[0].isUpperCase()
         tapped = false
         capsLock = false
         found = w
     }
 
     /**
-     * Whether autocorrect may touch [typed]. Not after you undid a correction to it, and not when
-     * it was already in the text and the cursor only landed on it: that one you didn't type.
+     * Works out what a word starting after [before] belongs to. False when it is no word at all: the
+     * letters of "15th" go straight into the app, with nothing suggested for them.
      */
-    fun mayCorrect(typed: String): Boolean = typed != rejected && typed != found
+    private fun placeAfter(before: CharSequence?): Boolean {
+        place = WordContext.of(before)
+        name = WordContext.midSentence(before)
+        return place != WordContext.Place.AFTER_DIGIT
+    }
+
+    /**
+     * Whether autocorrect may touch [typed]. Not after you undid a correction to it, not when it was
+     * already in the text and the cursor only landed on it (that one you didn't type), and not when
+     * it is a piece of an address, a path or a handle.
+     */
+    fun mayCorrect(typed: String): Boolean = typed !in undone && typed != found && when (place) {
+        WordContext.Place.WORD -> true
+        WordContext.Place.HYPHENATED -> typed.length >= WordContext.MIN_HALF
+        else -> false
+    }
 
     /**
      * Ends the word being typed as it stands, before something other than typing changes the text
@@ -232,14 +258,16 @@ class Composer(private val host: Host, private val clock: () -> Long = { SystemC
         val typed = word.toString()
         var out = typed
         if (autocorrect && mayCorrect(typed) && host.autocorrectOn()) {
-            host.autocorrection(typed)?.let { out = Chars.applyCase(typed, it, capsLock) }
+            host.autocorrection(typed, name)?.let { out = Chars.applyCase(typed, it, capsLock) }
         }
         edit { c ->
             if (out != typed) c.commitText(out, 1) else c.finishComposingText()
         }
-        if (out == typed && tapped) host.learn(typed)
+        // A piece of an address or a handle is not a word of yours: neither learned nor counted.
+        val own = out == typed && place != WordContext.Place.ATTACHED
+        if (own && tapped) host.learn(typed)
         // Typed in full or swiped and kept: a word you meant. An autocorrected one doesn't count.
-        if (out == typed && (tapped || swiped)) host.used(typed)
+        if (own && (tapped || swiped)) host.used(typed)
         clearWord()
         swiped = false
         host.wordChanged()
@@ -254,7 +282,6 @@ class Composer(private val host: Host, private val clock: () -> Long = { SystemC
     fun swipe(w: String) {
         finishWord(false)
         lastCorrection = null
-        rejected = null
         lastSpace = -1
         autoSpaced = false
         edit { c ->
@@ -283,7 +310,6 @@ class Composer(private val host: Host, private val clock: () -> Long = { SystemC
         val out = if (typed.isEmpty()) choice else Chars.applyCase(typed, choice, capsLock)
         val learn = slot == 0 && tapped && typed.isNotEmpty()
         lastCorrection = null
-        rejected = null
         lastSpace = -1
         clearWord()
         edit { c ->
@@ -311,8 +337,12 @@ class Composer(private val host: Host, private val clock: () -> Long = { SystemC
             swiped = false
             if (!host.composing() || !isWordChar(one)) finishWord(false)
         }
-        if (host.composing() && (isWordStart(one) || word.isNotEmpty() && isWordChar(one))) {
-            if (word.isEmpty()) capsLock = shiftLocked
+        if (one.isLetterOrDigit() || one == '/') restoreAddress()
+        if (host.composing() && (word.isNotEmpty() && isWordChar(one) || isWordStart(one) && placeAfter(ic?.getTextBeforeCursor(CONTEXT_CHARS, 0)))) {
+            if (word.isEmpty()) {
+                capsLock = shiftLocked
+                name = name && one.isUpperCase() && !shiftLocked
+            }
             lastCorrection = null
             autoSpaced = false
             lastSpace = -1
@@ -336,6 +366,24 @@ class Composer(private val host: Host, private val clock: () -> Long = { SystemC
             c.commitText(s, 1)
         }
         if (corrected != null) lastCorrection = Correction(typed, corrected, s)
+    }
+
+    /**
+     * "github." was made "GitHub." as if the sentence ended there, and now a letter follows with no
+     * space: it is a web address or a file name after all. Puts back what was typed.
+     */
+    private fun restoreAddress() {
+        val lc = lastCorrection ?: return
+        if (lc.separator != "." && lc.separator != ":") return
+        val c = ic ?: return
+        val done = lc.replacement + lc.separator
+        if (c.getTextBeforeCursor(done.length, 0)?.toString() != done) return
+        edit {
+            it.beginBatchEdit()
+            it.deleteSurroundingText(done.length, 0)
+            it.commitText(lc.typed + lc.separator, 1)
+            it.endBatchEdit()
+        }
     }
 
     fun space(now: Long) {
@@ -366,16 +414,20 @@ class Composer(private val host: Host, private val clock: () -> Long = { SystemC
     }
 
     fun enter() {
-        finishWord(false)
+        val f = host.field
+        val typed = word.toString()
+        // A new line ends a word like a space does. Send and search don't correct it first: the text
+        // would be gone before you saw what changed.
+        val corrected = finishWord(f.enter == Enter.NEWLINE && !swiped)
         autoSpaced = false
         lastSpace = -1
         lastCorrection = null
-        val f = host.field
         if (f.enter != Enter.NEWLINE) {
             edit { it.performEditorAction(f.action) }
             return
         }
         key(KeyEvent.KEYCODE_ENTER)
+        if (corrected != null) lastCorrection = Correction(typed, corrected, "\n")
     }
 
     fun backspace() {
@@ -408,7 +460,7 @@ class Composer(private val host: Host, private val clock: () -> Long = { SystemC
                 clearWord()
                 word.append(lc.typed)
                 tapped = false
-                rejected = lc.typed
+                undone += lc.typed
                 host.wordChanged()
                 return
             }
@@ -547,6 +599,9 @@ class Composer(private val host: Host, private val clock: () -> Long = { SystemC
 
         /** The longest word picked back up from before the cursor. */
         const val RESYNC_CHARS = 48
+
+        /** How far back a new word looks for what it belongs to. Longer than most web addresses. */
+        const val CONTEXT_CHARS = 64
 
         /** Enough for the longest emoji sequence (a family with skin tones is about 20 chars). */
         const val GRAPHEME_CHARS = 32

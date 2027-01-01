@@ -25,7 +25,7 @@ class ClipList(var keep: Int) {
 
     /** Adds a copy. The same text copied again moves to the top instead of appearing twice. */
     fun add(text: String, now: Long): Boolean {
-        if (text.isBlank()) return false
+        if (text.isBlank() || text.length > MAX_LENGTH) return false
         expire(now)
         val old = items.firstOrNull { it.text == text }
         if (old != null) items.remove(old)
@@ -70,6 +70,9 @@ class ClipList(var keep: Int) {
         /** Gboard's default: unpinned clips go after an hour. */
         const val EXPIRY_MS = 60L * 60L * 1000L
         const val MAX_IN_MEMORY = 200
+
+        /** Longer copies are not kept: a few whole log files would fill the keyboard's memory. */
+        const val MAX_LENGTH = 100_000
 
         /** One clip per line: pinned flag, time, then the text in base64 so newlines survive. */
         fun encode(clips: List<Clip>): String = clips.joinToString("\n") {
@@ -179,8 +182,7 @@ class ClipboardHistory private constructor(ctx: Context) {
             val cm = listening ?: return
             val clip = cm.primaryClip ?: return
             if (sensitive(clip.description)) return
-            if (clip.itemCount == 0) return
-            val text = clip.getItemAt(0).coerceToText(app)?.toString() ?: return
+            val text = Paste.textOf(clip)?.toString() ?: return
             load()
             if (list.add(text, System.currentTimeMillis())) {
                 save()

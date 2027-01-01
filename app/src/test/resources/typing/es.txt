@@ -1,0 +1,60 @@
+# Phrases typed key by key through the real composer and the real word lists, by TypingTest.
+# One a line: what is typed, then a tab and what has to be in the text field after a space at the end.
+# No tab: it has to stay exactly as typed. Lines starting with ## are headings.
+hola que tal
+el 15 de marzo
+a las 5pm
+a las 17:30
+1er piso
+2do piso
+3ra vez
+tambien	también
+manana	mañana
+esta bien
+como estas
+aqui estoy	aquí estoy
+asi es	así es
+dia	día
+el dia 15	el día 15
+muchas grasias	muchas gracias
+porfavor	por favor
+aver	a ver
+enserio	en serio
+talvez	tal vez
+osea	o sea
+atraves	a través
+q tal
+xq no
+tqm
+jajaja
+jajajajajaja
+jejeje
+ok gracias
+vale tio	vale tío
+mas o menos
+si claro
+no se
+tu casa
+cumpleanos	cumpleaños
+telefono	teléfono
+musica	música
+informacion	información
+corazon	corazón
+www.elpais.com
+juan@gmail.com
+#madrid
+@maria
+Xochitl
+Sr. García
+¿como estas?
+¡hola!
+¿Qué tal?
+wey
+órale
+finde
+la peli
+mi compu
+el celu
+estoy en la uni
+numero	número
+años

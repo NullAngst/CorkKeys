@@ -58,17 +58,38 @@ class DictionaryTest {
         }
     }
 
+    private fun small(name: String) = File(TestWords.dir, name).readLines().filter { it.isNotBlank() && !it.startsWith("#") }
+
     @Test
-    fun extraListsMarkTheirWords() {
+    fun extraListsDoWhatTheirFlagSays() {
         for (lang in languages) {
             val d = TestWords.get(lang)
-            val extra = File(TestWords.dir, "${lang}_extra.txt").readLines().filter { it.isNotBlank() && !it.startsWith("#") }
-            assertTrue(extra.isNotEmpty())
+            val extra = small("${lang}_extra.txt")
+            val seen = HashSet<String>()
             for (line in extra) {
-                val w = line.substringBefore('\t')
+                val (w, _, flag) = line.split('\t')
+                assertTrue("$lang: $w is there once", seen.add(w))
                 val id = d.find(w)
-                assertTrue("$lang: $w is in the list", id >= 0)
-                assertTrue("$lang: $w is marked possibly offensive", d.offensive(id))
+                when (flag) {
+                    "x" -> assertEquals("$lang: $w is taken out", -1, id)
+                    "o" -> assertTrue("$lang: $w is known and marked possibly offensive", id >= 0 && d.offensive(id))
+                    "-" -> assertTrue("$lang: $w is known", id >= 0)
+                    else -> throw AssertionError("$lang: $w has the unknown flag $flag")
+                }
+            }
+            assertTrue("$lang has swear words, everyday words", extra.any { it.endsWith("o") } && extra.any { it.endsWith("-") })
+        }
+    }
+
+    @Test
+    fun knownFixesAreMisspellingsOfRealWords() {
+        for (lang in languages) {
+            val c = Corrector(listOf(TestWords.get(lang)), null)
+            for (line in small("${lang}_fixes.txt")) {
+                val (typed, want) = line.split('\t')
+                assertEquals("$lang: $typed is lower case", typed.lowercase(), typed)
+                assertFalse("$lang: $typed is a real word, so its fix would never be used", c.inList(typed))
+                for (w in want.split(' ')) assertTrue("$lang: $w, the fix for $typed, is a real word", c.inList(w))
             }
         }
     }

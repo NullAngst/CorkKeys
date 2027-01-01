@@ -19,14 +19,17 @@ import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
 /**
- * An encrypted file: the saved clipboard history, and the common-words counts. Encrypted
- * twice over: the file sits in Android's
- * credential-encrypted storage (unreadable until the phone's first unlock after a reboot), and
- * its contents are AES-256-GCM encrypted with a key that lives in Android's Keystore. The key
- * can't be copied off the phone, and it only works while the phone is unlocked. When it can't
+ * An encrypted file: the saved clipboard history, the common-words counts, and the lists in
+ * [EncryptedWordStore]. Encrypted twice over: the file sits in Android's credential-encrypted
+ * storage (unreadable until the phone's first unlock after a reboot), and its contents are
+ * AES-256-GCM encrypted with a key that lives in Android's Keystore and can't be copied off the
+ * phone. With [onlyUnlocked], the key also refuses to work while the phone is locked. When it can't
  * be used, nothing is read or written and the history stays in memory.
+ *
+ * Every file has an [alias] of its own. Two sharing one could both make the key at the same moment,
+ * and whatever the first had written would be lost.
  */
-class ClipStore(ctx: Context, name: String, private val alias: String = CLIP_ALIAS) {
+class ClipStore(ctx: Context, name: String, private val alias: String = CLIP_ALIAS, private val onlyUnlocked: Boolean = true) {
     private val app = ctx.applicationContext ?: ctx
     private val file = File(app.filesDir, name)
 
@@ -49,7 +52,7 @@ class ClipStore(ctx: Context, name: String, private val alias: String = CLIP_ALI
                 .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
                 .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
                 .setKeySize(256)
-                .setUnlockedDeviceRequired(true)
+                .setUnlockedDeviceRequired(onlyUnlocked)
                 .build(),
         )
         return gen.generateKey()

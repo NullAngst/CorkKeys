@@ -40,7 +40,13 @@ class FieldInfo(
     /** Replacing what was typed only makes sense in plain text: never in addresses or passwords. */
     val allowsAutocorrect: Boolean get() = text
     val allowsSwipe: Boolean get() = text
-    val allowsLearning: Boolean get() = !password && !raw && !noLearning
+
+    /**
+     * Learning and counting words. Only in plain text, and not where the app asked for no
+     * suggestions either, even when they show there anyway: that is how apps mark user names,
+     * one-time codes and the recovery words of a crypto wallet.
+     */
+    val allowsLearning: Boolean get() = text && !noLearning && !noSuggestions
     val allowsBubbles: Boolean get() = !password
     val allowsDoubleSpace: Boolean get() = text
     val allowsAutoCaps: Boolean get() = text

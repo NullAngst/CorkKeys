@@ -12,9 +12,8 @@ import java.util.Locale
  * Text shortcuts you set up yourself: type "brb" and "be right back" shows up in the middle of
  * the strip, ready to tap. Nothing expands on its own, and autocorrect leaves a shortcut alone.
  *
- * Kept like learned words, in a file in credential-encrypted storage (one shortcut per line,
- * then a tab, then the text with newlines and tabs escaped), so they can't be read before the
- * phone's first unlock after a reboot.
+ * Kept like learned words, in an encrypted file (one shortcut per line, then a tab, then the text
+ * with newlines and tabs escaped) that can't be read before the phone's first unlock after a reboot.
  */
 class Shortcuts(private val store: WordStore) {
     private var map: MutableMap<String, String>? = null
@@ -24,11 +23,15 @@ class Shortcuts(private val store: WordStore) {
         private set
 
     /** Every shortcut, keyed by what you type, in alphabetical order. */
-    fun all(): Map<String, String> = map ?: load().also { if (store.ready) map = it }
+    fun all(): Map<String, String> = loaded().orEmpty()
 
-    private fun load(): MutableMap<String, String> {
+    /** The map that gets changed and saved, or null while the storage can't be read. */
+    @Synchronized
+    private fun loaded(): MutableMap<String, String>? = map ?: load()?.also { map = it }
+
+    private fun load(): MutableMap<String, String>? {
         val m = sortedMapOf<String, String>(String.CASE_INSENSITIVE_ORDER)
-        for (line in store.read()) {
+        for (line in store.read() ?: return null) {
             val tab = line.indexOf('\t')
             if (tab <= 0) continue
             val key = line.substring(0, tab)
@@ -44,28 +47,27 @@ class Shortcuts(private val store: WordStore) {
         return all()[typed]
     }
 
-    /** Adds or changes one. [old] is the shortcut being edited, when it was renamed. */
+    /** Adds or changes one. [old] is the shortcut being edited, when it was renamed. False when it isn't valid or can't be saved. */
     fun put(key: String, text: String, old: String? = null): Boolean {
         if (!valid(key) || text.isBlank() || text.length > MAX_TEXT) return false
-        val m = all() as MutableMap<String, String>
+        val m = loaded() ?: return false
         if (old != null) m.remove(old)
         m[key] = text
-        save(m)
-        return true
+        return save(m)
     }
 
     fun remove(key: String) {
-        val m = all() as MutableMap<String, String>
+        val m = loaded() ?: return
         if (m.remove(key) != null) save(m)
     }
 
-    private fun save(m: Map<String, String>) {
-        store.write(m.map { (k, v) -> k + "\t" + escape(v) })
+    private fun save(m: Map<String, String>): Boolean {
         version++
+        return store.write(m.map { (k, v) -> k + "\t" + escape(v) })
     }
 
     companion object {
-        const val FILE = "shortcuts.txt"
+        const val NAME = "shortcuts"
         const val MAX_KEY = 32
         const val MAX_TEXT = 2000
 
@@ -113,7 +115,7 @@ class Shortcuts(private val store: WordStore) {
 
         /** One copy for the keyboard and the settings screen, which run in the same process. */
         fun get(ctx: Context): Shortcuts = shared ?: synchronized(this) {
-            shared ?: Shortcuts(FileWordStore(ctx, FILE)).also { shared = it }
+            shared ?: Shortcuts(EncryptedWordStore(ctx, NAME)).also { shared = it }
         }
     }
 }

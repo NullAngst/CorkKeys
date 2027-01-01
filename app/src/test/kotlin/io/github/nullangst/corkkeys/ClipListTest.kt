@@ -21,6 +21,7 @@ class ClipListTest {
         l.add("a", 3)
         assertEquals(listOf("a", "b"), l.items.map { it.text })
         assertFalse("blank copies are skipped", l.add("  ", 4))
+        assertFalse("and so is a whole log file", l.add("x".repeat(ClipList.MAX_LENGTH + 1), 5))
     }
 
     @Test
