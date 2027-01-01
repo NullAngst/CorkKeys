@@ -116,6 +116,7 @@ class EmojiRecents {
 
     /** Remembers the tone picked for [base], so its cell shows that tone from now on. */
     fun pickTone(base: String, variant: String) {
+        if (paused()) return
         if (variant == base) tone.remove(base) else tone[base] = variant
     }
 

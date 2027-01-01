@@ -19,6 +19,7 @@ class ComposerTest {
         var time = 10_000L
         val learned = ArrayList<String>()
         val names = ArrayList<String>()
+        val used = ArrayList<String>()
         val fixes = mapOf("teh" to "the", "Smyth" to "Smith", "ctl" to "cat")
         override val field = Field.read(0x1, 0)
         override val doubleSpace = true
@@ -33,7 +34,9 @@ class ComposerTest {
         override fun learn(word: String) {
             learned += word
         }
-        override fun used(word: String) {}
+        override fun used(word: String) {
+            used += word
+        }
 
         val composer = Composer(this) { time }
 
@@ -134,6 +137,11 @@ class ComposerTest {
             assertEquals(s, t.text)
             assertFalse("$s is not learned", "teh" in t.learned)
         }
+        val t = Typing()
+        t.type("#te")
+        t.composer.pick("teh", 0)
+        t.type("see ")
+        assertEquals("picked from the strip or not", listOf("see"), t.used)
     }
 
     @Test
@@ -244,6 +252,32 @@ class ComposerTest {
         t.report()
         t.composer.text("h")
         assertEquals("helo", t.text)
+    }
+
+    @Test
+    fun aChatThatClearsItsBoxRightAfterALetterDoesntGetTheWordBack() {
+        val t = Typing()
+        t.type("see yo")
+        t.composer.text("u")
+        // Send, pressed in the app well inside the half second our own edits get.
+        t.app.clear()
+        t.report()
+        assertEquals("", t.composer.word.toString())
+        t.type("ok")
+        assertEquals("ok", t.text)
+    }
+
+    @Test
+    fun keysFromElsewhereDontLeaveAStaleWord() {
+        // A hardware backspace, or an app that edits its own text, while the word is being typed.
+        val t = Typing("hello")
+        assertEquals("hello", t.composer.word.toString())
+        repeat(5) {
+            t.app.hardwareBackspace()
+            t.report()
+        }
+        t.type("x")
+        assertEquals("x", t.text)
     }
 
     @Test
