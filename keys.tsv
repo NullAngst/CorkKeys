@@ -1,0 +1,24 @@
+Emoji suggestions	479	122	53	94	905	151
+When the word you type is an emoji's name, like pizza or dog, the emoji shows up in the strip. Tap it to add it after the word.	479	214	53	151	905	278
+Text shortcuts	540	348	53	320	1027	377
+Type a short word, get the full text in the strip	540	400	53	377	1027	424
+Swipe typing	479	495	53	467	905	524
+Slide across the letters and lift: the word goes in, with alternatives in the strip. Backspace straight after removes the whole word. Off in password, email, address and number fields.	479	607	53	524	905	691
+Your words	540	761	53	733	1027	790
+See and delete learned words, common words and words you removed.	540	833	53	790	1027	877
+Double-space period	479	947	53	919	905	976
+Two quick spaces after a word make a period and a space.	479	1019	53	976	905	1063
+Automatic capitals	479	1133	53	1105	905	1162
+A capital at the start of each sentence, where the app asks for it.	479	1205	53	1162	905	1249
+Voice typing	540	1329	0	1270	1080	1388
+Voice keyboard	540	1437	53	1409	1027	1466
+None	540	1489	53	1466	1027	1513
+Pick one of your other keyboards and a mic button shows in the tools row that switches to it. CorkKeys has no voice code of its own.	540	1618	0	1535	1080	1702
+Privacy	540	1761	0	1702	1080	1820
+Privacy	540	1869	53	1841	1027	1898
+What CorkKeys keeps, and the switches for it.	540	1921	53	1898	1027	1945
+About	540	2026	0	1967	1080	2085
+CorkKeys debug 0.0.0-debug	540	2134	53	2106	1027	2163
+GPL-3.0	540	2186	53	2163	1027	2210
+Source code	540	2281	53	2253	1027	2310
+https://github.com/NullAngst/CorkKeys	540	2333	53	2310	1027	2357

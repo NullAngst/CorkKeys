@@ -1,0 +1,79 @@
+Android 15 (API 35), root: 0
+word lists in the APK:
+  134596  Defl:N    50810  62% 1981-01-01 01:01 542bd70c  assets/emoji_words/de.txt
+  111206  Defl:N    42761  62% 1981-01-01 01:01 019cc870  assets/emoji_words/en.txt
+  117140  Defl:N    40983  65% 1981-01-01 01:01 f8439421  assets/emoji_words/es.txt
+ 4588474  Defl:N  1935256  58% 1981-01-01 01:01 a574fda2  assets/words/de.txt
+    3089  Defl:N     1487  52% 1981-01-01 01:01 e394fe6f  assets/words/de_extra.txt
+    1339  Defl:N      642  52% 1981-01-01 01:01 355120c3  assets/words/de_fixes.txt
+ 3867807  Defl:N  1636226  58% 1981-01-01 01:01 0293ce30  assets/words/en.txt
+   22721  Defl:N     9602  58% 1981-01-01 01:01 2c0f42f4  assets/words/en_extra.txt
+   14084  Defl:N     6107  57% 1981-01-01 01:01 73ba011e  assets/words/en_fixes.txt
+ 3965102  Defl:N  1493931  62% 1981-01-01 01:01 5c69095f  assets/words/es.txt
+    3802  Defl:N     1758  54% 1981-01-01 01:01 39bb23a3  assets/words/es_extra.txt
+     855  Defl:N      446  48% 1981-01-01 01:01 7c822a30  assets/words/es_fixes.txt
+current keyboard: io.github.nullangst.corkkeys.debug/io.github.nullangst.corkkeys.KeyboardService (subtype 38405219)
+typing-released-ready: [the] showed after 9 s
+typing, released: 13 of 34 phrases right
+current keyboard: io.github.nullangst.corkkeys.debug/io.github.nullangst.corkkeys.KeyboardService (subtype 38405219)
+typing-branch-ready: [the] showed after 2 s
+typing, branch: 34 of 34 phrases right
+current keyboard: io.github.nullangst.corkkeys.debug/io.github.nullangst.corkkeys.KeyboardService (subtype 38405219)
+app files after learning: learned_words.bin 
+current keyboard: io.github.nullangst.corkkeys.debug/io.github.nullangst.corkkeys.KeyboardService (subtype 38405219)
+learn-restart: [zorblaxo] showed after 3 s
+current keyboard: io.github.nullangst.corkkeys.debug/io.github.nullangst.corkkeys.KeyboardService (subtype 38405219)
+spell checker:  mId=io.github.nullangst.corkkeys.debug/io.github.nullangst.corkkeys.SpellCheck  mSettingsActivityName=io.github.nullangst.corkkeys.SettingsActivity  name=io.github.nullangst.corkkeys.SpellCheck 
+current keyboard: io.github.nullangst.corkkeys.debug/io.github.nullangst.corkkeys.KeyboardService (subtype 38405219)
+keys found: 48
+portrait: screen width 1080, letter keys from 0 to 1080
+after long-press on e: [|]
+memory, plain keyboard:  Dalvik Heap 42646 42544 68 193 43456 43394 21697 21697 | TOTAL PSS: 101352 TOTAL RSS: 199220 TOTAL SWAP PSS: 463
+current keyboard: io.github.nullangst.corkkeys.debug/io.github.nullangst.corkkeys.KeyboardService (subtype 38405219)
+05-suggestion-shows: [the] showed after 2 s
+memory, English list loaded:  Dalvik Heap 22079 22000 44 204 22904 46560 23280 23280 | TOTAL PSS: 86472 TOTAL RSS: 184392 TOTAL SWAP PSS: 492
+current keyboard: io.github.nullangst.corkkeys.debug/io.github.nullangst.corkkeys.KeyboardService (subtype 38405219)
+05b-split-shows: [week day] showed after 2 s
+current keyboard: io.github.nullangst.corkkeys.debug/io.github.nullangst.corkkeys.KeyboardService (subtype 38405219)
+current keyboard: io.github.nullangst.corkkeys.debug/io.github.nullangst.corkkeys.KeyboardService (subtype 38405219)
+current keyboard: io.github.nullangst.corkkeys.debug/io.github.nullangst.corkkeys.KeyboardService (subtype 38405219)
+app files: common_words.bin learned_words.bin 
+current keyboard: io.github.nullangst.corkkeys.debug/io.github.nullangst.corkkeys.KeyboardService (subtype 38405219)
+06-lists-ready: [hello] showed after 2 s
+after swiping hello: [hello]
+after swiping world: [hello world]
+current keyboard: io.github.nullangst.corkkeys.debug/io.github.nullangst.corkkeys.KeyboardService (subtype 38405219)
+07-german-suggestion: [schön] showed after 7 s
+memory, English and German lists loaded:  Dalvik Heap 47267 47188 44 204 48092 71140 46564 24576 | TOTAL PSS: 148495 TOTAL RSS: 246608 TOTAL SWAP PSS: 493
+current keyboard: io.github.nullangst.corkkeys.debug/io.github.nullangst.corkkeys.KeyboardService (subtype 38405219)
+current keyboard: io.github.nullangst.corkkeys.debug/io.github.nullangst.corkkeys.KeyboardService (subtype 38405219)
+floating keys span 864 px
+current keyboard: io.github.nullangst.corkkeys.debug/io.github.nullangst.corkkeys.KeyboardService (subtype 38405219)
+current keyboard: io.github.nullangst.corkkeys.debug/io.github.nullangst.corkkeys.KeyboardService (subtype 38405219)
+current keyboard: io.github.nullangst.corkkeys.debug/io.github.nullangst.corkkeys.KeyboardService (subtype 38405219)
+landscape: screen width 2400, letter keys from 136 to 2400
+keyboard inset as Android records it:  InsetsSource id=3 type=ime frame=[136,503][2400,1080] visibleFrame=[136,503][2400,1080] visible=true flags= sideHint=BOTTOM boundingRects=null  InsetsSourceControl: {3 mType=ime mSurfacePosition=Point(136, 74) mInsetsHint=Insets{left=0, top=0, right=0, bottom=577}} 
+current keyboard: io.github.nullangst.corkkeys.debug/io.github.nullangst.corkkeys.KeyboardService (subtype 38405219)
+three-button navigation: screen width 1080, letter keys from 0 to 1080
+clipboard app-ops before Paste: No operations. Default mode: allow 
+clipboard app-ops after Paste: No operations. Default mode: allow 
+current keyboard: io.github.nullangst.corkkeys.debug/io.github.nullangst.corkkeys.KeyboardService (subtype 38405219)
+app files: clips.bin common_words.bin learned_words.bin 
+current keyboard: io.github.nullangst.corkkeys.debug/io.github.nullangst.corkkeys.KeyboardService (subtype 38405219)
+23-shortcut: [be right back] showed after 2 s
+app files after using a shortcut:  clips.bin common_words.bin learned_words.bin shortcuts.bin  
+current keyboard: io.github.nullangst.corkkeys.debug/io.github.nullangst.corkkeys.KeyboardService (subtype 38405219)
+24-emoji-suggestion: [🍕] showed after 2 s
+current keyboard: io.github.nullangst.corkkeys.debug/io.github.nullangst.corkkeys.KeyboardService (subtype 38405219)
+current keyboard: io.github.nullangst.corkkeys.debug/io.github.nullangst.corkkeys.KeyboardService (subtype 38405219)
+current keyboard: io.github.nullangst.corkkeys.debug/io.github.nullangst.corkkeys.KeyboardService (subtype 38405219)
+current keyboard: io.github.nullangst.corkkeys.debug/io.github.nullangst.corkkeys.KeyboardService (subtype 38405219)
+current keyboard: io.github.nullangst.corkkeys.debug/io.github.nullangst.corkkeys.KeyboardService (subtype 38405219)
+current keyboard: io.github.nullangst.corkkeys.debug/io.github.nullangst.corkkeys.KeyboardService (subtype 38405219)
+current keyboard: io.github.nullangst.corkkeys.debug/io.github.nullangst.corkkeys.KeyboardService (subtype 38405219)
+current keyboard: io.github.nullangst.corkkeys.debug/io.github.nullangst.corkkeys.KeyboardService (subtype 38405219)
+enabled keyboards: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService io.github.nullangst.corkkeys.debug/io.github.nullangst.corkkeys.KeyboardService 
+voice list: text="" text="" text="" text="" text="" text="" text="" text="" text="8:31" text="" text="" text="" text="" text="" text="" text="" text="" text="" text="" text="" text="" text="" text="" text="" text="" text="" text="" text="" text="" text="" text="" text="" text="" text="Voice keyboard" text="" text="" text="" text="None" text="Gboard" text="Google Voice Typing" text="" text="" text="Cancel" 
+done
+passed: 59
+failed: 0
