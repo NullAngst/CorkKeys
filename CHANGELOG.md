@@ -18,6 +18,7 @@ Format: [Better Changelogs](https://github.com/NullAngst/Better_Changelogs)
 * Fixed "cant", "wont", "whats", "hes" and "shes" being left alone, since the source list has them as words. Along with about 250 more rare words and lower-case names that are nearly always a slip ("calender", "hows", "english"), they are corrected now
 * Fixed fixes with a hyphen nobody asked for: "goin" became "go-in" and "infact" became "in-fact"
 * Fixed typing two capitals fast (shift, O, shift, P) turning on caps lock
+* Fixed the last word coming back into a chat's empty box when you type on within half a second of sending, in apps that clear the box by themselves
 * Fixed the spell checker underlining words with a curly apostrophe (don’t), owners (Jellyfin's), compounds (well-known), web addresses and abbreviations
 * Added about 1,800 everyday words the source lists miss: chat, phones and computers, newer names, and British spellings, so "colour" is left alone
 * Added about 880 known misspellings with the word that was meant, for the ones no count of typos explains: wich, calender, noone, rythm
@@ -26,7 +27,7 @@ Format: [Better Changelogs](https://github.com/NullAngst/Better_Changelogs)
 * Changed how autocorrect weighs a typo. Long words need less proof than short ones, a letter typed on top of its neighbour costs less, and a wrong first letter costs more. On made-up English slips it had not been tuned on, it fixes 86% (74% before) and gets 7% wrong (11% before)
 * Changed an undone autocorrect to stay undone until the field closes. Before, moving the cursor forgot it
 * Changed the spell checker to accept words from every language that is on, with "Two languages at once" on, and to put the fix autocorrect would pick first
-* Changed emoji used while incognito or in a password field to stay out of the recent row
+* Changed emoji used while incognito or in a password field to stay out of the recent row, and the skin tone picked there to be forgotten
 * Changed Recents to show no picture of the shortcuts and "Your words" screens, on Android 13 and later
 * Added unit tests that type about 650 phrases and 430 misspellings through the real composer and word lists. New ones go in app/src/test/resources/typing
 

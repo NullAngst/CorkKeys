@@ -155,7 +155,7 @@ class Composer(private val host: Host, private val clock: () -> Long = { SystemC
         if (!moved || slideBefore != null) return
         // Still at the end of the word being typed: a slow app catching up with our own typing.
         if (word.isNotEmpty() && newStart == newEnd && candStart >= 0 && candEnd == newEnd && candEnd - candStart == word.length) return
-        val left = word.isNotEmpty() && leftWord(newStart, newEnd, candStart, candEnd)
+        val left = word.isNotEmpty() && (leftWord(newStart, newEnd, candStart, candEnd) || wordGone())
         if (!left && clock() - lastEditAt < OWN_EDIT_MS) return
         autoSpaced = false
         lastSpace = -1
@@ -167,6 +167,16 @@ class Composer(private val host: Host, private val clock: () -> Long = { SystemC
         }
         resync()
         host.wordChanged()
+    }
+
+    /**
+     * Whether the word being typed is no longer in the app: a chat clears its box when you press send,
+     * however soon after the last letter. Without this the next letter would bring the whole word
+     * back. The app answers with every edit of ours already in, so a slow one is not mistaken for it.
+     */
+    private fun wordGone(): Boolean {
+        val before = ic?.getTextBeforeCursor(word.length, 0) ?: return false
+        return before.toString() != word.toString()
     }
 
     private fun edit(block: (InputConnection) -> Unit) {

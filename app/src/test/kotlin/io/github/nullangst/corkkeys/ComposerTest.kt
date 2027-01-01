@@ -255,6 +255,32 @@ class ComposerTest {
     }
 
     @Test
+    fun aChatThatClearsItsBoxRightAfterALetterDoesntGetTheWordBack() {
+        val t = Typing()
+        t.type("see yo")
+        t.composer.text("u")
+        // Send, pressed in the app well inside the half second our own edits get.
+        t.app.clear()
+        t.report()
+        assertEquals("", t.composer.word.toString())
+        t.type("ok")
+        assertEquals("ok", t.text)
+    }
+
+    @Test
+    fun keysFromElsewhereDontLeaveAStaleWord() {
+        // A hardware backspace, or an app that edits its own text, while the word is being typed.
+        val t = Typing("hello")
+        assertEquals("hello", t.composer.word.toString())
+        repeat(5) {
+            t.app.hardwareBackspace()
+            t.report()
+        }
+        t.type("x")
+        assertEquals("x", t.text)
+    }
+
+    @Test
     fun ourOwnLateUpdatesDontEndTheWord() {
         val t = Typing()
         t.composer.text("h")
